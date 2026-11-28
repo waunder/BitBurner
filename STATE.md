@@ -157,6 +157,7 @@ Owned source files: SF 1.2, 2.1, 4.3, 5.3, 10.2, 15.1 (10.2 assumed from the 7th
 | 9 | 2026-11-27 21:12 | Auto install at ~4.1h (verdict: best next BitRunners Neurolink +3.7%/h, under the cycle's +12.7%/h). Backup saves/pre-install-auto-20261127-2109.json.gz | 32 -> 38 (page API) |
 | 10 | 2026-11-28 03:29 | Auto install (verdict: nothing left worth waiting for). Backup saves/pre-install-auto-20261128-0326.json.gz (16.6MB) | 39 -> 45 (page API; 38 -> 39 by graft 00:42) |
 | 11 | 2026-11-28 09:06 | Auto install (verdict: nothing left worth waiting for). Backup saves/pre-install-auto-20261128-0903.json.gz (22.8MB) | 47 -> 55 (page API; grafts 07:17 and 09:03 made 46, 47) |
+| 12 | 2026-11-28 13:36 | Auto install (verdict: nothing left worth waiting for; banked Daedalus favor 153). Backup saves/pre-install-auto-20261128-1335.json.gz (14.3MB) | 55 -> 64 (page API) |
 
 ## Installs BN11 run 1
 
@@ -256,8 +257,9 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-11-28 13:11 Mac (scheduled): BN11 run 2 cycle 12, healthy; Daedalus joined, the favor install is ~17 min out.** ctl-status connected, DevTools up, save 13:10, no pause files, run page no alerts; auto install quiet since install 11 (09:06).
-Now (4.1h into cycle 12): $545b, income ~$1.02b/s, hacking 3555 of 4500 for the World Daemon, 55 augs, entropy 4, karma -356k; player on Daedalus hacking work (rep 376k, favor 0 +139.5 pending). Advisor wait: "waiting for Daedalus favor 140 of 150, 17m left"; install plan 11 Slum Snakes augs ($2.82t). Next check: install 12 banks Daedalus favor 150, then The Red Pill by donation.
+**2026-11-28 15:11 Mac (scheduled): BN11 run 2 cycle 13; install 12 banked Daedalus favor 153; Daedalus rejoined at 15:14 after a stock liquidation.** ctl-status connected, DevTools up, save 15:10, no pause files, run page no alerts. Auto install: install 12 at 13:36.
+The route was stuck on "waiting to join Daedalus" (the bar is $100b cash; cash sat at $5-21b with $133b in shares and servers buying). At 15:13:47 a fresh `stock_liquidate.txt` sold the shares; cash reached $137b and faction_join joined Daedalus and The Covenant at 15:14:24; the request was cleared at 15:16 and the engine trades again. Servers then took most of the cash.
+Now: hacking 3893 of 4500, 64 augs, entropy 4; Daedalus rep 24.8k of 2.5m for The Red Pill (donatable at favor 153). Advisor wait: gang minimum 2.3h more; "waiting for The Red Pill to join the batch" (it enters the plan once cash covers the donation). Next check: The Red Pill in the install plan, then the install and hacking 4500.
 
 ## Daedalus ready (2026-11-16 21:35)
 

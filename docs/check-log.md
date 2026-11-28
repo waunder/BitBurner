@@ -9,6 +9,15 @@ Entries before 2026-11-10 (BN10 run 1, BN15, earlier) are in
 
 ## BN11 run 2
 
+**2026-11-28 15:11 Mac, scheduled check: BN11 run 2 cycle 13; install 12 by auto install banked Daedalus favor; Daedalus rejoined by a stock liquidation.** Not a stand-aside run (repo clean, last commit 13:13).
+- ctl-status connected (168 synced, 31 pulled), DevTools up, save 15:10, no pause files. Auto install: verdict install 13:29, backup saves/pre-install-auto-20261128-1335.json.gz (14.3MB), installed (confirmed 13:36); 55 -> 64. STATE install table row 12 added.
+- Live 15:11: cash $13.2b, net worth with shares ~$154b, income ~$105m/s, hacking 3893 (4500 for the World Daemon), karma -363k, entropy 4, nothing queued; gang territory-power; home 4TB, 25 cloud 59.4TB; 24 scripts. Cycle 13 so far: hacking $279b, gang $132b, darknet $43.5b; spent sleeves $290b (50 sleeve aug buys, $267b, 13:36-15:05; buyer now `late`, saving), servers $166b, stock $7.5b. Stock engine realized +$110b this cycle.
+- Blocker: advisor floor "waiting to join Daedalus". Daedalus invites only at $100b cash, and nothing holds cash for it: shares $133b, servers and sleeves spend the rest (cycle 12 waited ~3h the same way).
+- Fix (operational, documented lever): 15:13:47 pushed a fresh `stock_liquidate.txt`; the engine sold every share within one update, run page cash $137.4b at 15:13:53, faction_join joined Daedalus and The Covenant at 15:14:24. Pushed `0` at 15:16 (older than the install), engine back to `trading` at 15:16:31. Servers bought most of the freed cash meanwhile.
+- After: Daedalus favor 153.1 (banked by install 12), rep 24.8k; The Red Pill needs 2.5m, donatable. Advisor wait: gang minimum 2.3h more, "waiting for The Red Pill to join the batch"; plan 3 Slum Snakes augs ($38.7b). The pill enters the plan once cash covers the ~$2.5t-scale donation (unmeasured; watch next check).
+- Follow-up in docs/Codex-todo.md: a cash hold for a faction join gate (stock engine and capital_manager), so the next run does not wait hours at Daedalus. Not built: no Daedalus join is left in this run.
+- No build-ahead or number review this run.
+
 **2026-11-28 13:11 Mac, scheduled check: BN11 run 2 cycle 12, Daedalus joined, favor install near.** Not a stand-aside run (repo clean, last commit 11:30).
 - ctl-status connected (168 synced, 31 pulled), DevTools up, save 13:10, no pause files; auto install: no lines since INSTALLED 09:06.
 - Live 13:11: $545b, income $1.02b/s, hacking 3555 (World Daemon 4500; 3230 at 11:29), str 5043, karma -356k, entropy 4, 55 installed, nothing queued; gang 12 members territory-power (7 trafficking, 5 warfare), power 3,987, territory 14.3%; home 4TB, 25 cloud 409.6TB (122.9TB at 11:29); 24 scripts.

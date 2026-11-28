@@ -10,6 +10,12 @@ revalidation. The current session handoff is `STATE.md`; project rules are in
 
 ## Active work
 
+- From the 2026-11-28 15:11 check (BN11 run 2), for BN11 run 3:
+  - The Daedalus invite needs $100b cash at once, but nothing holds it: the stock engine keeps ~90% of net worth in
+    shares and capital_manager/sleeve_buyer spend the rest. Cycle 12 waited ~3h; cycle 13 joined only after a manual
+    `stock_liquidate.txt` (15:14). Add a join hold: while the advisor's floor reason is "waiting to join <faction>",
+    the stock engine raises `reserveCash` to the faction's money bar (sell down to it) and capital_manager/sleeve_buyer
+    leave it; clear it once joined. Tests in stock_engine_logic.test.js.
 - From the 2026-11-22 13:22 check (BN12 run 2):
   - Check the gang arrives near 18:00 (sleeve gym + crime focus). If not, revisit `sleeveKarmaTrainTo` before run 3.
   - No alarm notices a slow karma rate, only a stopped one (hands-off pass mark 2).

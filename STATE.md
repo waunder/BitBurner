@@ -158,6 +158,7 @@ Owned source files: SF 1.2, 2.1, 4.3, 5.3, 10.2, 15.1 (10.2 assumed from the 7th
 | 10 | 2026-11-28 03:29 | Auto install (verdict: nothing left worth waiting for). Backup saves/pre-install-auto-20261128-0326.json.gz (16.6MB) | 39 -> 45 (page API; 38 -> 39 by graft 00:42) |
 | 11 | 2026-11-28 09:06 | Auto install (verdict: nothing left worth waiting for). Backup saves/pre-install-auto-20261128-0903.json.gz (22.8MB) | 47 -> 55 (page API; grafts 07:17 and 09:03 made 46, 47) |
 | 12 | 2026-11-28 13:36 | Auto install (verdict: nothing left worth waiting for; banked Daedalus favor 153). Backup saves/pre-install-auto-20261128-1335.json.gz (14.3MB) | 55 -> 64 (page API) |
+| 13 | 2026-11-28 17:43 | Auto install (verdict: nothing left worth waiting for; no Red Pill, cash-limited). Backup saves/pre-install-auto-20261128-1741.json.gz | 64 -> 72 (page API) |
 
 ## Installs BN11 run 1
 
@@ -256,6 +257,9 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 | 6 | 2026-11-23 14:21 | Auto install at 1.1h (verdict: nothing left worth waiting for), with The Red Pill; World Daemon ready. Backup saves/pre-install-auto-20261123-1418.json.gz | 69 -> 81 (page API) |
 
 ## Latest check
+
+**2026-11-28 19:11 Mac (scheduled): BN11 run 2 cycle 14; install 13 by auto install at 17:43 did NOT include The Red Pill (cash-limited).** ctl-status connected, save 19:10, no pause files, run page no alerts. Auto install: verdict install 17:42, backup saves/pre-install-auto-20261128-1741.json.gz, confirmed 17:43; 64 -> 72 augs (page API). Queued: The St4ff of Asclepius.
+Live 19:11: cash $61b, hacking 6672 (World Daemon 4500, not rooted), entropy 4, redPill false, gang territory-power, cloud 25 servers 311TB, home 64GB-scale 65536 reported. Advisor: wait, gang minimum 2.5h more, "waiting for The Red Pill to join the batch" (cashLimited: The Red Pill); graft no pick. Hacking is already past the requirement, so the Red Pill is the only gate left: it needs a cash hold for the donation (cost ~$2.5t scale, unmeasured). Auto install is confirming again (WAIT 19:09). Nothing fixed this run; the follow-up to hold cash for the pill is already in docs/Codex-todo.md. Next check: cash vs. pill price, install 14 with the pill, then World Daemon ready.
 
 **2026-11-28 17:12 Mac (scheduled): BN11 run 2 cycle 13, install 13 imminent; The Red Pill is in the install plan.** ctl-status connected, save 17:10, no pause files, run page no alerts. Advisor verdict install ("nothing left worth waiting for", plan of 10 augs incl. The Red Pill, $1.49t); auto install is confirming (WAIT lines 16:40-17:11, 5-minute confirm restarting each time the verdict flickers). Hacking 4507 of 4500, 64 augs, cash $0.90t, entropy 4. Nothing to fix or build. Next check: install 13 in the autoinstall log, Red Pill installed, then World Daemon ready.
 

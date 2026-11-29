@@ -7,6 +7,10 @@ measurement or decision, not at every session start.
 Entries before 2026-11-10 (BN10 run 1, BN15, earlier) are in
 `docs/archive/state-2026-11-10/STATE-full.md`, the full STATE.md as it stood on 2026-11-10.
 
+## BN11 run 3
+
+**2026-11-28 21:13 Mac (scheduled): BN11 run 2 finished; BN11 run 3 entered. Source-File 11.2.** World Daemon ready (Red Pill installed by install 14 at 19:33, hacking 9651 of 4500, no graft). Ken told 21:12. tools/finish_node.py --next 11 --go: backup saves/pre-finish-bn11-20261128-211237.json.gz, DONE 21:13, installs approved for run 3, log runtime/finish-11-to-11-20261128-2113.log. Run page: node 11, run 3 cycle 1, Shoplift, no alerts; capital_bootstrap/early_crime/crawler/mcp_supervisor running. Next finish: BN7 (route.md).
+
 ## BN11 run 2
 
 **2026-11-28 19:11 Mac (scheduled): BN11 run 2 cycle 14; install 13 by auto install at 17:43 did NOT include The Red Pill (cash-limited).** ctl-status connected, save 19:10, no pause files, run page no alerts. Auto install: verdict install 17:42, backup saves/pre-install-auto-20261128-1741.json.gz, confirmed 17:43; 64 -> 72 augs (page API). Queued: The St4ff of Asclepius.

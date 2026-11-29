@@ -257,6 +257,8 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
+**2026-11-28 17:12 Mac (scheduled): BN11 run 2 cycle 13, install 13 imminent; The Red Pill is in the install plan.** ctl-status connected, save 17:10, no pause files, run page no alerts. Advisor verdict install ("nothing left worth waiting for", plan of 10 augs incl. The Red Pill, $1.49t); auto install is confirming (WAIT lines 16:40-17:11, 5-minute confirm restarting each time the verdict flickers). Hacking 4507 of 4500, 64 augs, cash $0.90t, entropy 4. Nothing to fix or build. Next check: install 13 in the autoinstall log, Red Pill installed, then World Daemon ready.
+
 **2026-11-28 15:11 Mac (scheduled): BN11 run 2 cycle 13; install 12 banked Daedalus favor 153; Daedalus rejoined at 15:14 after a stock liquidation.** ctl-status connected, DevTools up, save 15:10, no pause files, run page no alerts. Auto install: install 12 at 13:36.
 The route was stuck on "waiting to join Daedalus" (the bar is $100b cash; cash sat at $5-21b with $133b in shares and servers buying). At 15:13:47 a fresh `stock_liquidate.txt` sold the shares; cash reached $137b and faction_join joined Daedalus and The Covenant at 15:14:24; the request was cleared at 15:16 and the engine trades again. Servers then took most of the cash.
 Now: hacking 3893 of 4500, 64 augs, entropy 4; Daedalus rep 24.8k of 2.5m for The Red Pill (donatable at favor 153). Advisor wait: gang minimum 2.3h more; "waiting for The Red Pill to join the batch" (it enters the plan once cash covers the donation). Next check: The Red Pill in the install plan, then the install and hacking 4500.

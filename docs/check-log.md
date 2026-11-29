@@ -9,6 +9,8 @@ Entries before 2026-11-10 (BN10 run 1, BN15, earlier) are in
 
 ## BN11 run 2
 
+**2026-11-28 17:12 Mac (scheduled): BN11 run 2 cycle 13, install 13 imminent; The Red Pill is in the install plan.** ctl-status connected, save 17:10, no pause files, run page no alerts. Advisor verdict install ("nothing left worth waiting for", plan of 10 augs incl. The Red Pill, $1.49t); auto install is confirming (WAIT lines 16:40-17:11, 5-minute confirm restarting each time the verdict flickers). Hacking 4507 of 4500, 64 augs, cash $0.90t, entropy 4. Nothing to fix or build. Next check: install 13 in the autoinstall log, Red Pill installed, then World Daemon ready.
+
 **2026-11-28 15:11 Mac, scheduled check: BN11 run 2 cycle 13; install 12 by auto install banked Daedalus favor; Daedalus rejoined by a stock liquidation.** Not a stand-aside run (repo clean, last commit 13:13).
 - ctl-status connected (168 synced, 31 pulled), DevTools up, save 15:10, no pause files. Auto install: verdict install 13:29, backup saves/pre-install-auto-20261128-1335.json.gz (14.3MB), installed (confirmed 13:36); 55 -> 64. STATE install table row 12 added.
 - Live 15:11: cash $13.2b, net worth with shares ~$154b, income ~$105m/s, hacking 3893 (4500 for the World Daemon), karma -363k, entropy 4, nothing queued; gang territory-power; home 4TB, 25 cloud 59.4TB; 24 scripts. Cycle 13 so far: hacking $279b, gang $132b, darknet $43.5b; spent sleeves $290b (50 sleeve aug buys, $267b, 13:36-15:05; buyer now `late`, saving), servers $166b, stock $7.5b. Stock engine realized +$110b this cycle.

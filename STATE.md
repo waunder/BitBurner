@@ -1,3 +1,5 @@
+**2026-11-30 01:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 01:11. 19 augs installed (no install since 21:00), hacking 476, cash $0.68b, Tetrads field work on player (Black Hand rep next), sleeves shock 0 (Heist and faction work), gang 12 members in wanted-recovery mode, territory 14.3%. Advisor wait 31m for Bionic Arms (+5.3%/h vs cycle +4.1%/h; gang rep does not cover its augs yet). No graft pick. World Daemon not ready (no Red Pill). Nothing built.
+
 **2026-11-29 23:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 23:11. 19 augs installed (no install since 21:00), hacking 431, cash $1.02b, Tetrads field work on player, sleeves shock 0 (Homicide and faction work), gang 12 members. Advisor wait (gang cycle minimum, 1.8h more). World Daemon not ready (no Red Pill). Nothing built.
 
 **2026-11-29 21:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 21:11. Auto install fired 20:59 (verdict: best next Power Recirculation Core +2.6%/h, under the cycle's +2.7%/h; backup saves/pre-install-auto-20261129-2059.json.gz 21MB ok, confirmed 21:00); now 19 augs installed, hacking 233, cash $54m, Homicide on player, gang 9 members. Advisor wait (gang cycle minimum). World Daemon not ready (no Red Pill). Nothing built.
@@ -284,7 +286,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-11-29 21:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 21:11. Auto install fired 20:59 (verdict: best next Power Recirculation Core +2.6%/h, under the cycle's +2.7%/h; backup saves/pre-install-auto-20261129-2059.json.gz 21MB ok, confirmed 21:00); now 19 augs installed, hacking 233, cash $54m, Homicide on player, gang 9 members. Advisor wait (gang cycle minimum). World Daemon not ready (no Red Pill). Nothing built.
+**2026-11-30 01:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 01:11. 19 augs installed (no install since 21:00), hacking 476, cash $0.68b, Tetrads field work on player (Black Hand rep next), sleeves shock 0 (Heist and faction work), gang 12 members in wanted-recovery mode, territory 14.3%. Advisor wait 31m for Bionic Arms (+5.3%/h vs cycle +4.1%/h; gang rep does not cover its augs yet). No graft pick. World Daemon not ready (no Red Pill). Nothing built.
 
 ## Daedalus ready (2026-11-16 21:35)
 

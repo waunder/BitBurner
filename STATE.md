@@ -286,7 +286,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-11-30 01:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 01:11. 19 augs installed (no install since 21:00), hacking 476, cash $0.68b, Tetrads field work on player (Black Hand rep next), sleeves shock 0 (Heist and faction work), gang 12 members in wanted-recovery mode, territory 14.3%. Advisor wait 31m for Bionic Arms (+5.3%/h vs cycle +4.1%/h; gang rep does not cover its augs yet). No graft pick. World Daemon not ready (no Red Pill). Nothing built.
+**2026-11-30 03:12 Mac (scheduled): BN11 run 3 cycle 6, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 03:11. Auto install fired 02:25 (verdict: best next NEMEAN Subdermal Weave +0.0%/h, under the cycle's +5.5%/h; backup saves/pre-install-auto-20261130-0225.json.gz 17MB ok, confirmed 02:27); now 25 augs installed, hacking 416, cash $0.19b, income ~$2.0m/s, The Syndicate hacking work (BrachiBlades rep gap ~6k), sleeves shock 0, gang 12 members (reputation mode), territory 14.3%, entropy 2. Advisor wait. No graft pick. World Daemon not ready (no Red Pill). Nothing built.
 
 ## Daedalus ready (2026-11-16 21:35)
 

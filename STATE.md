@@ -1,3 +1,5 @@
+**2026-11-29 21:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 21:11. Auto install fired 20:59 (verdict: best next Power Recirculation Core +2.6%/h, under the cycle's +2.7%/h; backup saves/pre-install-auto-20261129-2059.json.gz 21MB ok, confirmed 21:00); now 19 augs installed, hacking 233, cash $54m, Homicide on player, gang 9 members. Advisor wait (gang cycle minimum). World Daemon not ready (no Red Pill). Nothing built.
+
 **2026-11-29 19:12 Mac (scheduled): BN11 run 3 cycle 4, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 19:11. 13 augs installed (no install since 13:36), hacking 408, cash $0.76b, income ~$1.0m/s, The Black Hand hacking work, 8 sleeves on shock recovery (~5), gang 9 members. Advisor wait 2.1h for Enhanced Myelin Sheathing. World Daemon not ready (no Red Pill). Nothing built.
 
 **2026-11-29 17:12 Mac (scheduled): BN11 run 3 cycle 4, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 17:11. 13 augs installed (no install since 13:36), hacking 378, cash $1.12b, The Black Hand hacking work on player, 8 sleeves on shock recovery (~17), gang 8 members. World Daemon not ready (no Red Pill). Nothing built.
@@ -280,7 +282,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-11-28 23:12 Mac (scheduled): BN11 run 3 cycle 1, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts. Live: 1 aug installed, hacking 207, cash $275m, income ~$0.7m/s, Homicide (player and 8 sleeves), 25 cloud servers 8TB, 21 scripts incl. stock_engine; advisor wait (Neurotrainer I, +1.1%/h beats cycle +0.2%/h, 5.5h). Auto install log quiet since 19:33. Next finish: BN7.
+**2026-11-29 21:12 Mac (scheduled): BN11 run 3 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 21:11. Auto install fired 20:59 (verdict: best next Power Recirculation Core +2.6%/h, under the cycle's +2.7%/h; backup saves/pre-install-auto-20261129-2059.json.gz 21MB ok, confirmed 21:00); now 19 augs installed, hacking 233, cash $54m, Homicide on player, gang 9 members. Advisor wait (gang cycle minimum). World Daemon not ready (no Red Pill). Nothing built.
 
 ## Daedalus ready (2026-11-16 21:35)
 

@@ -286,7 +286,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-11-30 03:12 Mac (scheduled): BN11 run 3 cycle 6, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 03:11. Auto install fired 02:25 (verdict: best next NEMEAN Subdermal Weave +0.0%/h, under the cycle's +5.5%/h; backup saves/pre-install-auto-20261130-0225.json.gz 17MB ok, confirmed 02:27); now 25 augs installed, hacking 416, cash $0.19b, income ~$2.0m/s, The Syndicate hacking work (BrachiBlades rep gap ~6k), sleeves shock 0, gang 12 members (reputation mode), territory 14.3%, entropy 2. Advisor wait. No graft pick. World Daemon not ready (no Red Pill). Nothing built.
+**2026-11-30 05:12 Mac (scheduled): BN11 run 3 cycle 6, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 05:11. 25 augs installed (no install since 02:27), hacking 527, cash $1.06b, karma -157k, player studying Algorithms at Rothman (hacking 527 -> 553 for alpha-ent), gang 12 members (reputation mode, 8 Terrorism, 4 Mug People), territory 14.3%, entropy 2, 23 scripts. Advisor wait (gang cycle minimum, 1.2h more; gang rep does not cover its augs yet). No graft pick. World Daemon not ready (no Red Pill). Built: BN7 skill weights checked against x2 skill cost; no change needed (planSkillBuys ranks by weight per live point cost, and the game's BladeburnerSkillCost multiplier scales every skill alike, so the order is unchanged; only the pace halves); noted in profiles/bn7/profile.json and docs/route.md. Also moved five check-in entries that had been written above this file's title into the BN11 run 3 section.
 
 ## Daedalus ready (2026-11-16 21:35)
 

@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-11-30 05:12 (check-in): BN7: skill weights need no change at x2 skill cost (the planner ranks by weight per live cost and the
+  multiplier is uniform, so the order is BN6's at half the pace). Still needed: core HUD wording when bn7 is next, and a
+  disposable-copy rehearsal of a Bladeburner finish.
 - 2026-11-28 21:13 (check-in): BN11 run 2 finished by tools/finish_node.py --next 11 (backup saves/pre-finish-bn11-20261128-211237.json.gz),
   ~64h from entry (2026-11-26 05:13), 18 installs; Source-File 11.2. BN11 run 3 entered on profile bn11, residents running, no alarms.
 - 2026-11-26 05:13 (check-in): BN11 run 1 finished by tools/finish_node.py --next 11 (backup saves/pre-finish-bn11-20261126-051247.json.gz),

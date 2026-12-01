@@ -1,3 +1,5 @@
+**2026-12-01 15:14 Mac (scheduled): BN11 finished, BN7 run 1 live.** World Daemon was ready (Red Pill, hacking 5731 of 4500, no graft); finish_node.py --next 7 --go ran 15:12:31 to 15:14:01 (backup pre-finish-bn11-20261201-151234.json.gz decoded ok), DONE: Source-File 11.3, profile bn7 switched, residents running. BN7 start: hacking 1, cash $228k, installs approved for BN7 run 1. Next finish: BitNode 14 (docs/route.md).
+
 **2026-12-01 11:12 Mac (scheduled): BN11 run 3 cycle 14, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts. No install since 09:10 (76 augs, 3 NeuroFlux queued), hacking 4220, cash $267b, Algorithms at Rothman, 8 sleeves Heist (shock 0), gang 12 members, entropy 3, no graft pick. World Daemon not ready (Red Pill owned, hacking 4220 of 4500). Nothing built.
 
 # BitBurner check log

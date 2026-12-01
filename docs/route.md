@@ -15,7 +15,7 @@ Owned 2026-11-22: SF 1.2, 2.1, 4.3, 5.3, 6.1, 10.3, 12.1, 15.1. Never finished: 
 | 7 | 9 | 1 | no cloud servers, hacking income 10%, exp 5% | Hacknet servers |
 | 8 | 13 | 1 | hardest: hacking level 25%, exp 10%, gang softcap 0.3 | Stanek's Gift |
 
-**Next finish: BitNode 7** (BN11 run 3 is live, the last BN11 run; then BitNode 7). Check-ins read this line
+**Next finish: BitNode 14** (BN7 run 1 is live, its only run; then BitNode 14). Check-ins read this line
 when the World Daemon is ready and update it after each finish.
 
 10 runs from here, counting the current one. Revisit after each; give Ken the reason with any change.
@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-01 15:12 (check-in): finished BN11 run 3 by the World Daemon through tools/finish_node.py (backup pre-finish-bn11-20261201-151234.json.gz); Source-File 11.3; entered BitNode 7 (run stamp 1796163155535), profile bn7 live, residents running 15:14.
 - 2026-11-30 05:12 (check-in): BN7: skill weights need no change at x2 skill cost (the planner ranks by weight per live cost and the
   multiplier is uniform, so the order is BN6's at half the pace). Still needed: core HUD wording when bn7 is next, and a
   disposable-copy rehearsal of a Bladeburner finish.

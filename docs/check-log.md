@@ -7,6 +7,8 @@ measurement or decision, not at every session start.
 Entries before 2026-11-10 (BN10 run 1, BN15, earlier) are in
 `docs/archive/state-2026-11-10/STATE-full.md`, the full STATE.md as it stood on 2026-11-10.
 
+**2026-12-01 03:12 Mac (scheduled): BN11 run 3 cycle 12, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 03:10. Auto install fired 01:45 (verdict install; backup saves/pre-install-auto-20261201-0145.json.gz ok; exit 0; confirmed 01:47); now 58 augs installed, hacking 2658, cash $10.0b, Homicide on player, 8 sleeves Heist/Homicide (shock 0), entropy 3. World Daemon not ready (no Red Pill). Nothing built.
+
 **2026-12-01 01:12 Mac (scheduled): BN11 run 3 cycle 11, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 01:11. Auto install fired 21:20 Nov 30 (exit 0, confirmed 21:22; the 21:12 entry predates it); now 48 augs installed (The St4ff of Asclepius queued), hacking 1733, cash $220b, grafting BitRunners Neurolink, 8 sleeves on Heist (shock 0), gang 12 members, entropy 2. World Daemon not ready (no Red Pill). Nothing built.
 
 **2026-11-30 17:12 Mac (scheduled): BN11 run 3 cycle 10, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts. Auto install fired 17:13 (verdict install; backup saves/pre-install-auto-20261130-1712.json.gz ok; install command exit 0); cycle now 10, hacking 815 before install, cash $13.2b. World Daemon not ready (no Red Pill). Nothing built.

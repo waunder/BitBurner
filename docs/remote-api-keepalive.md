@@ -9,7 +9,7 @@ our WebSocket listener at `127.0.0.1:12526`; local control clients talk to
 Run this from an authorized local terminal (a sandbox may deny loopback):
 
 ```bash
-/Volumes/ExternalData/BitBurner/tools/remote_api_monitor.sh
+/Volumes/ExternalData/observatory-repos/BitBurner/tools/remote_api_monitor.sh
 ```
 
 This is safe to repeat. It reads daemon health first, takes a kernel-managed
@@ -22,7 +22,7 @@ offline. The shell wrapper selects `.venv/bin/python3` and absolute paths.
 For a read-only check without recovery:
 
 ```bash
-/Volumes/ExternalData/BitBurner/.venv/bin/python3 /Volumes/ExternalData/BitBurner/tools/remote_api_monitor.py
+/Volumes/ExternalData/observatory-repos/BitBurner/.venv/bin/python3 /Volumes/ExternalData/observatory-repos/BitBurner/tools/remote_api_monitor.py
 ```
 
 The JSON result distinguishes these states:
@@ -55,7 +55,7 @@ to load it again.
 
 ### Mac Mini setup (2026-11-20)
 
-The repo lives on the external drive at `/Volumes/ExternalData/BitBurner`; the
+The repo lives on the external drive at `/Volumes/ExternalData/observatory-repos/BitBurner`; the
 installed copy is `~/Library/LaunchAgents/com.bitburner.remote-api-monitor.plist`
 (same content as `tools/`). macOS privacy rules shape it:
 
@@ -90,7 +90,7 @@ Stop: `launchctl bootout gui/$(id -u)/com.bitburner.auto-install`.
 ## Complete source sync without a disconnect
 
 ```bash
-/Volumes/ExternalData/BitBurner/tools/force_sync.sh
+/Volumes/ExternalData/observatory-repos/BitBurner/tools/force_sync.sh
 ```
 
 This now uses the existing connection and asks for a full manifest push. It

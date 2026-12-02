@@ -4,7 +4,7 @@ description: Scheduled check-in on the BitBurner game on the Mac Mini: keep the 
 ---
 
 Continue Ken's BitBurner game. STATE.md's top entry says which BitNode run is live and which profile runs it. The game runs in Steam on this Mac Mini. The repository is
-/Volumes/ExternalData/BitBurner; use absolute paths. Python is .venv/bin/python3 in the repo, Node is
+/Volumes/ExternalData/observatory-repos/BitBurner; use absolute paths. Python is .venv/bin/python3 in the repo, Node is
 /opt/homebrew/bin/node. Git pushes over HTTPS with `git -c credential.helper='!gh auth git-credential' push`.
 Cap every command at 120 seconds. Report times in Mac local time.
 

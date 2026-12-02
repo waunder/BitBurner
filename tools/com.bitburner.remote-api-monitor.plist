@@ -5,7 +5,7 @@
 	<key>EnvironmentVariables</key>
 	<dict>
 		<key>PATH</key>
-		<string>/Volumes/ExternalData/BitBurner/.venv/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<string>/Volumes/ExternalData/observatory-repos/BitBurner/.venv/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
 	</dict>
 	<key>KeepAlive</key>
 	<true/>
@@ -16,7 +16,7 @@
 	<key>ProgramArguments</key>
 	<array>
 		<string>/bin/bash</string>
-		<string>/Volumes/ExternalData/BitBurner/tools/remote_api_monitor.sh</string>
+		<string>/Volumes/ExternalData/observatory-repos/BitBurner/tools/remote_api_monitor.sh</string>
 		<string>--daemon</string>
 	</array>
 	<key>RunAtLoad</key>

@@ -10,7 +10,7 @@
 	<array>
 		<string>/bin/bash</string>
 		<string>-c</string>
-		<string>/Volumes/ExternalData/BitBurner/.venv/bin/python3 /Volumes/ExternalData/BitBurner/tools/run_page.py --port 8790; exit $?</string>
+		<string>/Volumes/ExternalData/observatory-repos/BitBurner/.venv/bin/python3 /Volumes/ExternalData/observatory-repos/BitBurner/tools/run_page.py --port 8790; exit $?</string>
 	</array>
 	<key>WorkingDirectory</key>
 	<string>/Users/kth</string>

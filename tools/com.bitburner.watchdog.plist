@@ -11,7 +11,7 @@
 	<array>
 		<string>/bin/bash</string>
 		<string>-c</string>
-		<string>/Volumes/ExternalData/BitBurner/.venv/bin/python3 /Volumes/ExternalData/BitBurner/tools/watchdog_mac.py --interval 30; exit $?</string>
+		<string>/Volumes/ExternalData/observatory-repos/BitBurner/.venv/bin/python3 /Volumes/ExternalData/observatory-repos/BitBurner/tools/watchdog_mac.py --interval 30; exit $?</string>
 	</array>
 	<key>WorkingDirectory</key>
 	<string>/Users/kth</string>

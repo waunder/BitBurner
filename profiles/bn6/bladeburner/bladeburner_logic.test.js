@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { chooseAction, plannedChance, shouldSwitch, planSkillBuys, calmCity } from "./bladeburner_logic.js"
+import { chooseAction, plannedChance, shouldSwitch, planSkillBuys, calmCity, canJoinDivision } from "./bladeburner_logic.js"
 
 const act = (type, name, chance, timeMs, repGain, count = 100) => ({ type, name, chance, timeMs, repGain, count })
 const base = {
@@ -97,4 +97,11 @@ test("calmCity: move off a chaotic city to the most populous calm one with enoug
   assert.equal(calmCity(cities, "New Tokyo"), "Aevum")
   assert.equal(calmCity(cities, "Aevum"), null) // already calm
   assert.equal(calmCity([{ city: "A", pop: 1, chaos: 60 }, { city: "B", pop: 1, chaos: 40 }], "A"), null) // nowhere calm: Diplomacy
+})
+
+test("canJoinDivision needs all four combat stats at 100", () => {
+  const ok = { strength: 100, defense: 100, dexterity: 100, agility: 100 }
+  assert.equal(canJoinDivision(ok), true)
+  assert.equal(canJoinDivision({ ...ok, agility: 99 }), false)
+  assert.equal(canJoinDivision(undefined), false)
 })

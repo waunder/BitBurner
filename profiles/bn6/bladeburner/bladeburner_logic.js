@@ -9,6 +9,11 @@
  * only by that uncertainty.
  */
 
+/** The game admits a player to the division at 100 in all four combat stats. */
+export function canJoinDivision(skills) {
+  return ["strength", "defense", "dexterity", "agility"].every((s) => skills?.[s] >= 100)
+}
+
 export const DEFAULT_CONFIG = {
   enabled: true,
   allowDaedalus: false, // true in bn7 only (profiles/bn7/config/bladeburner_config.json): winning Daedalus counts the black op; the node ends at destroyW0r1dD43m0n (tools/finish_node.py)

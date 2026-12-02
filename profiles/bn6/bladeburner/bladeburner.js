@@ -13,7 +13,7 @@
  * Events:  bladeburner_events.txt (switches, black ops, skills; trimmed)
  * @param {NS} ns
  */
-import { DEFAULT_CONFIG, chooseAction, shouldSwitch, planSkillBuys, actionKey, calmCity } from "./bladeburner_logic.js"
+import { DEFAULT_CONFIG, chooseAction, shouldSwitch, planSkillBuys, actionKey, calmCity, canJoinDivision } from "./bladeburner_logic.js"
 
 const CONFIG = "bladeburner_config.json"
 const STATUS = "bladeburner_status.json"
@@ -77,7 +77,16 @@ export async function main(ns) {
   ns.disableLog("ALL")
   for (const p of ns.ps("home")) if (p.filename === ns.getScriptName() && p.pid !== ns.pid) ns.kill(p.pid)
   const bb = ns.bladeburner
-  if (!bb.inBladeburner()) { ns.write(STATUS, JSON.stringify({ ts: Date.now(), ok: false, ownsPlayer: false, reason: "not in Bladeburner" }), "w"); return }
+  // Join the division once combat allows (membership survives installs). Until then wait, never exit:
+  // nothing else joins, and BN7 run 1 sat unjoined because this returned here (2026-12-02).
+  while (!bb.inBladeburner()) {
+    if (configFor(ns).enabled && canJoinDivision(ns.getPlayer().skills) && bb.joinBladeburnerDivision()) {
+      event(ns, "joined the Bladeburner division")
+      break
+    }
+    ns.write(STATUS, JSON.stringify({ ts: Date.now(), ok: false, ownsPlayer: false, reason: "not in Bladeburner (joins at combat 100)" }), "w")
+    await ns.sleep(30_000)
+  }
 
   let daedalusRank = null
   try { daedalusRank = bb.getBlackOpRank("Operation Daedalus") } catch { /* name changed: reported as null */ }

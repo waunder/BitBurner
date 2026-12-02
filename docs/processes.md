@@ -3580,6 +3580,8 @@ Plan and gates: `docs/grafting-plan.md`. Pure logic in `graft_logic.js` (core/pl
 ## Bladeburner (BN6), added 2026-11-16
 
 ### `bladeburner.js` (profile bn6, startup)
+- **Joining (2026-12-02):** while not in the division it joins once all four combat stats are 100
+  (`joinBladeburnerDivision`, +4GB), checking every 30s; it no longer exits.
 - **What:** persistent controller for the player's Bladeburner actions. Every 0.5s it snapshots rank, stamina, city
   chaos and each contract/operation's success range, time, count and rank gain; `bladeburner_logic.chooseAction()`
   picks the best expected rank/second at a planned chance (low end of the range while it is wider than 0.05, else

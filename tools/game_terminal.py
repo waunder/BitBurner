@@ -33,7 +33,10 @@ TYPE_AND_ENTER = """(async (cmd) => {
   if (!term) {
     const sim = exact("button", "Do something else simultaneously")[0];
     if (sim) { sim.click(); leftWork = true; await wait(300); }
-    const item = exact("[role=button], .MuiListItem-root, .MuiListItemButton-root", "Terminal")[0];
+    // The button first: the sidebar's <li> wraps it, comes earlier in the document, and a click on
+    // the <li> does nothing (installs failed "no terminal input" off the Terminal page, 2026-12-02).
+    const item = exact(".MuiListItemButton-root, [role=button]", "Terminal")[0]
+      || exact(".MuiListItem-root", "Terminal")[0];
     if (!item) return { ok: false, error: "no Terminal item in the sidebar" };
     item.click(); await wait(400);
     term = document.getElementById("terminal-input");

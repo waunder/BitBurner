@@ -316,7 +316,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-03 09:12 Mac (scheduled): BN7 run 1 cycle 10, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 08:51 (backup saves/pre-install-auto-20261203-0850.json.gz ok); 38 augs, hacking 161, cash $0.34b, karma -109k, gang 12 members (reputation mode, 467k of 1.75m rep; territory 14.3%), 8 sleeves (shock 0), no graft (entropy 6), advisor wait (gang cycle minimum, 3.7h more). Bladeburner rank 23235 at ~4100/h (07:17: 15741), Assassination at 1.00, no lastError. 5 black ops won; Operation Archangel next (rank gate met; chance not probed this check). Coding contracts still claimed after the install (inventory 09:10: 95 hosts scanned, 0 waiting; last accept 09:10). MCP preparing and harvesting. World Daemon not ready (5 of 21). Number review row 20: no change. Nothing built. Next check: black ops count; gang rep reaching 1.75m.
+**2026-12-03 11:15 Mac (scheduled): BN7 run 1 cycle 10, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. No install since 08:51; 38 augs, hacking 261, cash $3.5b, karma -109k, entropy 6, no graft, gang 12 members (territory-power mode, 2.07m rep, territory 14.3%), 8 sleeves (shock 0), MCP running, 0 contracts waiting (last accept 11:10), advisor wait (gang cycle minimum, 1.7h more). Bladeburner rank 32.6k at 5560/h (09:12: 23.2k), 7 black ops won (Juggernaut 11:09), Operation Red Dragon next (rank gate met, chance not probed), no lastError. World Daemon not ready (7 of 21). Number review row 21 (hacknet): no change. Nothing built.
 
 ## Daedalus ready (2026-11-16 21:35)
 

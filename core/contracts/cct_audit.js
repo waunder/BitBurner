@@ -37,13 +37,10 @@ function scanAll(ns) {
 export async function main(ns, quiet = false) {
   ns.disableLog("ALL")
   const contracts = []
-  const inaccessible = []
 
   for (const host of scanAll(ns)) {
-    if (!ns.hasRootAccess(host)) {
-      inaccessible.push(host)
-      continue
-    }
+    // No root check: ls and the codingcontract calls work on any server, and many contracts sit on
+    // servers not yet rooted after an install (BN7, 2026-12-03: 6 to 26 in the install backups).
     for (const file of ns.ls(host, ".cct")) {
       try {
         const type = ns.codingcontract.getContractType(file, host)
@@ -74,7 +71,6 @@ export async function main(ns, quiet = false) {
     contracts,
     byType,
     hostsScanned: scanAll(ns).length,
-    inaccessibleHosts: inaccessible,
   }
   ns.write(OUTPUT, JSON.stringify(report, plain, 2), "w")
   if (!quiet && !ns.args.some((arg) => String(arg) === "--quiet")) {

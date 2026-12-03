@@ -366,3 +366,5 @@ batches are smaller. Doubts: with 5 batches in flight the prep cost and any rese
 ## BN7 cloud payback (2026-12-02, number review row 8)
 
 Per cycle (metrics_log `income`, cycles 2-6): servers -$23b to -$58b, hacking +$8b to +$30b, darknet +$18b to +$47b. Capital manager buys RAM with no payback test (cloudDemandFloor 0 early in a cycle). Candidate: skip an upgrade whose price exceeds what that RAM is expected to earn before the next install. Check first what cash gang equipment and sleeve augs would use, and whether hacking exp matters. Applies to later low-money nodes (BN14 script money x0.3). Not tested.
+
+Row 9 (2026-12-03): the existing switch would do it without code: `cloud_ram` "valued" in the game-only `valuation_flags.json` (run stamp 1796163155535). Shadow this run refused 49 upgrades, $59.5b, granted 382, $64.9b. Not flipped: the lost hacking money and exp are not measured against the batch gain.

@@ -316,7 +316,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-02 15:12 Mac (scheduled): BN7 run 1 cycle 5, healthy, nothing to fix.** ctl-status connected, DevTools up, no pause files, run page no alerts, state saved 15:11. Bladeburner running since the 14:55 fix: rank 31.9, ~116/h over 0.27h, resting for stamina (55%), no lastError; first black op needs rank 2500 (0 of 21 won), so World Daemon not ready. 22 augs installed (no install since 11:29), hacking 171, cash $4.0b, gang 12 members, advisor wait (gang cycle minimum, 18m more), no graft pick (entropy 6). Number review row 3 (stacks): no stack runs on 24TB of cloud capacity; opportunity noted, no live change.
+**2026-12-02 19:15 Mac (scheduled): BN7 run 1 cycle 6, healthy, nothing to fix.** The 15:34 failed install's retry worked: auto install fired 17:51 (backup saves/pre-install-auto-20261202-1750.json.gz ok; confirmed 17:52), so the 17:12 button fix has now carried a live install. Remote API connected, DevTools up, no pause files, run page no alerts, state saved 19:11. 27 augs, hacking 145, cash $0.26b, gang 12 members, territory 14.3%, 8 sleeves (shock 0), MCP healthy, 0 contracts waiting, darknet $6.7b/h, advisor wait (gang cycle minimum, 2.6h more), no graft (entropy 6). Bladeburner rank 493, 123/h, no lastError; first black op at 2500 (~16h at this rate). World Daemon not ready (0 of 21). Number review row 14 (grafting). Nothing built.
 
 ## Daedalus ready (2026-11-16 21:35)
 

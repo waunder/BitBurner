@@ -316,7 +316,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-03 13:15 Mac (scheduled): BN7 run 1 cycle 11, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 13:00 (backup saves/pre-install-auto-20261203-1257.json.gz ok); 40 augs, hacking 157, cash $0.33b, karma -110k, entropy 6, no graft, gang 12 members (all Terrorism, 289k of 1.75m rep; territory 14.3%), 8 sleeves (shock 0), MCP preparing after the install, 0 contracts waiting (95 hosts), advisor wait (gang cycle minimum, 3.8h more). Bladeburner rank 45.1k at ~6570/h, Assassination at 0.92, no lastError; 7 black ops won, Operation Red Dragon next (rank gate 25k met; chance not probed). World Daemon not ready (7 of 21). Number review row 10 (install advisor): found the early-install floor is held by a Daedalus join this node does not need (docs/opportunities.md); no live change. Nothing built.
+**2026-12-03 15:15 Mac (scheduled): BN7 run 1 cycle 11, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. No install since 13:00; 40 augs, hacking 285, cash $3.3b, karma -111k, entropy 6, no graft, gang 12 members (territory-power mode, territory 14.3%), 8 sleeves (shock 0), MCP harvesting, 0 contracts waiting (95 hosts), advisor wait (gang cycle minimum, 1.8h more; Daedalus gate). Bladeburner rank 58.4k at ~5940/h, no lastError; 8 black ops won, Operation K under way at 0.36 (bar 0.35). World Daemon not ready (8 of 21). Number review row 15 (sleeves): no change. Nothing built.
 
 ## Daedalus ready (2026-11-16 21:35)
 

@@ -316,7 +316,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-02 21:15 Mac (scheduled): BN7 run 1 cycle 6, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts, state saved 21:11. No install since 17:52 (27 augs), advisor wait (gang cycle minimum, 41m more). Hacking 182, cash $2.0b, karma -92k, gang 12 members (territory 14.3%), 8 sleeves (shock 0), MCP running (preparing iron-gym), 0 contracts waiting, no graft (entropy 6). Bladeburner rank 1163 at 395/h (19:15: 493 at 123/h), no lastError; first black op (Typhoon) at rank 2500, ~3.4h at this rate. World Daemon not ready (0 of 21 black ops). Number review row 7 (home RAM). Nothing built.
+**2026-12-02 23:13 Mac (scheduled): BN7 run 1 cycle 7, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 21:59 (backup saves/pre-install-auto-20261202-2158.json.gz ok); 31 augs, hacking 153, cash $0.62b, karma -98k, gang 12 members (territory 14.3%), 8 sleeves (shock 0), MCP preparing silver-helix, no contracts waiting, no graft (entropy 6), advisor wait (gang cycle minimum, 2.8h more). Bladeburner rank 2056 at 402/h (21:15: 1163), no lastError; first black op (Typhoon) at 2500, ~1.1h at this rate. World Daemon not ready (0 of 21 black ops). Number review row 8 (capital spending): cloud servers cost more than hacking repays in every BN7 cycle so far; no live change. Next check: Typhoon attempted once rank passes 2500.
 
 ## Daedalus ready (2026-11-16 21:35)
 

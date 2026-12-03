@@ -362,3 +362,7 @@ batches are smaller. Doubts: with 5 batches in flight the prep cost and any rese
 ## BN7 stack income filter (2026-12-02)
 
 `planStacks` (core/mcp/stack_logic.js) drops targets under 15% of the best target's full income, even when the fleet is too small to run that best one. Live on 24TB: no stack; harakiri-sushi partial would estimate ~$2.8m/s (formula, unmeasured) against ~$0.5m/s hacking now (cycle average). Idea: take the 15% bar only from targets that could start in the available room. Needs a unit test and a measured before/after; check `BN11 stack floor` alongside.
+
+## BN7 cloud payback (2026-12-02, number review row 8)
+
+Per cycle (metrics_log `income`, cycles 2-6): servers -$23b to -$58b, hacking +$8b to +$30b, darknet +$18b to +$47b. Capital manager buys RAM with no payback test (cloudDemandFloor 0 early in a cycle). Candidate: skip an upgrade whose price exceeds what that RAM is expected to earn before the next install. Check first what cash gang equipment and sleeve augs would use, and whether hacking exp matters. Applies to later low-money nodes (BN14 script money x0.3). Not tested.

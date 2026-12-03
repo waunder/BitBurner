@@ -4,6 +4,15 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-03 13:15 check (BN7 run 1, cycle 11)
+
+- **BN7 Daedalus gate.** Evidence: `augmentation_readiness.json` floor reads "waiting to join Daedalus"
+  (`favorGate`: favorTarget set, not joined, augs eligible), and any gate stops `floorState` lapsing, so the 4h
+  gang cycle minimum can never end early. BN7 finishes by black operations, not The Red Pill. Fix: no favor
+  target (or no gate) in bn7. Gain unmeasured: early cycles are also held by gang rep (289k of 1.75m at 13:12),
+  so only cycles whose batch settles before 4h would shorten. Status: not changed; first check which other code
+  reads the favor target, and how a shorter cycle affects Bladeburner rank rate.
+
 ## 2026-11-22 13:15 check (BN12 run 2, cycle 2)
 
 - **The karma wait was slower than it needed to be, twice over.** Evidence: sleeves at strength 7 committed Homicide at

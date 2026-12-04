@@ -23,3 +23,14 @@ test('free capacity beside a finite cohort hosts contract work without touching 
  assert.equal(selectContractWorker(ns,32),null)
  assert.deepEqual(killed,[])
 })
+test('free RAM beside the XP filler hosts contract work; a full filler host does not', async () => {
+ const killed=[]
+ const used={full:64,spare:40}
+ const ns={cloud:{getServerNames:()=>['full','spare']},scan:()=>[],hasRootAccess:()=>true,getServerMaxRam:()=>64,getServerUsedRam:h=>used[h],ps:()=>[{filename:'scripts/xp_weaken.js',args:['joesguns'],pid:7}],kill:p=>{killed.push(p);return true},sleep:async()=>{}}
+ const candidate=selectContractWorker(ns,8)
+ assert.equal(candidate.host,'spare')
+ assert.equal((await prepareContractWorker(ns,candidate,8)).ok,true)
+ assert.equal(selectContractWorker(ns,32),null)
+ assert.equal((await prepareContractWorker(ns,{host:'full',cloud:true},8)).ok,false)
+ assert.deepEqual(killed,[])
+})

@@ -3,6 +3,8 @@
  * Purchased cloud servers are preferred, but an augmentation reset removes
  * them. Rooted ordinary hosts are a safe fallback when they contain only MCP
  * action loops; MCP replaces those loops on its next allocation tick.
+ * A host with enough RAM already free takes the job whatever else runs there
+ * (XP filler, share, stacks), because nothing on it is touched.
  */
 const ACTION_SCRIPTS = new Set(["scripts/hack.js", "scripts/grow.js", "scripts/weaken.js"])
 
@@ -46,22 +48,22 @@ export function selectContractWorker(ns, requiredRam) {
         finiteJobs,
       }
     })
-    // Cloud mode leaves finite cohorts on every worker. They are never killed,
-    // but a host with enough RAM beside them can still take a contract task.
-    .filter((candidate) => candidate.blockers.length === 0 && (!candidate.finiteJobs || candidate.freeRam >= requiredRam))
-    .sort((a, b) => Number(b.cloud) - Number(a.cloud) || b.freeRam - a.freeRam || b.maxRam - a.maxRam || a.host.localeCompare(b.host))
+    // Running processes are never killed to make room unless they are all
+    // MCP action loops; free RAM beside anything else is still usable.
+    .filter((candidate) => candidate.freeRam >= requiredRam || (candidate.blockers.length === 0 && !candidate.finiteJobs))
+    .sort((a, b) => Number(b.freeRam >= requiredRam) - Number(a.freeRam >= requiredRam) || Number(b.cloud) - Number(a.cloud) || b.freeRam - a.freeRam || b.maxRam - a.maxRam || a.host.localeCompare(b.host))
   return candidates[0] || null
 }
 
 /** Kill MCP action loops only; never kill an unrelated controller or worker. */
 export async function prepareContractWorker(ns, candidate, requiredRam) {
   if (!candidate) return { ok: false, reason: "no safe rooted worker" }
-  const blockers = ns.ps(candidate.host).filter((proc) => !isActionScript(proc))
-  if (blockers.length) return { ok: false, reason: `worker has non-MCP process: ${blockers[0].filename}` }
   // Completed finite cohorts cannot be safely reconstructed after preemption.
   // Use already-free capacity without disturbing any running process.
   if (ns.getServerMaxRam(candidate.host) - ns.getServerUsedRam(candidate.host) >= requiredRam)
     return { ok: true, worker: candidate.host, source: candidate.cloud ? "cloud" : "rooted-fallback", freeRam: ns.getServerMaxRam(candidate.host) - ns.getServerUsedRam(candidate.host) }
+  const blockers = ns.ps(candidate.host).filter((proc) => !isActionScript(proc))
+  if (blockers.length) return { ok: false, reason: `worker has non-MCP process: ${blockers[0].filename}` }
   if (ns.ps(candidate.host).some((proc) => !isActionProcess(proc))) return { ok: false, reason: "finite cohort holds the RAM" }
   for (const proc of ns.ps(candidate.host)) if (isActionProcess(proc)) ns.kill(proc.pid)
   const deadline = Date.now() + 2000

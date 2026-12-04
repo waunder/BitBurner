@@ -18,6 +18,13 @@ const BAR_WIDTH = 12
 const BELOW_BY_DEFAULT = new Set(["karma"])
 const SHORT = { hacking: "hack", combat: "combat", money: "cash", karma: "karma", installed: "augs", gate: "hack" }
 
+/** The advisor's reason line. The Covenant note applies only in BN10, where its sleeve shop works. */
+export function adviceText(advice, node) {
+  if (!advice) return undefined
+  const factor = advice.covenantHackingFactor24h
+  return advice.reason + (Number(node) === 10 && factor > 1 ? `; Covenant needs hacking mult x${factor.toFixed(2)} (24h cycle)` : "")
+}
+
 export function metricValue(metric, live) {
   switch (metric?.kind) {
     case "hacking": return { value: live.hacking, target: metric.target }

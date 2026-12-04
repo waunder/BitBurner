@@ -1,6 +1,6 @@
 import { capturePriorTailPosition, loadTailPosition, saveTailPosition } from "./tail_geometry.js"
 import { formatRamGroup, readFleetRam } from "./fleet_ram.js"
-import { runTargetView } from "./run_target_logic.js"
+import { adviceText, runTargetView } from "./run_target_logic.js"
 import { wrapText } from "./wrap_text.js"
 
 // Ken's BC time, UTC-7 year-round. The game browser's older time zone data shows Vancouver an hour
@@ -421,7 +421,7 @@ function ipvgoStatus(ns, now) {
   const lastLine = last ? `${last.won ? "W" : "L"} ${last.blackScore}-${last.whiteScore}` : "--"
 
   return {
-    compact: `${running ? "✓" : "⊘"} ${size} ${opponent}${notMember ? " ⚠" : ""} ${compactRecord}`,
+    compact: `${running ? "✓" : "⊘"} ${size} ${opponent}${notMember ? " ⚠" : ""} ${compactRecord}${running ? "" : ` (${age(now, status.ts)} old)`}`,
     expanded: [
       `Status: ${running ? "RUNNING" : "STOPPED"} (${status.algorithm || "--"})`,
       `Target: ${opponent} ${size}${notMember ? " -- NOT a member (no favor payout)" : ""}`,
@@ -508,8 +508,7 @@ function runTargetStatus(ns, now) {
     karma,
     installed: readiness?.ok ? readiness.installedCount : undefined,
     installPlan: readiness?.ok ? readiness.installPlan : undefined,
-    advice: readiness?.ok && readiness.advice ? readiness.advice.reason
-      + (readiness.advice.covenantHackingFactor24h > 1 ? `; Covenant needs hacking mult x${readiness.advice.covenantHackingFactor24h.toFixed(2)} (24h cycle)` : "") : undefined,
+    advice: readiness?.ok ? adviceText(readiness.advice, ns.getResetInfo().currentNode) : undefined,
     gate: activityFresh ? activity.gate : undefined,
     work: activityFresh ? activity.decision?.reason || activity.decision?.action : "controller status stale",
   }

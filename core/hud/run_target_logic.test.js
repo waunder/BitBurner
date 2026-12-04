@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { bar, describeStep, installLabel, metricProgress, nowIndex, runTargetView } from "./run_target_logic.js"
+import { adviceText, bar, describeStep, installLabel, metricProgress, nowIndex, runTargetView } from "./run_target_logic.js"
 
 const compact = (n, d = 1) => (Math.abs(n) >= 1e9 ? (n / 1e9).toFixed(d) + "b" : String(Math.round(n)))
 
@@ -84,4 +84,11 @@ test("bar clamps", () => {
   assert.equal(bar(2, 4), "████")
   assert.equal(bar(-1, 4), "░░░░")
   assert.equal(bar(0.98, 12), "███████████░")
+})
+
+test("the Covenant note shows only in BN10", () => {
+  const advice = { reason: "wait", covenantHackingFactor24h: 2.1 }
+  assert.equal(adviceText(advice, 7), "wait")
+  assert.equal(adviceText(advice, 10), "wait; Covenant needs hacking mult x2.10 (24h cycle)")
+  assert.equal(adviceText(undefined, 10), undefined)
 })

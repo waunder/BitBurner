@@ -4,6 +4,12 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-04 Stacks earn about 45% of their estimate (BN14)
+
+Finding: phantasy $116m/s measured vs $336m/s estimated, max-hardware $59m/s vs $140m/s; batches launch at 1.0-1.2/s against 2/s intended (500ms spacing). Allowing for the first weaken wait, phantasy is still near 43%.
+Evidence: stack_status_phantasy/max-hardware.json at 13:11 Mac. Cause not established (timer delay, skipped launches and resets are guesses).
+Expected gain: up to about 2x stack income if launch rate is the limit (unverified). Status: open; next step is to log launch intervals and skip reasons in stack_batch.js.
+
 ## 2026-12-03 13:15 check (BN7 run 1, cycle 11)
 
 - **BN7 Daedalus gate.** Evidence: `augmentation_readiness.json` floor reads "waiting to join Daedalus"

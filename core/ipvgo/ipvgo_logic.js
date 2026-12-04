@@ -1012,7 +1012,10 @@ export function createMctsSearch(board, validMoves, colorChar, opts = {}) {
   // domain-dependent knowledge" case (see file header) applied one level
   // higher. Filtering here can never reject a move that was the *only*
   // legal option, because that case is handled by the fallback below.
-  const rootCandidates = allValidCandidates.filter((idx) => !isSimpleEye(flat, W, H, idx, color))
+  // A point this engine cannot play has no child board to search from, so drop it.
+  const rootCandidates = allValidCandidates.filter(
+    (idx) => !isSimpleEye(flat, W, H, idx, color) && applyMoveFlat(flat, W, H, idx, color).legal,
+  )
   // If every remaining legal move is a self-eye-fill, that's strictly worse
   // than passing -- it can only shrink our own liberties -- so treat it the
   // same as "no valid moves" and let the caller pass instead.

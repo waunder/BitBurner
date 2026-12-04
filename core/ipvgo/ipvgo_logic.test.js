@@ -657,3 +657,12 @@ describe("chooseBestMove — opening-move prior from computeOpeningMoveStats", (
     assert.ok(Array.isArray(move) && move.length === 2)
   })
 })
+
+test("createMctsSearch skips points the valid grid offers but the board cannot take", () => {
+  const board = ["O..O..###", ".O.O..###", ".O.O..###", ".XOXO....", "...XX.O..", "........#", ".....X...", ".........", "........."]
+  const everything = board.map((column) => [...column].map(() => true))
+  const search = createMctsSearch(board, everything, "X", { numSimulations: 200 })
+  search.runIterations(200)
+  const [x, y] = search.getResult().move
+  assert.equal(board[x][y], ".")
+})

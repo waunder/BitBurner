@@ -1,0 +1,16 @@
+[2026-12-04 03:26:34] finish: profile bn14: builds and passes its tests
+[2026-12-04 03:26:34] finish: plan {"from": 7, "next": 14, "path": "bladeburner", "profile": "bn14", "switch": true, "callback": "none", "resetAt": 1796163155535}
+[2026-12-04 03:26:38] finish: backup pre-finish-bn7-20261204-032637.json.gz decoded: BitNode 7, run stamp 1796163155535, ready by bladeburner
+[2026-12-04 03:26:43] finish: ran finish_node.js 14 callback=none path=bladeburner: typed
+[2026-12-04 03:27:03] finish: DONE: entered BitNode 14; Source-File 7.1, run stamp 1796379999038
+[2026-12-04 03:27:03] finish: removed finish_node.js
+[2026-12-04 03:27:05] finish: profile switch to bn14: exit 0: /finish-rehearsal-bn7/tree/saves/pre-switch-bn14-20261204-032704.json.gz
+profile bn14 active: pushed 167, deleted 4
+  deleted bb_probe.js
+  deleted bladeburner.js
+  deleted bladeburner_config.json
+  deleted bladeburner_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-04 03:27:09] finish: run startup.js: typed
+[2026-12-04 03:27:09] finish: installs approved for BitNode 14 run 1 (handover)
+[2026-12-04 03:27:22] finish: residents running in BitNode 14: ['capital_bootstrap.js', 'early_crime.js', 'hacking/crawler.js', 'mcp_supervisor.js']

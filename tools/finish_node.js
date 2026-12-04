@@ -18,7 +18,8 @@ export async function main(ns) {
   put({ step: "started" })
   const reset = ns.getResetInfo()
   const hacking = ns.getHackingLevel()
-  const required = ns.getServerRequiredHackingLevel(wd)
+  // Without The Red Pill the World Daemon is not a server and asking about it throws (the bladeburner path has no pill).
+  const required = path === "worldDaemon" && ns.serverExists(wd) ? ns.getServerRequiredHackingLevel(wd) : null
   const pill = ns.singularity.getOwnedAugmentations(false).includes("The Red Pill")
   const work = ns.singularity.getCurrentWork()
   put({ node: reset.currentNode, lastNodeReset: reset.lastNodeReset, hacking, required, pill, work: work?.type ?? null })
@@ -28,7 +29,7 @@ export async function main(ns) {
   if (path !== "worldDaemon" && path !== "bladeburner") return put({ step: "refused", why: `no such path: ${path}` })
   if (path === "worldDaemon") {
     if (!pill) return put({ step: "refused", why: "The Red Pill is not installed" })
-    if (hacking < required) return put({ step: "refused", why: `hacking ${hacking} is below ${required}` })
+    if (required === null || hacking < required) return put({ step: "refused", why: `hacking ${hacking} is below ${required}` })
   } else {
     let nextOp
     try { nextOp = ns.bladeburner.inBladeburner() ? ns.bladeburner.getNextBlackOp() : undefined }
@@ -45,7 +46,7 @@ export async function main(ns) {
       ns.nuke(wd)
     } catch (error) { return put({ step: "root failed", why: String(error).slice(0, 300) }) }
   }
-  put({ step: "calling destroy", path, rooted: ns.hasRootAccess(wd) })
+  put({ step: "calling destroy", path, rooted: path === "worldDaemon" && ns.hasRootAccess(wd) })
   try {
     if (callback === "none") ns.singularity.destroyW0r1dD43m0n(n)
     else ns.singularity.destroyW0r1dD43m0n(n, callback)

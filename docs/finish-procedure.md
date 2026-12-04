@@ -62,11 +62,12 @@ Restoring overwrites the save, so it is Ken's call (AGENTS.md, "Not covered"). T
 The rehearsal used the browser build's Options > Import Game > Compare Save, which opens the same comparison page and
 calls the same import. Steam's File > Load From File itself has not been run (it would overwrite the real save).
 
-## Bladeburner path (built 2026-11-23, not yet rehearsed)
+## Bladeburner path (built 2026-11-23; rehearsed 2026-12-04, used on BN7)
 
 `finish_node.js` takes the path as its 4th argument; on `bladeburner` it checks `getNextBlackOp()` is null and skips
-rooting, then calls `destroyW0r1dD43m0n` as on the other path. Unit-tested (tools/tests/test_finish_node.py) only:
-a disposable-copy rehearsal from a save with 21 black ops won is still owed before BN7's finish. Winning Operation
+rooting, then calls `destroyW0r1dD43m0n` as on the other path. Unit-tested (tools/tests/test_finish_node.py) and
+rehearsed 2026-12-04 from a save with 21 black ops won, 4 of 4 after one fix
+(docs/evidence/finish-bladeburner-2026-12-04/). Winning Operation
 Daedalus itself only counts the black op and gives rank; the node ends only through this tool. bn7's
 bladeburner_config.json sets `allowDaedalus` true so the controller attempts it; bn6's default stays false.
 

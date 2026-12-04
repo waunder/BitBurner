@@ -1,0 +1,14 @@
+03:21:40 copy loaded {'node': 7, 'nodeResetAt': 1796163155535, 'sfLevel': 0, 'installed': 50, 'redPill': False, 'hacking': 313, 'scripts': []} 21 {1: 2, 5: 3, 4: 3, 2: 1, 15: 1, 10: 3, 6: 1, 12: 3, 11: 3}
+03:25:09 driver --next 14 --go -> exit 1
+[2026-12-04 03:21:51] finish: profile bn14: builds and passes its tests
+[2026-12-04 03:21:51] finish: plan {"from": 7, "next": 14, "path": "bladeburner", "profile": "bn14", "switch": true, "callback": "none", "resetAt": 1796163155535}
+[2026-12-04 03:21:56] finish: backup pre-finish-bn7-20261204-032155.json.gz decoded: BitNode 7, run stamp 1796163155535, ready by bladeburner
+[2026-12-04 03:22:00] finish: ran finish_node.js 14 callback=none path=bladeburner: typed
+[2026-12-04 03:25:09] finish: STOP: not finished after 180s: save still shows BitNode 7 from 1796163155535; script said {"ts":1796379716381,"args":[14,"none",1796163155535,"bladeburner"],"step":"started"}
+[2026-12-04 03:25:09] finish: removed finish_node.js
+[2026-12-04 03:25:09] finish: the save is unchanged unless the line above says otherwise; backup pre-finish-bn7-20261204-032155.json.gz
+03:25:13 FAIL BN7 to BN14 finishes by the bladeburner path and enters [{"node": 7, "nodeResetAt": 1796163155535, "sfLevel": 0, "installed": 50, "redPill": false, "hacking": 313, "scripts": []}, {"1": 2, "5": 3, "4": 3, "2": 1, "15": 1, "10": 3, "6": 1, "12": 3, "11": 3}]
+03:25:13 FAIL profile bn14, residents up, driver exit 0 [1, "bn7", []]
+03:25:13 PASS game holds bn14 files, no finish script []
+03:25:13 FAIL installs approved for the new run {"node": 7, "run": 1, "nodeResetAt": 1796163155535, "ken": "I have almost completely following your guidance for our path through the bitnodes. I am content to hand that to you completely. For completion of this game, its in your hands", "date": "2026-12-01", "by": "tools/finish_node.py under the handover of 2026-11-22 (AGENTS.md)"}
+03:25:14 TOTAL 1 of 4

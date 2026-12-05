@@ -330,7 +330,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-05 01:12 Mac (scheduled): BN14 run 1 cycle 9, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 21:56 Dec 4; 30 augmentations, hacking 575 (Daedalus needs 2500), cash $20t, karma -54.7k, gang 12 members (Slum Snakes rep 1.91m, covering the 1.875m needed), grafting Embedded Netburner Module DMA Upgrade (entropy 3), 8 sleeves on shock recovery (~42), MCP and 5 stacks running, contract submit accepted, IPvGO 298 games (bonus +58% hack power). Advisor wait (4h cycle minimum, 44m more). World Daemon not ready (no Red Pill). Number review row 6: stack budgets stay at their starting size while the need falls, so the XP filler leaves RAM idle (docs/opportunities.md); no live change.
+**2026-12-05 03:12 Mac (scheduled): BN14 run 1 cycle 9, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. At 03:11: 31 augmentations (no install since 21:56 Dec 4), hacking 580 (Daedalus needs 2500), cash $44t, karma -55k, gang 12 members (territory 26%), grafting SPTN-97 (entropy 4, due about 03:22), 8 sleeves on shock recovery (~31), hacking income about $4.8b/s, IPvGO 325 games, contract watcher ok (0 waiting). Advisor says install since about 01:55; auto install waits for the graft, and the graft controller starts no new one under an install verdict (code), so it should fire about 03:30 (not yet observed). World Daemon not ready (no Red Pill). Number review row 3: stacks hold far less RAM in flight than their budgets; no live change.
 
 ## Daedalus ready (2026-11-16 21:35)
 

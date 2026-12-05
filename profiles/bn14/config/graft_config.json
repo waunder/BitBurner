@@ -13,5 +13,7 @@
   "allowDuringKarma": false,
   "focus": true,
   "cooldownMs": 600000,
+  "disabledInRun": 1796380086566,
+  "disabledWhy": "2026-12-05 09:xx check-in: back-to-back grafts left no player time for Daedalus favor (150 opens the donation for The Red Pill). Remove disabledInRun once The Red Pill is bought to graft again.",
   "stage": "BN14 run 1 (copied from bn12 2026-11-22): live grafting as in BN12 (Ken approved live grafting 2026-11-18 12:30). Hacking level x0.4 makes hacking-multiplier grafts worth more here. To stop it late in a run set disabledInRun to the run's nodeResetAt."
 }

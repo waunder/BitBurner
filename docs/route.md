@@ -72,3 +72,5 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
   0.5 -> 0.8; Daedalus 30. The donation threshold is read from the game everywhere it gates. Tested: builds, staged copy 712 of 712
   pass, finish_node preflight plans BN12 -> BN3 as a bn3 switch. Not yet: whether hacking carries the early economy at 1/125 of
   BN1 server money or the gang must; whether BN12's approved gangCycleSettles/installRedPillAlone carry over; a fresh-BN3 copy rehearsal.
+- 2026-12-04 17:15 (check-in): bn3 staged with the current core (including the 12-04 contract worker and IPvGO fixes): 716 of 716 pass.
+  Still not done: the fresh-BN3 copy rehearsal and the open questions above.

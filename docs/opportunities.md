@@ -387,3 +387,7 @@ Row 9 (2026-12-03): the existing switch would do it without code: `cloud_ram` "v
 ## BN7 IPvGO (2026-12-03, number review row 22)
 
 `ipvgo_player.js` is delivered but not running; home has spare RAM (512 of 1,024GB used). Playing Tetrads would add combat levels. Not started: black ops currently wait on Bladeburner rank, and the win rate and freeze risk of a new opponent are unmeasured. Revisit if a black op is held by success chance instead of rank (and for BN14).
+
+## Stale stack budgets idle the fleet (2026-12-05, BN14)
+
+`stack_manager.js` fixes a stack's `ramBudget` when it starts, and `xp_filler.js` keeps clear the sum of budgets. As hacking rises, batch times shorten and the RAM needed falls (omega-net 2.0PB budget vs 0.76PB needed; the-hub 2.9PB vs 1.2PB). Idea: the filler reserves min(budget, current `ramNeeded`). Before changing: sample in-flight RAM over several drains, and measure the filler's exp per PB. Risk: a reset or re-prep may need more than `ramNeeded`.

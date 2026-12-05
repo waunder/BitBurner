@@ -330,7 +330,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-05 05:12 Mac (scheduled): BN14 run 1 cycle 10, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 03:24. At 05:11: 49 augmentations, hacking 2635 (World Daemon needs 15000), cash $4.0q, karma -55k, gang 12 members (territory 43%), Daedalus joined (rep 264, favor 0), grafting Cranial Signal Processors Gen V (entropy 5), 8 sleeves on shock recovery (~19), MCP harvesting fulcrumtech, IPvGO 353 games, contract watcher ok (0 waiting). Advisor wait (4h gang cycle minimum, 2.2h left). World Daemon not ready (no Red Pill). Number review row 7: home RAM is idle but cost nothing that would have been kept; no change. Nothing built or changed in code.
+**2026-12-05 07:12 Mac (scheduled): BN14 run 1 cycle 10, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. No install since 03:24. At 07:11: 52 augmentations, hacking 4377 (World Daemon needs 15000), cash $17.6q, karma -55.8k, gang 12 members (territory 63%), Daedalus rep 4.6k (favor 0, projected 8 of 150), grafting Neural Accelerator (entropy 0 since violet Congruity at 05:28), 8 sleeves on shock recovery (~8), MCP preparing fulcrumtech, IPvGO 380 games (210 won), contract watcher ok (0 waiting). Advisor wait (4h gang cycle minimum, 12m left). World Daemon not ready (no Red Pill). Number review row 14 (grafting): times match predictions; grafts chain back to back, so the player does no Daedalus work while any candidate passes. No change; docs/opportunities.md "BN14 grafting vs Daedalus favor".
 
 ## Daedalus ready (2026-11-16 21:35)
 

@@ -4,6 +4,12 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-05 BN14 grafting vs Daedalus favor
+
+Finding: the graft controller starts the next graft as soon as one ends, so the player never works for Daedalus. The advisor's "555h" for favor 150 is the rate with no faction work, not a forecast.
+Evidence: graft_log: Cranial Signal Processors Gen V 1.184h vs 1.189h predicted, ENM Core V2 1.367h vs 1.366h. graft_logic compares a graft's value per hour with the next augmentation's (alternativeRate 0.238/h); the Daedalus favor gate is not in that comparison, and the next graft starts in the same tick the last finishes. Daedalus rep rose 174 to 4558 from 05:00 to 07:10 (about 2k/h, no faction work); NiteSec faction work this cycle gave about 30-40k/h at hacking ~1900. Favor 150 needs about 462k rep in all (estimate), so roughly 8-12h of player work (inferred). Grafts also raise the hacking multiplier toward 15000, so which should go first is not established.
+Expected gain: unknown until the order is compared. Status: open. Next step: add up the hours of graft candidates that still pass and their hacking gain; if they delay The Red Pill more than they speed the climb to 15000, set `disabledInRun` in profiles/bn14/config/graft_config.json.
+
 ## 2026-12-04 Stacks earn about 45% of their estimate (BN14)
 
 Finding: phantasy $116m/s measured vs $336m/s estimated, max-hardware $59m/s vs $140m/s; batches launch at 1.0-1.2/s against 2/s intended (500ms spacing). Allowing for the first weaken wait, phantasy is still near 43%.

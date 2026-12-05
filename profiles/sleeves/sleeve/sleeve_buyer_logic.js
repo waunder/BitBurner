@@ -159,6 +159,15 @@ export function sleeveAugHold({ sleeves = [], batchShare = 0.5, wanted = null, f
   return need <= Math.max(0, Number(max) || 0) ? need : 0
 }
 
+/** Why nothing is bought, naming the gate that stops sleeve augmentations. */
+export function saveReason({ sleeves = [], augLimit = 0, freshOnly = false, freshExp = 1000 } = {}) {
+  if (!(augLimit > 0)) return "no cash for sleeve augmentations now (reserve, or late in the cycle)"
+  const ready = sleeves.filter((s) => Number(s.shock) === 0)
+  if (!ready.length) return "sleeve augmentations sell only at shock 0; no sleeve is there yet"
+  if (freshOnly && !ready.some((s) => (Number(s.exp) || 0) < freshExp)) return "karma crime: only fresh sleeves buy, and none at shock 0 is fresh"
+  return "no affordable sleeve augmentation batch"
+}
+
 /** A Covenant sleeve first, then augmentations, then memory; `covenant` is null outside The Covenant. */
 export function chooseNextPurchase({ covenant = null, aug = null } = {}) {
   if (covenant?.kind === "sleeve") return covenant

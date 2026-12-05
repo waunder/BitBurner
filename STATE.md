@@ -330,7 +330,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-04 13:12 Mac (scheduled): BN14 run 1 cycle 5, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 11:24; at 13:11: 11 augmentations, hacking 285, cash about $114b, karma -16.5k of -54k (about 3.7k/h since 11:15, so roughly 10h to the gang, estimate), 8 sleeves on Homicide, no graft pick. Advisor wait (4.7h for Cranial Signal Processors Gen I). Contract watcher fix holding (scan ok, worker mcp-worker-16, a submit accepted). IPvGO 139 games recorded, bonus +42% hack power. World Daemon not ready (no Red Pill). Number review row 2: running stacks earn about 45% of their estimate (docs/opportunities.md). Nothing built.
+**2026-12-04 19:12 Mac (scheduled): BN14 run 1 cycle 8, healthy; fixed a sleeve buyer label.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 17:48; at 19:11: 15 augmentations, hacking 316, cash $21.5b, karma -43.9k of -54k (about 4.5k/h since 17:11, so roughly 2h to the gang, estimate), 8 sleeves and player on Homicide, MCP preparing crush-fitness, contract watcher ok, IPvGO 113 wins of 217, no graft pick. Advisor build. World Daemon not ready (no Red Pill). Number review row 16: the sleeve buyer said no augmentation was affordable while the real block was sleeve shock (about 70; none bought this run); the reason now names the gate (bn14 staged tests 717 pass, pushed, restarted, live reason read back).
 
 ## Daedalus ready (2026-11-16 21:35)
 

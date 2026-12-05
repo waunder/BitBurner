@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { chooseNextPurchase, chooseSleeveAugBatch, chooseSleevePurchase, eligibility, memoryCost, payoff, sleeveAugHold, smoothIncome } from "./sleeve_buyer_logic.js"
+import { chooseNextPurchase, chooseSleeveAugBatch, chooseSleevePurchase, eligibility, memoryCost, payoff, saveReason, sleeveAugHold, smoothIncome } from "./sleeve_buyer_logic.js"
 
 test("sleeveAugHold is the cash for the cheapest acceptable batch, capped", () => {
   const augs = [{ name: "a", cost: 10e6 }, { name: "b", cost: 2e6 }, { name: "c", cost: 5e6 }, { name: "d", cost: 50e6 }]
@@ -132,3 +132,10 @@ test("purchase order: Covenant sleeve, then augmentation, then memory", () => {
   assert.equal(chooseNextPurchase({}).kind, "save")
 })
 
+
+test("saveReason names the gate", () => {
+  assert.match(saveReason({ sleeves: [{ shock: 70 }], augLimit: 1e9 }), /shock 0/)
+  assert.match(saveReason({ sleeves: [{ shock: 0 }], augLimit: 0 }), /no cash/)
+  assert.match(saveReason({ sleeves: [{ shock: 0, exp: 5000 }], augLimit: 1e9, freshOnly: true }), /fresh/)
+  assert.match(saveReason({ sleeves: [{ shock: 0, exp: 0 }], augLimit: 1e9 }), /affordable/)
+})

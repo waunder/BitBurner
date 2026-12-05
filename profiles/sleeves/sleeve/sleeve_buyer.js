@@ -9,7 +9,7 @@
  * Start: run sleeve_buyer.js
  * @param {NS} ns
  */
-import { BN6_SLEEVE_AUGS, boughtFromCost, chooseNextPurchase, chooseSleeveAugBatch, chooseSleevePurchase, eligibility, sleeveAugHold, smoothIncome } from "sleeve_buyer_logic.js"
+import { BN6_SLEEVE_AUGS, boughtFromCost, chooseNextPurchase, chooseSleeveAugBatch, chooseSleevePurchase, eligibility, saveReason, sleeveAugHold, smoothIncome } from "sleeve_buyer_logic.js"
 import { lateCycleLimit } from "capital_logic.js"
 
 const STATUS = "sleeve_buyer_status.json"
@@ -89,6 +89,7 @@ export async function main(ns) {
       augs: augLimit > 0 && s.shock === 0 && (!freshOnly || s.exp < 1000) ? offers[i] : [] }))
     const batchShare = Number(policy.sleeveAugBatchShare) || 0.5
     const pick = chooseNextPurchase({ covenant, aug: chooseSleeveAugBatch({ sleeves: augs, spendable: augLimit, wanted, freshOnly, batchShare }) })
+    if (pick.kind === "save") pick.reason = saveReason({ sleeves: list, augLimit, freshOnly })
     // Cash capital_manager keeps from cloud buys while sleeve augs may still buy (early phase only).
     const augHold = wiped.limit > 0 && pick.kind === "save" ? sleeveAugHold({ batchShare, wanted, freshOnly,
       max: policy.sleeveAugHoldMax ?? 150e6, sleeves: list.map((s, i) => ({ ...s, augs: offers[i] })) }) : 0

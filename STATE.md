@@ -330,7 +330,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-04 21:12 Mac (scheduled): BN14 run 1 cycle 8, healthy; the gang is formed.** Karma -54,053 reached; Slum Snakes gang formed about 21:01 (3 members, all Train Combat, reputation mode, 0 of 1.875m faction rep). Remote API connected, DevTools up, no pause files, run page no alerts. Last auto install 17:48; at 21:11: 15 augmentations, hacking 377, cash $11.6t, MCP income about $2.1b/s, 8 sleeves on shock recovery (shock 65, controller's rule now that karma is done), grafting OmniTek InfoLoad (started 21:01), IPvGO 130 wins of 245, contract watcher ok. Advisor wait (4h gang cycle minimum, 37m left). World Daemon not ready (no Red Pill). Number review row 23: money panel rows add up to cash exactly; no change. Nothing built or changed in code.
+**2026-12-04 23:12 Mac (scheduled): BN14 run 1 cycle 9, healthy, nothing to fix.** Remote API connected, DevTools up, no pause files, run page no alerts. Auto install confirmed 21:56; at 23:11: 28 augmentations, hacking 481, cash $21.5b, karma -54k (gang formed), gang 12 members on Terrorism, Slum Snakes rep 180k of 1.875m, territory 14.3%, 8 sleeves on shock recovery (shock 54), grafting Cranial Signal Processors Gen III, IPvGO 148 wins of 272 (bonus +42% hack power), contract watcher ok. Advisor wait (4h gang cycle minimum, 2.7h left). World Daemon not ready (no Red Pill). Number review row 12: aug weights still fit; no change. Nothing built or changed in code.
 
 ## Daedalus ready (2026-11-16 21:35)
 

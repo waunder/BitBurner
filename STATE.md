@@ -346,7 +346,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-05 15:13 Mac (scheduled): BN14 run 1 cycle 12; the game is closed, Ken alerted to relaunch it.** Bitburner and Steam stopped about 14:53 (Remote API closed 14:53:56, code 1001; no reboot since Dec 4 15:07; cause not established). DevTools down; the run page had already alerted his phone 14:57-15:02. Check-ins do not launch the game. Last autosave 14:53. Before it closed: auto install confirmed 14:37 (79 augmentations), Daedalus favor 152.6 (donations open), cash about $865t, install plan is The Red Pill with a $3.4t donation, no Red Pill yet. World Daemon not ready. Next check: game running, The Red Pill install, then grafting back on if it helps.
+**2026-12-06 07:12 Mac (scheduled): BN3 run 1 cycle 5, healthy, nothing to fix.** Remote API connected, pull ok, DevTools up, no pause files, run page no alerts, state saved 07:10. Auto install fired 05:13 (verdict install; backup saves/pre-install-auto-20261206-0513.json.gz ok; exit 0; confirmed 05:15); now 7 augmentations installed, none queued. At 07:10: node 3, hacking 387, cash $208m, karma -47.1k, player and 8 sleeves on Homicide (shock 81). World Daemon not ready (needs 6000 hacking, no Red Pill). Nothing built or changed; number review not done. Next finish: BitNode 8.
 
 ## Daedalus ready (2026-11-16 21:35)
 

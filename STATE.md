@@ -348,7 +348,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-06 07:12 Mac (scheduled): BN3 run 1 cycle 5, healthy, nothing to fix.** Remote API connected, pull ok, DevTools up, no pause files, run page no alerts, state saved 07:10. Auto install fired 05:13 (verdict install; backup saves/pre-install-auto-20261206-0513.json.gz ok; exit 0; confirmed 05:15); now 7 augmentations installed, none queued. At 07:10: node 3, hacking 387, cash $208m, karma -47.1k, player and 8 sleeves on Homicide (shock 81). World Daemon not ready (needs 6000 hacking, no Red Pill). Nothing built or changed; number review not done. Next finish: BitNode 8.
+**2026-12-06 11:12 Mac (scheduled): BN3 run 1 cycle 7, healthy, nothing to fix.** Remote API connected (pull ok), DevTools up, no pause files, run page reachable. Auto install fired 09:22 (verdict install; backup saves/pre-install-auto-20261206-0921.json.gz ok; exit 0; confirmed 09:24); now 9 augmentations installed, none queued. At 11:10: node 3, hacking 412, cash $301m, karma -54.7k, gang Slum Snakes (8 members), player on NiteSec hacking work, 8 sleeves on shock recovery (shock 60). World Daemon not ready (needs 6000 hacking, no Red Pill). Nothing built or changed; number review not done. Next finish: BitNode 8.
 
 ## Daedalus ready (2026-11-16 21:35)
 

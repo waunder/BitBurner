@@ -27,6 +27,10 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 05:13 (check-in): BN8 gives WSE and TIX API free but not 4S data ($25b), and stock_engine.js trades only with 4S
+  (access bought at $75b cash), so "as in bn11" would earn nothing. Built and unit tested (5 pass), in no manifest:
+  core/capital/stock_estimate_logic.js (forecast and volatility from price history). Still needed: pre-4S trading rules,
+  a simulated-market measurement, shorting, profiles/bn8, and a fresh-BN8 copy rehearsal.
 - 2026-12-07 03:12 (check-in): BN8 is next after BN3 and no profile covers it (profiles/ has no bn8), so tools/finish_node.py
   would refuse a finish into 8. Needed: profiles/bn8 with the core stock engine on (as in bn11) as the only income, then a
   fresh-BN8 copy rehearsal. Do not add a partial profile listing BitNode 8: a passing preflight lets a check-in finish into it.

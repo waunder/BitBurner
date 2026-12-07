@@ -10,6 +10,7 @@ Cycle 6, 13:50 to 23:15: the allocator (shadow) refused 24 cloud upgrades, $23.1
 Change that would do it, no code: game file `valuation_flags.json` = {"run": 1796530352341, "kinds": {"cloud_ram": "valued"}}; undo with "own". Not made: the check-in's push was denied by the permission check (Ken's call).
 Not measured: the hacking exp lost with less RAM late in a cycle. Revert if cash/h falls more than 10% early in a cycle (allocator-design.md, C5).
 Also seen: gang reputation about 100/h (observedFactionRepRate 0.029/s) against 5.625m needed, so gang augmentations are out of reach at this rate; mode wanted-recovery, 4 cleaners. Not diagnosed.
+Update 2026-12-07 01:12: gang on Terrorism (8) and Mug People (4); Slum Snakes reputation +1.56k in 60s (about 94k/h, one sample), so about 59h to 5.625m at that rate (rate should change with respect).
 
 ## 2026-12-05 BN14 grafting vs Daedalus favor
 

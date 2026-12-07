@@ -1,3 +1,5 @@
+**2026-12-07 13:25 Mac (scheduled): BN3 run 1 cycle 10, healthy; BN8 spending audit (not live).** Remote API connected (pull ok, none missing), DevTools up, no pause files, run page no alerts. Auto install fired 12:51 (verdict install; backup saves/pre-install-auto-20261207-1251.json.gz ok; exit 0; confirmed 12:53). At 13:11: node 3, hacking 532, cash $53m, karma -268k, 23 augmentations installed, none queued, gang 12 members, territory 14.3%, no graft, entropy 0. Advisor wait (gang cycle minimum, 3.7h more). Contract watcher ok. World Daemon not ready (hacking 532 of 6000, no Red Pill). BN8: the game's current capital_policy.json would let capital_manager spend trading capital on cloud servers and home RAM (read from the code, not observed). Draft values are in profiles/bn8/config/capital_policy.json, not yet listed in the profile. Staged bn8 tests 574 pass, tools tests 130 OK. Next finish: BitNode 8.
+
 **2026-12-07 11:13 Mac (scheduled): BN3 run 1 cycle 9, healthy; BN8 draft profile and a 4S purchase fix (not live).** Remote API connected (pull ok, none missing), DevTools up, no pause files, run page no alerts. Auto install fired 09:43 (verdict install; backup saves/pre-install-auto-20261207-0943.json.gz ok; exit 0; confirmed 09:45). At 11:12: node 3, hacking 605, cash $219m, karma -240k, 22 augmentations installed, none queued, gang 12 members, territory 14.3%, Slum Snakes rep 2.48m, player on Algorithms at Rothman, no graft, entropy 0, MCP preparing syscore, contracts ok (0 waiting; one earlier 'no safe worker' failure cleared on retry), IPvGO 559 of 1019 won. Advisor wait (gang cycle minimum, 2.5h more). World Daemon not ready (hacking 605 of 6000, no Red Pill). BN8: stock_pre4s.js would only have bought 4S at about 10x the intended money (it looked at cash while 90% sits in shares); it now judges net worth and sells to buy. New draft profiles/bn8 with bitnodes empty, so it cannot be entered. Staged bn8 tests 574 pass, tools tests 130 OK. Not run against the game. Cloud valuation switch still waits on Ken. Next finish: BitNode 8.
 
 **2026-12-06 19:12 Mac (scheduled): BN3 run 1 cycle 11, healthy, nothing to fix.** Remote API connected (pull ok, none missing), DevTools up, no pause files, autoinstall log unchanged since 13:50. At 19:10: node 3, hacking 580, cash $604m, karma -56.1k, 11 augmentations installed, 1 queued (The B00ts of Perseus), gang Slum Snakes, player on The Black Hand hacking work, 8 sleeves on shock recovery (shock 14). World Daemon not ready (needs 6000 hacking, no Red Pill). Nothing built or changed; number review not done. Next finish: BitNode 8.
@@ -356,7 +358,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the entry at the top of this file (2026-12-07 11:13).
+See the entry at the top of this file (2026-12-07 13:25).
 
 ## Daedalus ready (2026-11-16 21:35)
 

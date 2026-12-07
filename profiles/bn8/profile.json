@@ -1,0 +1,20 @@
+{
+  "name": "bn8",
+  "description": "DRAFT, not enterable: BitNode 8 (Ghost of Wall Street), stocks are the only income. Core plus the pre-4S stock script.",
+  "extends": [
+    "core"
+  ],
+  "bitnodes": [],
+  "files": {
+    "stock_pre4s.js": "core/capital/stock_pre4s.js",
+    "stock_pre4s_logic.js": "core/capital/stock_pre4s_logic.js",
+    "stock_estimate_logic.js": "core/capital/stock_estimate_logic.js"
+  },
+  "config": {
+    "stock_config.json": "profiles/bn8/config/stock_config.json"
+  },
+  "startup": [
+    "stock_pre4s.js"
+  ],
+  "notes": "Draft 2026-12-07. bitnodes stays EMPTY until a fresh-BN8 copy rehearsal passes: listing 8 lets a check-in finish into it. Still open: whether core residents (capital_manager, money, gang, sleeves, darknet, grafts) spend the trading capital or are useless at zero income; home RAM for stock_pre4s.js beside the early scripts at 32GB; run_target.json and player config for BN8; the route to the World Daemon."
+}

@@ -40,6 +40,13 @@ export async function main(ns) {
   ns.disableLog("ALL")
   const realized = { gain: 0, trades: 0, since: Date.now() }
   let history = {}
+  const sell = (s, shares) => {
+    const price = ns.stock.sellStock(s.sym, shares)
+    if (price > 0) {
+      realized.gain += shares * (price - s.avg) - 2 * COMMISSION
+      realized.trades += 1
+    }
+  }
   while (true) {
     const config = { ...DEFAULT_STOCK_CONFIG, ...(readJson(ns, CONFIG) || {}) }
     const status = { ts: Date.now(), enabled: config.enabled, trade: config.trade, mode: "off", realized }
@@ -49,10 +56,15 @@ export async function main(ns) {
         const requestTs = Number(ns.read(REQUEST)) || 0
         const liq = shouldLiquidate({ verdict, requestTs, now: Date.now(), resetAt: ns.getResetInfo().lastAugReset })
         let has4S = ns.stock.has4SDataTixApi()
-        // 4S is bought out of cash, which includes what the positions have already been sold for
-        const access = accessPurchase({ cash: ns.getServerMoneyAvailable("home"), costs: { api: has4S ? 0 : cost4S(ns) }, config })
+        // 4S is judged on net worth: positions keep most of it invested, so cash alone would only get there at
+        // about ten times as much. When it is worth buying, sell everything and buy in the same update.
+        const held = has4S ? [] : readRaw(ns, false)
+        const access = accessPurchase({ cash: ns.getServerMoneyAvailable("home") + holdingsValue(held), costs: { api: has4S ? 0 : cost4S(ns) }, config })
         status.access = access.why
-        if (access.buy && config.trade && !liq.liquidate) has4S = ns.stock.purchase4SMarketDataTixApi()
+        if (access.buy && config.trade && !liq.liquidate) {
+          for (const s of held) if (s.shares > 0) sell(s, s.shares)
+          has4S = ns.stock.purchase4SMarketDataTixApi()
+        }
         const view = marketView({ raw: readRaw(ns, has4S), history, has4S, config: config.estimate })
         history = view.history
         const orders = decide({ stocks: view.stocks, cash: ns.getServerMoneyAvailable("home"), config, liquidate: liq.liquidate })
@@ -61,14 +73,7 @@ export async function main(ns) {
         status.mode = liq.liquidate ? `liquidating: ${liq.why}` : view.ready ? "trading" : "collecting price history"
         status.orders = { sells: orders.sells.length, buys: orders.buys.length }
         if (config.trade) {
-          for (const o of orders.sells) {
-            const s = view.stocks.find((x) => x.sym === o.sym)
-            const price = ns.stock.sellStock(o.sym, o.shares)
-            if (price > 0) {
-              realized.gain += o.shares * (price - s.avg) - 2 * COMMISSION
-              realized.trades += 1
-            }
-          }
+          for (const o of orders.sells) sell(view.stocks.find((x) => x.sym === o.sym), o.shares)
           for (const o of orders.buys) ns.stock.buyStock(o.sym, o.shares)
         }
         const after = view.stocks.map((s) => {

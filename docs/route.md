@@ -27,6 +27,10 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 11:13 (check-in): draft profiles/bn8 (core + stock_pre4s.js; bitnodes empty, so a finish into 8 still refuses);
+  stock_pre4s.js now buys 4S on net worth. Staged tests 574 pass; not run against the game. Still needed: check which core
+  residents spend the trading capital or are useless in BN8, 32GB start, run target and player config, a fresh-BN8 copy
+  rehearsal, then list bitnode 8.
 - 2026-12-07 09:12 (check-in): core/capital/stock_pre4s.js (+ _logic) trades on estimated forecasts before 4S, then on 4S;
   shares stock_engine.js's config, status and liquidate files (run one of the two). Unit tested with a stand-in ns, in no
   manifest, not run against the game. Still needed: profiles/bn8 (startup stock_pre4s.js; check minOrder and reserve for

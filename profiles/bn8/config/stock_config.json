@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "trade": true,
+  "buyAccess": true,
+  "accessCashMultiple": 3,
+  "reserveCash": 0,
+  "investFraction": 0.9,
+  "buyAbove": 0.575,
+  "sellBelow": 0.5,
+  "minOrder": 20000000.0,
+  "why": "2026-12-07 draft for BN8 (stocks are the only income, $250m start). Thresholds are the engine's; tools/stock_sim.mjs (a model, not the game) showed no difference between minOrder 5m, 20m and 100m, so 20m so a loss does not stop trading. 4S ($25b) is bought at 3x net worth. Not run against the game."
+}

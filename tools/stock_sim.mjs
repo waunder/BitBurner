@@ -73,11 +73,11 @@ const bid = (s) => s.price * (1 - s.spread / 100)
  * One account trading for `updates` market updates. Returns final net worth if sold at the end.
  * source: "estimate" (price history) or "true" (what 4S would show). shorts: also open short positions.
  */
-export function trade({ seed, updates, cash = 250e6, source = "estimate", shorts = false, window = 40, buyAbove = 0.575, sellBelow = 0.5 }) {
+export function trade({ seed, updates, cash = 250e6, source = "estimate", shorts = false, window = 40, buyAbove = 0.575, sellBelow = 0.5, minOrder, investFraction }) {
   const market = createMarket(rng(seed))
   for (let i = 0; i < 500; i++) step(market) // away from the fresh-market starting forecasts
   const estimateConfig = { window, minMoves: Math.min(20, window) }
-  const config = { buyAbove, sellBelow }
+  const config = { buyAbove, sellBelow, ...(minOrder && { minOrder }), ...(investFraction && { investFraction }) }
   const positions = new Map() // sym -> {shares, short, entry}
   let history = {}
   const worthOf = (s, p) => (p.short ? p.shares * (2 * p.entry - ask(s)) : p.shares * bid(s)) - COMMISSION

@@ -80,3 +80,25 @@ test("the script sells everything when the advisor says install", async () => {
   assert.equal(state.shares, 0)
   assert.equal(state.written.holdingsValue, 0)
 })
+
+test("4S is bought on net worth by selling positions", async () => {
+  const { ns, state } = fakeNs({ updates: 31, files: on })
+  let owned = false
+  ns.stock.has4SDataTixApi = () => owned
+  ns.stock.getForecast = () => 0.7
+  ns.stock.getVolatility = () => 0.01
+  ns.stock.purchase4SMarketDataTixApi = () => {
+    if (state.cash < 25e9) return false
+    state.cash -= 25e9
+    return (owned = true)
+  }
+  const next = ns.stock.nextUpdate
+  ns.stock.nextUpdate = async () => {
+    await next()
+    if (state.tick === 30) state.price *= 1000 // the held shares are now worth far more than 3 x $25b
+  }
+  await assert.rejects(main(ns), /stop/)
+  assert.equal(owned, true)
+  assert.equal(state.written.source, "4S")
+  assert.ok(state.written.realized.trades > 0)
+})

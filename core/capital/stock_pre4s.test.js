@@ -40,7 +40,6 @@ function fakeNs({ updates, files }) {
     write: (f, text) => { state.written = JSON.parse(text) },
     getServerMoneyAvailable: () => state.cash,
     getResetInfo: () => ({ lastAugReset: 0 }),
-    getBitNodeMultipliers: () => ({ FourSigmaMarketDataApiCost: 1 }),
     stock: {
       hasTixApiAccess: () => true, has4SDataTixApi: () => false, getForecast: never, getVolatility: never,
       getConstants: () => ({ MarketDataTixApi4SCost: 25e9 }),

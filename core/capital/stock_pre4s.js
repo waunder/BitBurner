@@ -3,7 +3,8 @@
  * stock_engine.js trades only with 4S; this trades on forecasts estimated from price history until 4S is owned,
  * then on the real ones. Run one of the two, never both. Same config, status and liquidate files, so the
  * install guard and the advisor read it unchanged. Needs WSE and TIX API access already (free in BN8).
- * Long only. In no manifest; not yet run against the game.
+ * Long only. For BN8 only (4S price assumed at base). About 27.3GB by the game's RAM table (computed, not measured).
+ * Only in the draft bn8 profile; not yet run against the game.
  * @param {NS} ns
  */
 import { decide, accessPurchase, shouldLiquidate, holdingsValue, DEFAULT_STOCK_CONFIG, COMMISSION } from "./stock_engine_logic.js"
@@ -18,10 +19,9 @@ function readJson(ns, file) {
   try { return JSON.parse(ns.read(file)) } catch { return null }
 }
 
+// BN8 leaves the 4S price at its base; ns.getBitNodeMultipliers would cost 4GB of a 32GB start to learn that.
 function cost4S(ns) {
-  let mult = 1
-  try { mult = ns.getBitNodeMultipliers().FourSigmaMarketDataApiCost || 1 } catch { /* needs SF5; base cost then */ }
-  return ns.stock.getConstants().MarketDataTixApi4SCost * mult
+  return ns.stock.getConstants().MarketDataTixApi4SCost
 }
 
 function readRaw(ns, has4S) {

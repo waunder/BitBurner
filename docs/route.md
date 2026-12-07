@@ -27,6 +27,8 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 15:13 (check-in): BN8: stock_pre4s.js cut from about 31.3GB to 27.3GB (computed, not measured). Still too big for a
+  32GB start: needs an estimate-only trader (about 19.8GB) started before the core residents. Tests pass; not run in the game.
 - 2026-12-07 13:25 (check-in): BN8 spending audit: draft profiles/bn8/config/capital_policy.json (unlisted) stops cloud and large home
   RAM buys from trading capital; list it with a core default of the normal values when enabling bn8. Checked against
   chooseCapitalAction only; not run against the game.

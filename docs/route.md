@@ -27,6 +27,10 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 09:12 (check-in): core/capital/stock_pre4s.js (+ _logic) trades on estimated forecasts before 4S, then on 4S;
+  shares stock_engine.js's config, status and liquidate files (run one of the two). Unit tested with a stand-in ns, in no
+  manifest, not run against the game. Still needed: profiles/bn8 (startup stock_pre4s.js; check minOrder and reserve for
+  $250m), then a fresh-BN8 copy rehearsal.
 - 2026-12-07 07:20 (check-in): tools/stock_sim.mjs (market model from game source, not the game): the stock engine's current
   rules on the price-history estimate gave median 1.57x per 1h, 7.4x per 4h from $250m; shorts add little. Next: let
   stock_engine.js use the estimate when 4S is absent (tested), profiles/bn8, then a fresh-BN8 copy rehearsal.

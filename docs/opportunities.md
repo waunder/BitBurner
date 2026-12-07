@@ -4,6 +4,13 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## BN3 cloud payback (2026-12-06, number review row 9)
+
+Cycle 6, 13:50 to 23:15: the allocator (shadow) refused 24 cloud upgrades, $23.1b (11 at $515m, 13 at $1.34b); the batch it projects costs $15.5b. Refused buys cost 0.02-0.13 v of batch value each (not additive; batch total 0.26 v). Estimate: at MCP's $1.7m/s on 100TB, a $1.34b upgrade (+2TB) takes about 11h to pay back, longer than the cycle had left.
+Change that would do it, no code: game file `valuation_flags.json` = {"run": 1796530352341, "kinds": {"cloud_ram": "valued"}}; undo with "own". Not made: the check-in's push was denied by the permission check (Ken's call).
+Not measured: the hacking exp lost with less RAM late in a cycle. Revert if cash/h falls more than 10% early in a cycle (allocator-design.md, C5).
+Also seen: gang reputation about 100/h (observedFactionRepRate 0.029/s) against 5.625m needed, so gang augmentations are out of reach at this rate; mode wanted-recovery, 4 cleaners. Not diagnosed.
+
 ## 2026-12-05 BN14 grafting vs Daedalus favor
 
 Finding: the graft controller starts the next graft as soon as one ends, so the player never works for Daedalus. The advisor's "555h" for favor 150 is the rate with no faction work, not a forecast.

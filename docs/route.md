@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 03:12 (check-in): BN8 is next after BN3 and no profile covers it (profiles/ has no bn8), so tools/finish_node.py
+  would refuse a finish into 8. Needed: profiles/bn8 with the core stock engine on (as in bn11) as the only income, then a
+  fresh-BN8 copy rehearsal. Do not add a partial profile listing BitNode 8: a passing preflight lets a check-in finish into it.
 - 2026-12-05 21:12 (check-in): finished BN14 run 1 by the World Daemon through tools/finish_node.py (backup pre-finish-bn14-20261205-211228.json.gz), ~35h from entry; Source-File 14.1; entered BitNode 3 (run stamp 1796530352341), profile bn3 live, residents running 21:13. The 19:13 preflight refusal was a chance test failure; it passed at 21:12.
 - 2026-12-04 03:28 (check-in): finished BN7 run 1 by the Bladeburner path (backup pre-finish-bn7-20261204-032804.json.gz), ~60h from entry;
   Source-File 7.1; entered BitNode 14, profile bn14, residents running. Rehearsed on a copy first (one bug found and fixed).

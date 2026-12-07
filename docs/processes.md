@@ -3682,3 +3682,6 @@ one line with `notify.py "<text>"`. Writes `runtime/notify.log`, `runtime/notify
 
 Asked by auto install before every install: is this BitNode run in `tools/install_approvals.json`? Fails
 closed (unreadable save, save behind the cycle, no entry). Run by itself it prints the current answer.
+
+**Stock market simulation (`tools/stock_sim.mjs`, 2026-12-07).** `node tools/stock_sim.mjs [seeds] [updates]` (defaults 40, 600).
+Measures trading rules on a seeded model of the game market; reads and writes no game files.

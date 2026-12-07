@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 07:20 (check-in): tools/stock_sim.mjs (market model from game source, not the game): the stock engine's current
+  rules on the price-history estimate gave median 1.57x per 1h, 7.4x per 4h from $250m; shorts add little. Next: let
+  stock_engine.js use the estimate when 4S is absent (tested), profiles/bn8, then a fresh-BN8 copy rehearsal.
 - 2026-12-07 05:13 (check-in): BN8 gives WSE and TIX API free but not 4S data ($25b), and stock_engine.js trades only with 4S
   (access bought at $75b cash), so "as in bn11" would earn nothing. Built and unit tested (5 pass), in no manifest:
   core/capital/stock_estimate_logic.js (forecast and volatility from price history). Still needed: pre-4S trading rules,

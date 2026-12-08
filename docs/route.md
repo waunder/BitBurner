@@ -27,6 +27,8 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-08 14:51 (build session, HOLD): a build session is working on BN8 in build/bn8-work (a clone). Check-ins leave
+  profiles/bn8 alone until this line is removed; the session removes it when it reports.
 - 2026-12-07 23:13 (check-in): BN8: draft profiles/bn8/config/run_target.json (multipliers from bitburner-src dev, weights unmeasured; 577
   staged tests pass; not run in the game). Still needed: startup order on 32GB, player config, a fresh-BN8 copy rehearsal.
 - 2026-12-07 21:14 (check-in): BN8: stock_early.js hands over to stock_pre4s.js at 128GB home (577 staged tests pass; not run in the

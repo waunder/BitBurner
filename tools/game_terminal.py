@@ -17,6 +17,7 @@ and returns to focused work afterwards unless --stay.
 """
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -101,7 +102,9 @@ def evaluate(ws, msg_id, expression):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("command", help="terminal command, e.g. 'run restart_player.js'")
-    ap.add_argument("--port", type=int, default=9222)
+    # Default $BB_CDP_PORT, else 9222, as tools/save_export.py: a disposable copy sets it, and callers that pass no
+    # --port (tools/auto_install.py) must not reach the real game from a copy (found 2026-12-08, BN8 rehearsal).
+    ap.add_argument("--port", type=int, default=int(os.environ.get("BB_CDP_PORT") or 9222))
     ap.add_argument("--settle", type=float, default=1.5, help="seconds to wait for output")
     ap.add_argument("--stay", action="store_true", help="do not return to focused work")
     args = ap.parse_args()

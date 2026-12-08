@@ -66,6 +66,18 @@ Each run:
    Every change is tested (unit tests, stage.py, node --test). Never `profile.py build` a profile that is not live
    without `--out` to a scratch path: it rewrites sync_manifest.json and the daemon pushes it (docs/lessons.md 13). Leave a dated note in that profile's notes or
    docs/route.md saying what is built, what is tested, and what still needs a disposable-copy rehearsal.
+3b. Look ahead (Ken, 2026-12-08: "go"): each check-in reads the next two BitNodes on docs/route.md and asks what
+   each needs before a finish can enter it (a profile, a rehearsal, a change to core or the live profile). When a
+   rule here stops a check-in from making a change one of them needs (for example: core files that every node
+   runs, the live profile, a rehearsal longer than a check-in), file ONE build request instead of only alerting
+   Ken: a job `/Volumes/ExternalData/observatory-repos/IT/runner/requests/<yyyy-mm-dd>-bitburner-<what>.sh` in the
+   format of that folder's README.md (first lines `# Requested by:`, `# Why:`, `# Reaches:`), which starts a Claude
+   Code build session in this repo with a brief: the blocker, what is already built and tested, the limits of a
+   build session (work in a clone under build/, rehearse on a disposable copy, never touch the real game's ports,
+   push only to this repo's remote). Before filing, check that folder and docs/route.md Progress for a request on
+   the same blocker (`.sh`, `.review.md`, `.go`, `.nogo`, or done): one request per blocker, never a second.
+   Record it in docs/route.md Progress ("build request filed: <file>"). The runner's review and Ken's go/no-go
+   decide whether it runs; this does not loosen any other rule here.
 4. Review one row of docs/number-review.md (step 5c) if time remains.
 5. Replace "Latest check" in STATE.md and put the full entry at the top of docs/check-log.md.
 6. Write runtime/run_report.json ({ts, title, lines}; ts in epoch milliseconds, not text) and push it with ctl-push so the in-game Run report updates.

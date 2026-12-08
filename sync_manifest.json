@@ -143,6 +143,7 @@
     "gang_capital_policy.json": "profiles/bn3/config/gang_capital_policy.json",
     "player_activity_config.json": "profiles/bn3/config/player_activity_config.json",
     "run_target.json": "profiles/bn3/config/run_target.json",
+    "capital_policy.json": "core/config/capital_policy.json",
     "dnet_probe.js": "profiles/bn15/dnet/dnet_probe.js",
     "dnet_deploy.js": "profiles/bn15/dnet/dnet_deploy.js",
     "dnet_lib.js": "profiles/bn15/dnet/dnet_lib.js",

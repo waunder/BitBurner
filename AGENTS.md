@@ -19,6 +19,11 @@ only so long as necessary".
   the next. A real finish waits until `docs/finish-procedure.md` says READY and then follows it.
   Scheduled check-ins finish a ready BitNode themselves (Ken, 2026-11-23: "Yes, automate it"), into the
   node named by `docs/route.md` "Next finish", by `docs/mac-bn10-checkin-task.md`; Ken is told before and after.
+- Look ahead (Ken, 2026-12-08: "go"): check-ins look at the next two route BitNodes. When this guide's rules
+  block a change one of them needs (core or live-profile code, a long rehearsal), a check-in files ONE build
+  request per blocker in `/Volumes/ExternalData/observatory-repos/IT/runner/requests/` (format in its README.md)
+  instead of only notifying Ken; details in `docs/mac-bn10-checkin-task.md` step 3b. No other rule changes.
+  (BN8 stalled 2026-12-07/08 because check-ins only notified.)
 - Not covered: starting a new game over this save, deleting or overwriting it, permanently deleting
   game files, and everything outside the game (`docs/governance.md`). Those still go to Ken.
 Where the older per-run paragraphs below disagree, this one holds.

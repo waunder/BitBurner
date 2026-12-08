@@ -415,7 +415,9 @@ def rates_text(samples: list[dict], start: float, end: float, before_min: float 
 # `pull` archives them into HISTORY. Spending no script recorded is "unattributed".
 
 SPEND_KEYS = ["servers", "sleeves", "gang_expenses", "other", "class", "hospitalization", "hacknet_expenses", "augmentations"]
-EARN_KEYS = ["hacking", "darknet", "codingcontract", "gang", "work", "crime", "hacknet"]
+# stock: the game's counter nets buys (negative) against sales, so it dips while shares are held and counts
+# only what trading has realised. In BN8 it is the only income (2026-12-08).
+EARN_KEYS = ["hacking", "darknet", "codingcontract", "gang", "work", "crime", "hacknet", "stock"]
 # Late-cycle spending outside the batch and the small necessities (TOR, programs) in `other`: baseline B1.
 B1_KEYS = ["servers", "sleeves", "gang_expenses", "class", "hospitalization", "hacknet_expenses"]
 HISTORY = REPO / "runtime" / "spend_history.jsonl"

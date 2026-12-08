@@ -2,6 +2,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { marketView } from "./stock_pre4s_logic.js"
 import { main } from "./stock_pre4s.js"
+import { main as earlyMain } from "./stock_early.js"
 
 const raw = (price, o) => ({ sym: "A", price, ask: price, bid: price, maxShares: 1e9, shares: 0, avg: 0, ...o })
 
@@ -100,4 +101,23 @@ test("4S is bought on net worth by selling positions", async () => {
   assert.equal(owned, true)
   assert.equal(state.written.source, "4S")
   assert.ok(state.written.realized.trades > 0)
+})
+
+test("the estimate-only script buys and sells without touching 4S at all", async () => {
+  const files = { ...on }
+  const { ns, state } = fakeNs({ updates: 40, files })
+  ns.stock.has4SDataTixApi = ns.stock.getConstants = () => { throw new Error("4S touched") }
+  const next = ns.stock.nextUpdate
+  let held = 0
+  ns.stock.nextUpdate = async () => {
+    if (state.tick === 30) {
+      held = state.shares
+      files["augmentation_readiness.json"] = JSON.stringify({ advice: { verdict: "install" } })
+    }
+    await next()
+  }
+  await assert.rejects(earlyMain(ns), /stop/)
+  assert.ok(held > 0)
+  assert.equal(state.shares, 0)
+  assert.equal(state.written.source, "estimate")
 })

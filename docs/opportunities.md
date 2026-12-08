@@ -19,6 +19,8 @@ Not measured: the hacking exp lost with less RAM late in a cycle. Revert if cash
 Also seen: gang reputation about 100/h (observedFactionRepRate 0.029/s) against 5.625m needed, so gang augmentations are out of reach at this rate; mode wanted-recovery, 4 cleaners. Not diagnosed.
 Update 2026-12-07 01:12: gang on Terrorism (8) and Mug People (4); Slum Snakes reputation +1.56k in 60s (about 94k/h, one sample), so about 59h to 5.625m at that rate (rate should change with respect).
 
+Update 2026-12-08 03:12: cycle 2026-12-07 21:31 to 12-08 01:44 (4.2h, run page samples) spent $304b on servers while hacking earned $233b; cash peaked at $20.2b. Daedalus needs $100b held (and hacking 2500; 1045 now), so this spending can delay the join once hacking is close. Whether the valued flag alone would leave $100b is not established.
+
 ## 2026-12-05 BN14 grafting vs Daedalus favor
 
 Finding: the graft controller starts the next graft as soon as one ends, so the player never works for Daedalus. The advisor's "555h" for favor 150 is the rate with no faction work, not a forecast.

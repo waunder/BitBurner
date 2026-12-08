@@ -12,7 +12,8 @@
     "sleeve_controller.js",
     "sleeve_buyer.js",
     "allocator.js",
-    "graft_controller.js"
+    "graft_controller.js",
+    "ipvgo_player.js"
   ],
   "files": {
     "sync_manifest.json": "sync_manifest.json",

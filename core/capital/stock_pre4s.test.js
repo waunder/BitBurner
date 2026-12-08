@@ -41,6 +41,8 @@ function fakeNs({ updates, files }) {
     write: (f, text) => { state.written = JSON.parse(text) },
     getServerMoneyAvailable: () => state.cash,
     getResetInfo: () => ({ lastAugReset: 0 }),
+    getServerMaxRam: () => 32, getServerUsedRam: () => 22, getScriptRam: (f) => (f === "stock_pre4s.js" ? 27.3 : 22),
+    spawn: (f) => { state.spawned = f },
     stock: {
       hasTixApiAccess: () => true, has4SDataTixApi: () => false, getForecast: never, getVolatility: never,
       getConstants: () => ({ MarketDataTixApi4SCost: 25e9 }),
@@ -120,4 +122,20 @@ test("the estimate-only script buys and sells without touching 4S at all", async
   assert.ok(held > 0)
   assert.equal(state.shares, 0)
   assert.equal(state.written.source, "estimate")
+})
+
+test("the estimate-only script hands over once home is large enough, and stops", async () => {
+  const { ns, state } = fakeNs({ updates: 5, files: on })
+  ns.getServerMaxRam = () => 128
+  await earlyMain(ns)
+  assert.equal(state.spawned, "stock_pre4s.js")
+  assert.equal(state.tick, 0)
+})
+
+test("no handover while home has no room for the larger script", async () => {
+  const { ns, state } = fakeNs({ updates: 5, files: on })
+  ns.getServerMaxRam = () => 128
+  ns.getServerUsedRam = () => 125
+  await assert.rejects(earlyMain(ns), /stop/)
+  assert.equal(state.spawned, undefined)
 })

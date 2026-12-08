@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 21:14 (check-in): BN8: stock_early.js hands over to stock_pre4s.js at 128GB home (577 staged tests pass; not run in the
+  game). Still needed: the startup order on 32GB (needs a core startup.js change), then run target, player config and a fresh-BN8
+  copy rehearsal.
 - 2026-12-07 15:13 (check-in): BN8: stock_pre4s.js cut from about 31.3GB to 27.3GB (computed, not measured). Still too big for a
   32GB start: needs an estimate-only trader (about 19.8GB) started before the core residents. Tests pass; not run in the game.
 - 2026-12-07 13:25 (check-in): BN8 spending audit: draft profiles/bn8/config/capital_policy.json (unlisted) stops cloud and large home

@@ -64,6 +64,20 @@ class Approval(unittest.TestCase):
         self.assertFalse(R.approved(state(node=10, sf=3), [{"node": 10, "run": 4}])[0])  # maxed: needs the stamp
         self.assertFalse(R.approved(state(), [])[0])
 
+    def test_a_copy_reads_its_own_save_not_the_steam_autosave(self):
+        from unittest import mock
+        import os
+        import save_export
+        copy = {"node": 8, "sfLevel": 0, "nodeResetAt": 5, "resetAt": 6}
+        with mock.patch.dict(os.environ, {"BB_CDP_PORT": "9633"}), \
+                mock.patch.object(save_export, "read_raw", return_value=b"raw") as read, \
+                mock.patch.object(save_export, "decode", return_value={}), \
+                mock.patch.object(R.rpd, "state_from_save", return_value=copy), \
+                mock.patch.object(R.rpd, "blob_dir", side_effect=AssertionError("Steam autosave read from a copy")):
+            ok, why = R.current(6, [{"node": 8, "run": 1, "nodeResetAt": 5}])
+        read.assert_called_once_with(9633)
+        self.assertTrue(ok, why)
+
 
 if __name__ == "__main__":
     unittest.main()

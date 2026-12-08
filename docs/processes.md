@@ -468,6 +468,10 @@ never touches augmentations. While `mcp.js` is not running on home, it holds bac
 - **Reads:** `capital_policy.json` every pass (`enabled`, `reserve`,
   `homeRamTarget` default 512, `cloudFraction` default 0.5, `cloudDemandFloor` default 0.5, optional `lateCloudDemandFloor` and `earlyCycleHours`, `homeDemandFloor` default 0.5, `lateSpendFraction` default 0.01: after `earlyCycleHours` one home RAM step may cost at most that share of cash; `sleeve_buyer.js` uses the same `lateCycleLimit`). Set `enabled` false
   to stop purchases, or raise `reserve` to protect cash for augmentations.
+  `mcpStarvedCloud` false (bn8 only, 2026-12-08) turns off the cloud server bought for a starved MCP; that path
+  ignores `cloudFraction` and can repeat every 200ms on one stale `mcp_status.json` (a BN8 copy bought ten 64GB
+  servers in a minute). The core default `capital_policy.json` (listed since 2026-12-08) holds the values the
+  game had then.
   Also reads `sleeve_buyer_status.json` `augHold` (early phase, under 2 min old): a cloud server or upgrade
   that would leave cash under it saves instead (`sleeve aug hold $Nm`), so the sleeve buyer's batch can form
   (2026-11-18; `sleeveAugHoldFrom`/`holdsCloudFor` in capital_logic.js). TOR, programs and home RAM ignore it.
@@ -2647,6 +2651,8 @@ runs the same sequence for the browser save, plus a GitHub sync step first.
 - **32GB home, measured BN12 run 2:** startup (3.55GB), supervisor (3.65), crawler (7.1),
   `capital_bootstrap.js` (5.6) and `early_crime.js` (11.25) total 31.15GB, so those two come before
   `mcp.js` in the list and nothing else starts. Any growth over 0.85GB in these five drops the chooser.
+  (2026-12-08: `early_crime.js` is 11.35GB with `ns.fileExists`, 31.25GB in all. It treats the sleeves as owned
+  when the game has no `sleeve_controller.js` (bn8), so it exits once `player_activity_controller.js` runs.)
   At 64GB `capital_manager.js` starts `mcp.js` itself when the steward cannot fit beside it.
 - **Cost:** 3.55GB while running (momentary) — 1.6GB baseline + `ns.ps`
   (0.2GB) + `ns.killall` (0.5GB) + `ns.run`
@@ -2807,7 +2813,8 @@ backup fails; for 2 hours after a failed install. While a fresh
 `aug_install.js` still refuses for a graft, it holds 10 minutes and retries. **Writes:**
 `autoinstall:` lines in `tools/daemon_supervisor.log`, `tools/autoinstall_state.json`.
 
-`tools/game_terminal.py "<command>"` runs one terminal command over DevTools and
+`tools/game_terminal.py "<command>"` runs one terminal command over DevTools (port `--port`, else
+`$BB_CDP_PORT`, else 9222; since 2026-12-08, so a copy's auto install cannot reach the real game) and
 prints the lines it wrote, e.g. `run restart_player.js`. It types the command
 and dispatches Enter from page JavaScript (`Runtime.evaluate` only), leaves
 focused work through "Do something else simultaneously" when the terminal is

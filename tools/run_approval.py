@@ -7,6 +7,7 @@ asks here before every install and holds in any run not listed in tools/install_
     .venv/bin/python3 tools/run_approval.py      prints the current run's answer
 """
 import json
+import os
 from pathlib import Path
 
 import run_page_data as rpd
@@ -38,10 +39,17 @@ def approved(state, entries):
 def current(reset_at=None, entries=None):
     """Fails closed. `reset_at` must match the save's, so an old save cannot vouch for a new run."""
     try:
-        found = rpd.newest_blob(rpd.blob_dir())
-        if not found:
-            return False, "no autosave on disk to tell which run this is"
-        state = rpd.state_from_save(rpd.decode_blob(found[1].read_bytes()))
+        port = os.environ.get("BB_CDP_PORT")
+        if port and port != "9222":
+            # A disposable copy (BB_CDP_PORT set by a rehearsal): its save is in its own browser, and the Steam
+            # autosave on disk belongs to the real game (2026-12-08: a copy's auto install held for that reason).
+            import save_export
+            state = rpd.state_from_save(save_export.decode(save_export.read_raw(int(port))))
+        else:
+            found = rpd.newest_blob(rpd.blob_dir())
+            if not found:
+                return False, "no autosave on disk to tell which run this is"
+            state = rpd.state_from_save(rpd.decode_blob(found[1].read_bytes()))
     except Exception as error:
         return False, f"cannot read the run from the autosave: {error}"
     if reset_at is not None and state["resetAt"] != reset_at:

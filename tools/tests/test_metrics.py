@@ -46,6 +46,12 @@ class ParseTests(unittest.TestCase):
         self.assertTrue(all(x["resetAt"] == R2 for x in cyc))
         self.assertEqual(len(cyc), 12)
 
+    def test_income_rate_ignores_spending(self):
+        s = series(R1, 1, 1000)
+        for i, x in enumerate(s):
+            x["income"] = {"total": 0, "hacking": i * 100.0, "servers": -i * 100.0}
+        self.assertAlmostEqual(M.window_rates(s)["incomePerHour"], 1200.0, places=3)
+
     def test_dotted_faction_names(self):
         self.assertEqual(M.get(sample(1, 1, rep={"The.Dot": 3}), "factionRep.The.Dot"), 3)
 

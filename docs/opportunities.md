@@ -4,6 +4,14 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-08 05:18 check (BN3 run 1, cycle 16)
+
+- **A stack reset costs about three weaken times.** Evidence: stack_status_clarkinc.json reset 05:03:35 (money 47% of max, floor 50%,
+  hackFraction 0.4), income back between 05:14 and 05:16; 2 resets since 03:49. Possible fix: lower hackFraction or a lower
+  health floor; cause of the overshoot not established. Gain unmeasured. Status: open.
+- Cloud spending and Daedalus: this cycle cash reached $15.6t by 05:05 (server buying ended about 04:45), so the $100b gate was
+  met without the valuation switch.
+
 ## 2026-12-07 23:1x check (BN3 run 1, cycle 15)
 
 - **Daedalus join gate ignores money and hacking.** Evidence: `augmentation_readiness.json` floor 'waiting to join Daedalus' at 31

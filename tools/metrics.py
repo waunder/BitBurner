@@ -115,7 +115,8 @@ def window_rates(samples: list[dict]) -> dict:
         "hackExpPerHour": slope_per_hour(used, "exp.hacking"),
         "karmaPerHour": slope_per_hour(used, "karma"),
         "cashPerHour": slope_per_hour(used, "money"),
-        "incomePerHour": slope_per_hour(used, "income.total"),
+        # Gross: the game's income.total is net of purchases, so it only repeated cash/h.
+        "incomePerHour": slope_per_hour([{**s, "earned": earned(s)} for s in used], "earned"),
         "hackingPerHour": slope_per_hour(used, "skills.hacking"),
         "mcpRate": mean(used, "mcpRate"),
         "mcpAvgRate": mean(used, "mcpAvgRate"),

@@ -3,6 +3,16 @@ import assert from "node:assert/strict"
 import { marketView } from "./stock_pre4s_logic.js"
 import { main } from "./stock_pre4s.js"
 import { main as earlyMain } from "./stock_early.js"
+import { readFileSync } from "node:fs"
+
+// The game's RAM count charges 25GB for any identifier "window" or "document" in a script or its imports
+// (2026-12-08: stock_pre4s.js measured 52.3GB in a copy, 25GB of it "window (dom)", from a config key).
+test("no stock script or import names window or document (25GB each in the game's RAM count)", () => {
+  for (const file of ["stock_pre4s.js", "stock_early.js", "stock_pre4s_logic.js", "stock_estimate_logic.js", "stock_engine_logic.js"]) {
+    const code = readFileSync(new URL(`./${file}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")
+    assert.doesNotMatch(code, /\b(window|document)\b/, file)
+  }
+})
 
 const raw = (price, o) => ({ sym: "A", price, ask: price, bid: price, maxShares: 1e9, shares: 0, avg: 0, ...o })
 

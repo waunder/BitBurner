@@ -9,16 +9,18 @@
  */
 
 export const DEFAULT_ESTIMATE_CONFIG = {
-  window: 40,        // price moves used for the estimate (under one 75-update market cycle)
+  span: 40,          // price moves used for the estimate (under one 75-update market cycle)
   minMoves: 20,      // no estimate before this many
 }
+// Not "window": the game's RAM count charges 25GB for any identifier of that name in a script or its imports
+// (observed 2026-12-08: stock_pre4s.js measured 52.3GB, 25GB of it "window (dom)").
 
-/** history: {sym: [price, ...]} oldest first. Adds one price per symbol and keeps window + 1 of them. */
+/** history: {sym: [price, ...]} oldest first. Adds one price per symbol and keeps span + 1 of them. */
 export function recordPrices(history, prices, config) {
-  const { window } = { ...DEFAULT_ESTIMATE_CONFIG, ...(config || {}) }
+  const { span } = { ...DEFAULT_ESTIMATE_CONFIG, ...(config || {}) }
   const next = {}
   for (const [sym, price] of Object.entries(prices)) {
-    next[sym] = [...(history?.[sym] || []), price].slice(-(window + 1))
+    next[sym] = [...(history?.[sym] || []), price].slice(-(span + 1))
   }
   return next
 }
@@ -29,8 +31,8 @@ export function recordPrices(history, prices, config) {
  * volatility: largest move seen; it approaches the true value from below.
  */
 export function estimate(prices, config) {
-  const { window, minMoves } = { ...DEFAULT_ESTIMATE_CONFIG, ...(config || {}) }
-  const recent = (prices || []).slice(-(window + 1))
+  const { span, minMoves } = { ...DEFAULT_ESTIMATE_CONFIG, ...(config || {}) }
+  const recent = (prices || []).slice(-(span + 1))
   let ups = 0
   let moves = 0
   let volatility = 0

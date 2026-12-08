@@ -25,7 +25,7 @@ function series(random, upChance, volatility, moves) {
 
 test("history keeps one more price than the window", () => {
   let history = {}
-  for (let i = 1; i <= 60; i++) history = recordPrices(history, { A: i }, { window: 10 })
+  for (let i = 1; i <= 60; i++) history = recordPrices(history, { A: i }, { span: 10 })
   assert.deepEqual(history.A, [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60])
 })
 

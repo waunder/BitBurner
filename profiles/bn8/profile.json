@@ -13,7 +13,9 @@
   },
   "config": {
     "stock_config.json": "profiles/bn8/config/stock_config.json",
-    "run_target.json": "profiles/bn8/config/run_target.json"
+    "run_target.json": "profiles/bn8/config/run_target.json",
+    "capital_policy.json": "profiles/bn8/config/capital_policy.json",
+    "player_activity_config.json": "profiles/bn8/config/player_activity_config.json"
   },
   "startup": [
     "stock_pre4s.js"

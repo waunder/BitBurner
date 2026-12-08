@@ -1,11 +1,11 @@
 {
   "reserve": 0,
-  "homeRamTarget": 128,
+  "homeRamTarget": 512,
   "homeRamFloor": 64,
   "homeDemandFloor": 0.5,
   "cloudDemandFloor": 2,
   "lateCloudDemandFloor": 2,
   "cloudFraction": 1e-12,
   "earlyCycleHours": 1.5,
-  "why": "2026-12-07 draft for BN8: stocks are the only income, so spending is trading capital. No demand-driven cloud buying (cloudFraction must not be 0: capital_manager reads 0 as 0.5), home RAM up to 128GB (a guess, not measured). Not yet listed in profile.json (see its notes)."
+  "why": "BN8 2026-12-08: stocks are the only income, so spending is trading capital. No demand-driven cloud buying (cloudFraction must not be 0: capital_manager reads 0 as 0.5; cloudDemandFloor 2 is never met). Home RAM, measured in a copy: the core residents take about 166GB and the trader 27.3GB, so the trader first fits at 256GB ($42m to 128GB, then $100.7m to 256GB, from the game's cost formula); aug_install.js needs 54.65GB more at install time, so home goes on to 512GB ($318m) once cash covers it. Home RAM survives installs, and every BN8 install resets cash to $250m anyway."
 }

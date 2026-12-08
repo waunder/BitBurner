@@ -128,6 +128,7 @@
     "mcp_multi_config.json": "core/config/mcp_multi_config.json",
     "gang_capital_policy.json": "core/config/gang_capital_policy.json",
     "player_activity_config.json": "core/config/player_activity_config.json",
-    "run_target.json": "core/config/run_target.json"
+    "run_target.json": "core/config/run_target.json",
+    "capital_policy.json": "core/config/capital_policy.json"
   }
 }

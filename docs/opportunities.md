@@ -4,6 +4,13 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-07 23:1x check (BN3 run 1, cycle 15)
+
+- **Daedalus join gate ignores money and hacking.** Evidence: `augmentation_readiness.json` floor 'waiting to join Daedalus' at 31
+  augmentations, hacking 823 of 2500 (`favorInput.eligible` = augmentation count only), so the 4h gang minimum cannot lapse.
+  Fix if worth it: eligible also needs hacking near 2500. Gain unmeasured (batch is cash-limited, so waiting may pay). Status: open;
+  compare this cycle's batch value at 1.7h (0.16) with its value at install.
+
 ## BN3 cloud payback (2026-12-06, number review row 9)
 
 Cycle 6, 13:50 to 23:15: the allocator (shadow) refused 24 cloud upgrades, $23.1b (11 at $515m, 13 at $1.34b); the batch it projects costs $15.5b. Refused buys cost 0.02-0.13 v of batch value each (not additive; batch total 0.26 v). Estimate: at MCP's $1.7m/s on 100TB, a $1.34b upgrade (+2TB) takes about 11h to pay back, longer than the cycle had left.

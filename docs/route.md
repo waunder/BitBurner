@@ -27,6 +27,8 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-07 23:13 (check-in): BN8: draft profiles/bn8/config/run_target.json (multipliers from bitburner-src dev, weights unmeasured; 577
+  staged tests pass; not run in the game). Still needed: startup order on 32GB, player config, a fresh-BN8 copy rehearsal.
 - 2026-12-07 21:14 (check-in): BN8: stock_early.js hands over to stock_pre4s.js at 128GB home (577 staged tests pass; not run in the
   game). Still needed: the startup order on 32GB (needs a core startup.js change), then run target, player config and a fresh-BN8
   copy rehearsal.

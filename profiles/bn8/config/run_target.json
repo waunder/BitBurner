@@ -1,0 +1,36 @@
+{
+  "goal": "BN8 (Ghost of Wall Street): SF8. Stocks are the only income (scripts, crime, company work, contracts and darknet pay nothing). World Daemon at hacking 3000; the agent finishes it by docs/finish-procedure.md.",
+  "updated": "2026-12-07",
+  "steps": [
+    { "label": "Grow trading capital; home 128GB hands over to the 4S-capable trader" },
+    { "label": "Early installs for multipliers", "install": true, "metric": { "kind": "installed", "target": 3 } },
+    {
+      "label": "Daedalus: 30 augs installed, $100b, hacking 2500",
+      "metrics": [
+        { "kind": "installed", "target": 30 },
+        { "kind": "money", "target": 100000000000 },
+        { "kind": "hacking", "target": 2500 }
+      ]
+    },
+    { "label": "The Red Pill from Daedalus (donations open at favor 0), then hacking 3000" },
+    { "label": "World Daemon: finish (backup first)" }
+  ],
+  "augWeightsWhy": "BN8 draft (2026-12-07, unmeasured): hacking scripts earn nothing, so hacking money and grow are 0; level, exp and faction rep carry the run.",
+  "augWeights": {
+    "hacking": 1,
+    "strength": 0.05,
+    "defense": 0.05,
+    "dexterity": 0.05,
+    "agility": 0.05,
+    "hacking_exp": 0.3,
+    "strength_exp": 0.01,
+    "defense_exp": 0.01,
+    "dexterity_exp": 0.01,
+    "agility_exp": 0.01,
+    "faction_rep": 0.8,
+    "hacking_money": 0,
+    "hacking_grow": 0,
+    "hacking_chance": 0.2,
+    "hacking_speed": 0.3
+  }
+}

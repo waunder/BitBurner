@@ -21,7 +21,9 @@ export async function main(ns) {
   await ns.sleep(10_000)
   while (true) {
     const playerOwned = ns.isRunning("player_activity_controller.js", "home")
-    const sleevesOwned = ns.isRunning("sleeve_controller.js", "home")
+    // A profile without sleeve_controller.js (bn8) leaves the sleeves to nobody: do not wait for it, or this
+    // stays resident for the whole run (BN8 copy 2026-12-08: its 11.25GB kept aug_install.js from fitting at install).
+    const sleevesOwned = ns.isRunning("sleeve_controller.js", "home") || !ns.fileExists("sleeve_controller.js", "home")
     const status = { ts: Date.now(), playerOwned, sleevesOwned }
     if (playerOwned && sleevesOwned) {
       ns.write(STATUS, JSON.stringify({ ...status, action: "exit", reason: "both controllers running" }), "w")

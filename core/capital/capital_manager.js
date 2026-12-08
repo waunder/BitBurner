@@ -5,7 +5,8 @@
  * cloudFraction, saveWindowSec, homeRamFloor, cloudDemandFloor, and optionally lateCloudDemandFloor and
  * earlyCycleHours (cloudDemandFloorFor: a stricter floor late in each install-to-install cycle), and
  * homeDemandFloor (default 0.5: home RAM is bought only while scripts need that share of it), and
- * lateSpendFraction (lateCycleLimit: late in a cycle home RAM may cost at most that share of cash).
+ * lateSpendFraction (lateCycleLimit: late in a cycle home RAM may cost at most that share of cash), and
+ * mcpStarvedCloud (default on; false turns off the cloud server bought for a starved MCP).
  * Writes every purchase, and `cyclePhase`, to `capital_status.json`.
  * Start: `run capital_manager.js` (startup.js launches it).
  * @param {NS} ns
@@ -187,7 +188,9 @@ export async function main(ns) {
       const input = { ...observe(ns, policy), ramUtilization: readUtilization(ns), incomePerSec, saveWindowSec: Number(policy.saveWindowSec) || 300, homeRamFloor: Number(policy.homeRamFloor) || 128, cloudDemandFloor: cyclePhase.floor,
         homeDemand: readHomeDemand(ns), homeDemandFloor: Number(policy.homeDemandFloor ?? 0.5), homeSpendLimit: homeLimit.limit,
         mcpBlocked: !ns.scriptRunning("mcp.js", "home") && ns.getServerMaxRam("home") - ns.getServerUsedRam("home") < ns.getScriptRam("mcp.js", "home"),
-        mcpStarvedRam: readMcpStarvedRam(ns), portsNeeded: readPortsNeeded(ns) }
+        // mcpStarvedCloud false (bn8, where hacking earns nothing): no cloud server for a starved MCP. In a BN8 copy
+        // (2026-12-08) that path bought ten 64GB servers in a minute ($35m of trading capital) on one stale MCP status.
+        mcpStarvedRam: policy.mcpStarvedCloud === false ? 0 : readMcpStarvedRam(ns), portsNeeded: readPortsNeeded(ns) }
       homeBlocked = readHomeBlocked(ns)
       input.homeBlocked = homeBlocked.length > 0
       homeDemand = input.homeDemand

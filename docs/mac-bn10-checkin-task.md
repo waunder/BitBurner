@@ -68,7 +68,7 @@ Each run:
    docs/route.md saying what is built, what is tested, and what still needs a disposable-copy rehearsal.
 4. Review one row of docs/number-review.md (step 5c) if time remains.
 5. Replace "Latest check" in STATE.md and put the full entry at the top of docs/check-log.md.
-6. Write runtime/run_report.json ({ts, title, lines}) and push it with ctl-push so the in-game Run report updates.
+6. Write runtime/run_report.json ({ts, title, lines}; ts in epoch milliseconds, not text) and push it with ctl-push so the in-game Run report updates.
 7. Commit and push coherent changes, ending commit messages with:
    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 8. Alert Ken only for what he would act on now (World Daemon ready, the game stopped saving, an alarm you cannot

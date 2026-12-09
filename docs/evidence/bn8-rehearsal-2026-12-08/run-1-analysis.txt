@@ -1,0 +1,10 @@
+polls 72, 15:03:59 to 17:34:13
+trading segments (first and last poll in 'trading' mode within one cycle):
+  15:11:09-15:46:25   35.3 min  net $  105.74m -> $  115.09m  x1.089
+  16:11:35-16:31:46   20.2 min  net $  123.23m -> $  131.72m  x1.069
+  16:41:50-16:51:56   10.1 min  net $  118.17m -> $  113.95m  x0.964
+  17:02:00-17:24:34   22.6 min  net $  120.24m -> $  130.45m  x1.085
+trading time 1.47h, chained ratio x1.217
+cycle resetAt 1796767392651: 15:03:59-17:34:13, net $2994.11m -> $131.27m spent {"class": 0.58, "servers": 142.63, "other": 7.2} ($m, since that cycle's install), cloud 0, home 256GB, traders seen ['stock_pre4s.js']
+capital purchases seen: [('home', None, 100.68), ('program', 'BruteSSH.exe', 0.5), ('program', 'FTPCrack.exe', 1.5), ('program', 'relaySMTP.exe', 5.0)]
+max traders at once: 1  last stock status: {'mode': 'liquidating: install advisor says install', 'netWorth': 131266784.54631104, 'realized': {'gain': 31671624.269956127, 'trades': 17, 'since': 1796767551508}}

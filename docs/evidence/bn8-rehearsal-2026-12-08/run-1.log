@@ -1,0 +1,65 @@
+15:02:57 export rehearsal-bn8-from-bn3-20261208-1503.json.gz
+15:03:01 copy loaded {'node': 3, 'nodeResetAt': 1796530352341, 'installed': 80, 'redPill': True, 'money': 1968224162738253.5} 30620 {1: 2, 5: 3, 4: 3, 2: 1, 15: 1, 10: 3, 6: 1, 12: 3, 11: 3, 7: 1, 14: 1}
+15:03:55 driver --next 8 --go -> exit 0
+[2026-12-08 15:03:07] finish: profile bn8: builds and passes its tests
+[2026-12-08 15:03:07] finish: plan {"from": 3, "next": 8, "path": "worldDaemon", "profile": "bn8", "switch": true, "callback": "none", "resetAt": 1796530352341}
+[2026-12-08 15:03:12] finish: backup pre-finish-bn3-20261208-150310.json.gz decoded: BitNode 3, run stamp 1796530352341, ready by worldDaemon
+[2026-12-08 15:03:16] finish: ran finish_node.js 8 callback=none path=worldDaemon: typed
+[2026-12-08 15:03:47] finish: DONE: entered BitNode 8; Source-File 3.1, run stamp 1796767392651
+[2026-12-08 15:03:47] finish: removed finish_node.js
+[2026-12-08 15:03:49] finish: profile switch to bn8: exit 0:  deleted graft_controller.js
+  deleted graft_scan.js
+  deleted graft_scan_meta.js
+  deleted restart_dnet_root.js
+  deleted sleeve_buyer.js
+  deleted sleeve_buyer_logic.js
+  deleted sleeve_controller.js
+  deleted sleeve_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-08 15:03:54] finish: run startup.js: typed
+[2026-12-08 15:03:54] finish: installs approved for BitNode 8 run 1 (handover)
+[2026-12-08 15:03:55] finish: residents running in BitNode 8: ['capital_bootstrap.js', 'early_crime.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'startup.js']
+15:03:57 PASS a: finish enters BN8 on profile bn8 [8, {"1": 2, "5": 3, "4": 3, "2": 1, "15": 1, "10": 3, "6": 1, "12": 3, "11": 3, "7": 1, "14": 1, "3": 1}, "bn8", 0]
+15:03:59 entry 64 [] 239917101.5917568 off None
+15:04:31 entry 256 [] 107371352.27635494 off None
+15:05:03 entry 256 [] 107350616.27635494 off None
+15:05:35 entry 256 [] 106821816.27635494 off None
+15:06:06 entry 256 ['stock_pre4s.js'] 106793016.27635494 collecting price history None
+15:06:06 PASS b: home 128GB and exactly one trader, no manual step ["15:04:31", ["15:06:06", ["stock_pre4s.js"]]]
+15:06:06 baseline net worth 106579576.27635494 cash 106793016.27635494
+15:11:09 trade trading estimate net 105735677.88470408 cash 10329244.320342422 home 256 cloud {'count': 0, 'ram': 0}
+15:16:11 trade trading estimate net 106386078.29004413 cash 10119388.320342422 home 256 cloud {'count': 0, 'ram': 0}
+15:21:14 trade trading estimate net 117323621.9457495 cash 10787338.790019065 home 256 cloud {'count': 0, 'ram': 0}
+15:26:15 trade trading estimate net 133386422.77305186 cash 10787338.790019065 home 256 cloud {'count': 0, 'ram': 0}
+15:31:17 trade trading estimate net 129357620.38972113 cash 13083686.861439198 home 256 cloud {'count': 0, 'ram': 0}
+15:36:20 trade trading estimate net 136931969.8958428 cash 13083686.861439198 home 256 cloud {'count': 0, 'ram': 0}
+15:41:23 trade trading estimate net 128386292.02085897 cash 13124057.056010082 home 256 cloud {'count': 0, 'ram': 0}
+15:46:25 trade trading estimate net 115093929.28854163 cash 11444809.7438353 home 256 cloud {'count': 0, 'ram': 0}
+15:51:27 trade liquidating: install advisor says install estimate net 117741392.18463174 cash 117741392.18463174 home 256 cloud {'count': 0, 'ram': 0}
+15:56:29 trade liquidating: install advisor says install estimate net 117741392.18463174 cash 117741392.18463174 home 256 cloud {'count': 0, 'ram': 0}
+16:01:31 trade liquidating: install advisor says install estimate net 117741392.18463174 cash 117741392.18463174 home 256 cloud {'count': 0, 'ram': 0}
+16:06:33 trade liquidating: install advisor says install estimate net 117741392.18463174 cash 117741392.18463174 home 256 cloud {'count': 0, 'ram': 0}
+16:11:35 trade trading estimate net 123228381.55846827 cash 11781977.529507518 home 256 cloud {'count': 0, 'ram': 0}
+16:16:38 trade trading estimate net 139852846.76378202 cash 11781977.529507518 home 256 cloud {'count': 0, 'ram': 0}
+16:21:40 trade trading estimate net 114640421.29864767 cash 11513898.489945918 home 256 cloud {'count': 0, 'ram': 0}
+16:26:43 trade trading estimate net 119132286.84792852 cash 11823078.138489857 home 256 cloud {'count': 0, 'ram': 0}
+16:31:46 trade trading estimate net 131721531.66091853 cash 11823078.138489857 home 256 cloud {'count': 0, 'ram': 0}
+16:36:48 trade liquidating: install advisor says install estimate net 112635088.9649465 cash 112635088.9649465 home 256 cloud {'count': 0, 'ram': 0}
+16:41:50 trade trading estimate net 118172532.3181952 cash 11263924.934859693 home 256 cloud {'count': 0, 'ram': 0}
+16:46:54 trade trading estimate net 113675217.34621109 cash 11308582.705652788 home 256 cloud {'count': 0, 'ram': 0}
+16:51:56 trade trading estimate net 113952559.43334071 cash 11198093.684281215 home 256 cloud {'count': 0, 'ram': 0}
+16:56:58 trade liquidating: install advisor says install estimate net 121031968.94187225 cash 121031968.94187225 home 256 cloud {'count': 0, 'ram': 0}
+17:02:00 trade trading estimate net 120241400.52255905 cash 12104059.26783742 home 256 cloud {'count': 0, 'ram': 0}
+17:07:02 trade trading estimate net 115138132.80602159 cash 11957768.840289444 home 256 cloud {'count': 0, 'ram': 0}
+17:12:04 trade trading estimate net 118019796.9435505 cash 11962032.94946152 home 256 cloud {'count': 0, 'ram': 0}
+17:17:06 trade trading estimate net 119788668.28607415 cash 11962032.94946152 home 256 cloud {'count': 0, 'ram': 0}
+17:17:06 PASS c: net worth after 2.1h above baseline {"base": 106579576.27635494, "end": 119788668.28607415, "ratio": 1.1239364282652875, "from": "15:06:06", "to": "17:17:06", "multi": []}
+17:17:06 PASS d: spending is home RAM and small one-off programs only (read below) {"spent": {"class": 576192, "stock": 87633127.32689342, "servers": 142628647.72364506, "other": 7200000}, "cloud": {"count": 0, "ram": 0}, "purchases": [["home", null, 100683790.34535334, true], ["program", "BruteSSH.exe", 500000, true], ["program", "FTPCrack.exe", 1500000, true], ["program", "relaySMTP.exe", 5000000, true]], "homeRam": 256}
+17:17:18 install 1st try (True, '{\n "ok": true,\n "leftWork": true,\n "output": [\n  "[home /]> home; run aug_install.js --install",\n  "Connected to home",\n  "Cannot run aug_install.js (t=1) on home. This script requires 54.65GB of RAM."\n ],\n "refocus": "refocused"\n}')
+17:17:38 aug_install_status {'ts': 1796744355010, 'money': 430342101626948.6, 'donations': [['Speakers for the Dead', 273920238229], ['Daedalus', 2305090576449]], 'plan': [['Embedded Netburner Module Core V3 Upgrade', 'Slum Snakes', 22500000000], ['Graphene Bionic Legs Upgrade', 'Slum Snakes', 13500000000], ['The Red Pill', 'Daedalus', 0]], 'bought': ['Embedded Netburner Module Core V3 Upgrade', 'Graphene Bionic Legs Upgrade', 'The Red Pill'], 'failed': [], 'neuroflux': 18, 'fluxDonated': 0, 'homeRam': 524288, 'homeCores': 6, 'installed': True}
+17:17:38 liquidate 0
+17:22:42 after liquidate None
+17:22:51 install 2nd try (True, '{\n "ok": true,\n "leftWork": true,\n "output": [\n  "[home /]> home; run aug_install.js --install",\n  "Connected to home",\n  "Cannot run aug_install.js (t=1) on home. This script requires 54.65GB of RAM."\n ],\n "refocus": "refocused"\n}')
+17:34:13 aug_install_status {'ts': 1796744355010, 'money': 430342101626948.6, 'donations': [['Speakers for the Dead', 273920238229], ['Daedalus', 2305090576449]], 'plan': [['Embedded Netburner Module Core V3 Upgrade', 'Slum Snakes', 22500000000], ['Graphene Bionic Legs Upgrade', 'Slum Snakes', 13500000000], ['The Red Pill', 'Daedalus', 0]], 'bought': ['Embedded Netburner Module Core V3 Upgrade', 'Graphene Bionic Legs Upgrade', 'The Red Pill'], 'failed': [], 'neuroflux': 18, 'fluxDonated': 0, 'homeRam': 524288, 'homeCores': 6, 'installed': True}
+17:34:13 FAIL e: install sells shares first, trader back by itself {"sold": false, "installed": null, "back": null}
+17:34:13 TOTAL 4 of 5 ['e: install sells shares first, trader back by itself']

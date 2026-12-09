@@ -1,0 +1,65 @@
+16:18:16 export rehearsal-bn8-from-bn3-20261208-1503.json.gz
+16:18:20 copy loaded {'node': 3, 'nodeResetAt': 1796530352341, 'installed': 80, 'redPill': True, 'money': 1968224162738253.5} 30620 {1: 2, 5: 3, 4: 3, 2: 1, 15: 1, 10: 3, 6: 1, 12: 3, 11: 3, 7: 1, 14: 1}
+16:19:17 driver --next 8 --go -> exit 0
+[2026-12-08 16:18:27] finish: profile bn8: builds and passes its tests
+[2026-12-08 16:18:27] finish: plan {"from": 3, "next": 8, "path": "worldDaemon", "profile": "bn8", "switch": true, "callback": "none", "resetAt": 1796530352341}
+[2026-12-08 16:18:32] finish: backup pre-finish-bn3-20261208-161831.json.gz decoded: BitNode 3, run stamp 1796530352341, ready by worldDaemon
+[2026-12-08 16:18:36] finish: ran finish_node.js 8 callback=none path=worldDaemon: typed
+[2026-12-08 16:19:07] finish: DONE: entered BitNode 8; Source-File 3.1, run stamp 1796771912634
+[2026-12-08 16:19:07] finish: removed finish_node.js
+[2026-12-08 16:19:10] finish: profile switch to bn8: exit 0:  deleted graft_controller.js
+  deleted graft_scan.js
+  deleted graft_scan_meta.js
+  deleted restart_dnet_root.js
+  deleted sleeve_buyer.js
+  deleted sleeve_buyer_logic.js
+  deleted sleeve_controller.js
+  deleted sleeve_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-08 16:19:14] finish: run startup.js: typed
+[2026-12-08 16:19:14] finish: installs approved for BitNode 8 run 1 (handover)
+[2026-12-08 16:19:17] finish: residents running in BitNode 8: ['capital_bootstrap.js', 'early_crime.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'startup.js']
+16:19:18 PASS a: finish enters BN8 on profile bn8 [8, {"1": 2, "5": 3, "4": 3, "2": 1, "15": 1, "10": 3, "6": 1, "12": 3, "11": 3, "7": 1, "14": 1, "3": 1}, "bn8", 0]
+16:19:18 copy auto installer started, pid 73991
+16:19:21 entry 64 [] 239917101.5917568 off
+16:19:53 entry 256 [] 107371352.27635494 off
+16:20:25 entry 256 [] 107371352.27635494 off
+16:20:57 entry 256 [] 107371352.27635494 off
+16:21:30 entry 256 [] 107371352.27635494 off
+16:22:02 entry 256 ['stock_pre4s.js'] 106848312.27635494 collecting price history
+16:22:02 PASS b: home >= 128GB and exactly one trader, no manual step [["16:19:53", 256], ["16:22:02", ["stock_pre4s.js"], 256]]
+16:22:02 baseline net worth (just after the RAM purchases) 106848312.27635494
+16:25:08 trade trading net 102310163.31009941 cash 10430183.306026831 home 256 cloud 0 traded 0.02h installs 0
+16:30:19 trade trading net 121489838.5576534 cash 10127783.306026831 home 256 cloud 0 traded 0.10h installs 0
+16:35:30 trade trading net 115529672.39888044 cash 11848424.011987507 home 256 cloud 0 traded 0.19h installs 0
+16:40:41 trade trading net 107968401.8288727 cash 11455293.934289113 home 256 cloud 0 traded 0.28h installs 0
+16:45:51 trade trading net 104499510.08089283 cash 107172561.96496548 home 256 cloud 0 traded 0.33h installs 0
+16:50:00 trade trading net 108549845.72190832 cash 10718655.866288662 home 256 cloud 0 traded 0.40h installs 0
+16:53:06 INSTALL observed 16:52:04 -> 16:53:06 cash 112033614.37550646 -> 250000000 home 256
+16:55:10 trade trading net 231754112.78881973 cash 24467846.48628372 home 256 cloud 0 traded 0.41h installs 1
+17:00:21 trade trading net 236277974.21759415 cash 20887085.628780127 home 256 cloud 0 traded 0.50h installs 1
+17:05:32 trade trading net 225364338.16102663 cash 22707715.052799374 home 256 cloud 0 traded 0.59h installs 1
+17:10:46 trade trading net 217387045.5712164 cash 22579487.81472832 home 256 cloud 0 traded 0.67h installs 1
+17:15:58 trade trading net 220785192.54225883 cash 21735147.418810368 home 256 cloud 0 traded 0.76h installs 1
+17:20:07 trade trading net 216684749.98307294 cash 21735147.418810368 home 256 cloud 0 traded 0.83h installs 1
+17:25:19 trade trading net 226745011.31004 cash 21736414.1900647 home 256 cloud 0 traded 0.92h installs 1
+17:30:30 trade trading net 232276670.76488215 cash 21736414.1900647 home 256 cloud 0 traded 1.00h installs 1
+17:35:40 trade trading net 213431272.19148546 cash 18120171.780881166 home 256 cloud 0 traded 1.09h installs 1
+17:40:50 trade trading net 210744193.582655 cash 21632407.545466244 home 256 cloud 0 traded 1.18h installs 1
+17:46:00 trade liquidating: install advisor says install net 222202971.96222353 cash 222202971.96222353 home 256 cloud 0 traded 1.19h installs 1
+17:50:07 trade trading net 220279548.34795338 cash 22220571.887438893 home 256 cloud 0 traded 1.24h installs 1
+17:55:18 trade trading net 238888610.38702217 cash 22220571.887438893 home 256 cloud 0 traded 1.33h installs 1
+18:00:28 trade liquidating: install advisor says install net 285005707.45613086 cash 285005707.45613086 home 256 cloud 0 traded 1.40h installs 1
+18:05:38 trade liquidating: install advisor says install net 285005707.45613086 cash 285005707.45613086 home 256 cloud 0 traded 1.40h installs 1
+18:06:41 INSTALL observed 18:05:38 -> 18:06:41 cash 285005707.45613086 -> 250000000 home 256
+18:10:48 trade trading net 248866453.45901775 cash 25015064.495282978 home 256 cloud 0 traded 1.43h installs 2
+18:16:00 trade trading net 226414809.61248413 cash 22069219.55437267 home 256 cloud 0 traded 1.52h installs 2
+18:20:08 trade trading net 233413380.88308012 cash 21838819.55437267 home 256 cloud 0 traded 1.59h installs 2
+18:25:20 trade trading net 261905487.9582788 cash 21758947.55437267 home 256 cloud 0 traded 1.68h installs 2
+18:30:32 trade trading net 287134802.81271493 cash 21758947.55437267 home 256 cloud 0 traded 1.76h installs 2
+18:35:42 trade trading net 268851471.2143129 cash 22647148.240664274 home 256 cloud 0 traded 1.85h installs 2
+18:40:52 trade trading net 279327038.1461851 cash 26338468.178025305 home 256 cloud 0 traded 1.94h installs 2
+18:44:59 PASS c: >= 2h of trading, net worth up over the trading itself (chained segments) and at the end {"tradedHours": 2.0, "chainedRatio": 2.011, "segments": [["16:24:05", "16:43:47", 103458954.98546049, 106218088.83663253], ["16:45:51", "16:51:02", 104499510.08089283, 115711616.25131708], ["16:55:10", "17:41:52", 231754112.78881973, 220242119.52512205], ["17:47:02", "17:59:26", 217026002.41074044, 278245634.86354876], ["18:08:44", "18:44:59", 247385197.57992223, 359244514.8111483]], "base": 106848312.27635494, "end": 359244514.8111483, "multi": []}
+18:44:59 PASS d: only home RAM and small one-off programs (cloud 0; capital purchases home/program/tor) {"kinds": ["home", "program"], "purchases": [["home", null, 100683790.34535334, true], ["program", "BruteSSH.exe", 500000, true], ["program", "FTPCrack.exe", 1500000, true], ["program", "relaySMTP.exe", 5000000, true]], "spentLastCycle": {"class": 576576, "stock": 215884955.82197472, "other": 7200000}, "spentBeforeFirstInstall": {"class": 576192, "servers": 142628647.72364506, "other": 2200000}}
+18:44:59 PASS e: install by the auto installer sells shares first, trader back by itself {"soldAt": "16:52:04", "installAt": "16:53:06", "backAt": ["16:53:06", ["stock_pre4s.js"], "collecting price history"], "autoinstall": ["[2026-12-08 16:19:18] autoinstall: Mac runner started (every 60s)", "[2026-12-08 16:44:25] autoinstall: HOLD verdict install, but the autosave has not caught up with this cycle", "[2026-12-08 17:42:35] autoinstall: HOLD verdict install, but the autosave has not caught up with this cycle", "[2026-12-08 18:00:46] autoinstall: HOLD verdict install, but the autosave has not caught up with this cycle"]}
+18:45:00 TOTAL 5 of 5 []

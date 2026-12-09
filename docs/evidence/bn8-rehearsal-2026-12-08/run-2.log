@@ -1,0 +1,66 @@
+16:00:10 export rehearsal-bn8-from-bn3-20261208-1503.json.gz
+16:00:16 copy loaded {'node': 3, 'nodeResetAt': 1796530352341, 'installed': 80, 'redPill': True, 'money': 1968224162738253.5} 30620 {1: 2, 5: 3, 4: 3, 2: 1, 15: 1, 10: 3, 6: 1, 12: 3, 11: 3, 7: 1, 14: 1}
+16:01:09 driver --next 8 --go -> exit 0
+[2026-12-08 16:00:22] finish: profile bn8: builds and passes its tests
+[2026-12-08 16:00:22] finish: plan {"from": 3, "next": 8, "path": "worldDaemon", "profile": "bn8", "switch": true, "callback": "none", "resetAt": 1796530352341}
+[2026-12-08 16:00:26] finish: backup pre-finish-bn3-20261208-160025.json.gz decoded: BitNode 3, run stamp 1796530352341, ready by worldDaemon
+[2026-12-08 16:00:31] finish: ran finish_node.js 8 callback=none path=worldDaemon: typed
+[2026-12-08 16:01:01] finish: DONE: entered BitNode 8; Source-File 3.1, run stamp 1796770827060
+[2026-12-08 16:01:01] finish: removed finish_node.js
+[2026-12-08 16:01:03] finish: profile switch to bn8: exit 0:  deleted graft_controller.js
+  deleted graft_scan.js
+  deleted graft_scan_meta.js
+  deleted restart_dnet_root.js
+  deleted sleeve_buyer.js
+  deleted sleeve_buyer_logic.js
+  deleted sleeve_controller.js
+  deleted sleeve_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-08 16:01:07] finish: run startup.js: typed
+[2026-12-08 16:01:07] finish: installs approved for BitNode 8 run 1 (handover)
+[2026-12-08 16:01:09] finish: residents running in BitNode 8: ['capital_bootstrap.js', 'early_crime.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'startup.js']
+16:01:12 PASS a: finish enters BN8 on profile bn8 [8, {"1": 2, "5": 3, "4": 3, "2": 1, "15": 1, "10": 3, "6": 1, "12": 3, "11": 3, "7": 1, "14": 1, "3": 1}, "bn8", 0]
+16:01:12 copy auto installer started, pid 71630
+16:01:15 entry 64 [] 239917101.5917568 off
+16:01:47 entry 256 [] 107371352.27635494 off
+16:02:19 entry 256 [] 107371352.27635494 off
+16:02:50 entry 256 [] 107371352.27635494 off
+16:03:23 entry 256 [] 107371352.27635494 off
+16:03:54 entry 256 [] 106856376.27635494 off
+16:04:27 entry 256 [] 106627576.27635494 off
+16:04:59 entry 256 ['stock_pre4s.js'] 106598776.27635494 collecting price history
+16:04:59 PASS b: home >= 128GB and exactly one trader, no manual step [["16:01:47", 256], ["16:04:59", ["stock_pre4s.js"], 256]]
+16:04:59 baseline net worth (just after the RAM purchases) 92513016.27635494
+16:06:00 trade collecting price history net 69835416.27635494 cash 69841176.27635494 home 256 cloud 10 traded 0.00h installs 0
+16:10:10 trade trading net 68361798.30501334 cash 6777614.799481273 home 256 cloud 10 traded 0.05h installs 0
+16:15:20 trade trading net 69309913.04838988 cash 6349883.443468042 home 256 cloud 10 traded 0.14h installs 0
+16:20:30 trade trading net 61078609.4233262 cash 6209032.045911416 home 256 cloud 10 traded 0.22h installs 0
+16:25:41 trade trading net 64364806.15305286 cash 6209032.045911416 home 256 cloud 10 traded 0.31h installs 0
+16:30:52 trade trading net 72146670.08296573 cash 6209032.045911416 home 256 cloud 10 traded 0.40h installs 0
+16:35:00 trade trading net 75570700.15590602 cash 6209032.045911416 home 256 cloud 10 traded 0.47h installs 0
+16:40:11 trade trading net 85706765.8686126 cash 6209032.045911416 home 256 cloud 10 traded 0.55h installs 0
+16:45:21 trade trading net 86355935.58736753 cash 6209032.045911416 home 256 cloud 10 traded 0.64h installs 0
+16:50:32 trade liquidating: install advisor says install net 93592708.88969867 cash 93592708.88969867 home 256 cloud 10 traded 0.71h installs 0
+16:55:43 trade liquidating: install advisor says install net 88592708.88969867 cash 88592708.88969867 home 256 cloud 10 traded 0.71h installs 0
+17:00:54 trade trading net 94770978.14915213 cash 9232113.805057421 home 256 cloud 10 traded 0.78h installs 0
+17:05:01 trade trading net 89106315.76484375 cash 9375010.943796143 home 256 cloud 10 traded 0.85h installs 0
+17:10:11 trade liquidating: install advisor says install net 90174943.14392854 cash 90174943.14392854 home 256 cloud 10 traded 0.85h installs 0
+17:15:23 trade liquidating: install advisor says install net 90174943.14392854 cash 90174943.14392854 home 256 cloud 10 traded 0.85h installs 0
+17:20:34 trade trading net 88165158.05664475 cash 9018330.916845202 home 256 cloud 10 traded 0.85h installs 0
+17:25:45 trade trading net 93015927.51263197 cash 8708144.489286989 home 256 cloud 10 traded 0.93h installs 0
+17:30:55 trade trading net 95325249.13592783 cash 9580897.484493554 home 256 cloud 10 traded 1.02h installs 0
+17:35:03 trade trading net 99995435.57662438 cash 9580897.484493554 home 256 cloud 10 traded 1.09h installs 0
+17:40:13 trade trading net 104022474.59253055 cash 9580897.484493554 home 256 cloud 10 traded 1.17h installs 0
+17:45:24 trade trading net 110207549.38244465 cash 9580897.484493554 home 256 cloud 10 traded 1.26h installs 0
+17:50:34 trade trading net 114941054.8604542 cash 9580897.484493554 home 256 cloud 10 traded 1.35h installs 0
+17:55:44 trade trading net 110515082.76204644 cash 11392805.551774055 home 256 cloud 10 traded 1.43h installs 0
+18:00:55 trade trading net 105106156.34863646 cash 10495121.26089114 home 256 cloud 10 traded 1.52h installs 0
+18:05:02 trade trading net 107314406.0502655 cash 10495121.26089114 home 256 cloud 10 traded 1.59h installs 0
+18:10:13 trade trading net 104999990.063943 cash 10591071.960169986 home 256 cloud 10 traded 1.67h installs 0
+18:15:24 trade trading net 97992862.89959665 cash 10575066.547334135 home 256 cloud 10 traded 1.76h installs 0
+18:20:35 trade trading net 100722666.21253888 cash 9403009.360787332 home 256 cloud 10 traded 1.85h installs 0
+18:25:45 trade trading net 109220084.50500655 cash 9403009.360787332 home 256 cloud 10 traded 1.93h installs 0
+18:30:56 trade trading net 107868668.33533353 cash 11036163.661658138 home 256 cloud 10 traded 2.02h installs 0
+18:35:04 trade trading net 112946359.73282436 cash 11036163.661658138 home 256 cloud 10 traded 2.09h installs 0
+18:40:15 trade liquidating: install advisor says install net 74951774.1409712 cash 74951774.1409712 home 256 cloud 10 traded 2.12h installs 0
+18:45:25 trade liquidating: install advisor says install net 74951774.1409712 cash 74951774.1409712 home 256 cloud 10 traded 2.12h installs 0

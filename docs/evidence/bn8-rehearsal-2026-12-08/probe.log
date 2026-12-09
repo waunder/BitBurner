@@ -1,0 +1,33 @@
+14:57:47 export rehearsal-bn8-from-bn3-20261208-1503.json.gz
+14:57:47 push stock_pre4s.js True
+14:57:47 push stock_pre4s_logic.js True
+14:57:47 push stock_early.js True
+14:57:47 push stock_estimate_logic.js True
+14:57:51 run probe (True, '{\n "ok": true,\n "leftWork": false,\n "output": [\n  "[home /]> home; run ram_probe.js startup.js mcp_supervisor.js hacking/crawler.js capital_bootstrap.js early_crime.js mcp.js maintenance_steward.js money.js stack_manager.js hud_consolidated.js run_report.js player_activity_controller.js xp_filler.js faction_join.js gang_create.js metrics_logger.js capital_manager.js stock_pre4s.js stock_early.js stock_engine.js augmentation_readiness.js gang-controller.js aug_install.js",\n  "Connected to home",\n  "Running script with 1 thread, pid 1 and args: [\\"startup.js\\",\\"mcp_supervisor.js\\",\\"hacking/crawler.js\\",\\"capital_bootstrap.js\\",\\"early_crime.js\\",\\"mcp.js\\",\\"maintenance_steward.js\\",\\"money.js\\",\\"stack_manager.js\\",\\"hud_consolidated.js\\",\\"run_report.js\\",\\"player_activity_controller.js\\",\\"xp_filler.js\\",\\"faction_join.js\\",\\"gang_create.js\\",\\"metrics_logger.js\\",\\"capital_manager.js\\",\\"stock_pre4s.js\\",\\"stock_early.js\\",\\"stock_engine.js\\",\\"augmentation_readiness.js\\",\\"gang-controller.js\\",\\"aug_install.js\\"]."\n ]\n}')
+14:57:56 RAM {
+ "startup.js": 3.55,
+ "mcp_supervisor.js": 3.65,
+ "hacking/crawler.js": 7.1,
+ "capital_bootstrap.js": 5.6,
+ "early_crime.js": 11.25,
+ "mcp.js": 16.95,
+ "maintenance_steward.js": 11.45,
+ "money.js": 3.95,
+ "stack_manager.js": 11.05,
+ "hud_consolidated.js": 16.45,
+ "run_report.js": 2.65,
+ "player_activity_controller.js": 36.8,
+ "xp_filler.js": 8.9,
+ "faction_join.js": 15.6,
+ "gang_create.js": 5.9,
+ "metrics_logger.js": 6.15,
+ "capital_manager.js": 18.95,
+ "stock_pre4s.js": 52.3,
+ "stock_early.js": 46.95,
+ "stock_engine.js": 34.35,
+ "augmentation_readiness.js": 35.35,
+ "gang-controller.js": 42,
+ "aug_install.js": 54.65
+}
+14:57:56 manifest profile bn3
+14:57:57 TOTAL 0 of 0 []

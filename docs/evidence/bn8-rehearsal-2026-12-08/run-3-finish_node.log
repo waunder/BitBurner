@@ -1,0 +1,18 @@
+[2026-12-08 16:18:27] finish: profile bn8: builds and passes its tests
+[2026-12-08 16:18:27] finish: plan {"from": 3, "next": 8, "path": "worldDaemon", "profile": "bn8", "switch": true, "callback": "none", "resetAt": 1796530352341}
+[2026-12-08 16:18:32] finish: backup pre-finish-bn3-20261208-161831.json.gz decoded: BitNode 3, run stamp 1796530352341, ready by worldDaemon
+[2026-12-08 16:18:36] finish: ran finish_node.js 8 callback=none path=worldDaemon: typed
+[2026-12-08 16:19:07] finish: DONE: entered BitNode 8; Source-File 3.1, run stamp 1796771912634
+[2026-12-08 16:19:07] finish: removed finish_node.js
+[2026-12-08 16:19:10] finish: profile switch to bn8: exit 0:  deleted graft_controller.js
+  deleted graft_scan.js
+  deleted graft_scan_meta.js
+  deleted restart_dnet_root.js
+  deleted sleeve_buyer.js
+  deleted sleeve_buyer_logic.js
+  deleted sleeve_controller.js
+  deleted sleeve_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-08 16:19:14] finish: run startup.js: typed
+[2026-12-08 16:19:14] finish: installs approved for BitNode 8 run 1 (handover)
+[2026-12-08 16:19:17] finish: residents running in BitNode 8: ['capital_bootstrap.js', 'early_crime.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'startup.js']

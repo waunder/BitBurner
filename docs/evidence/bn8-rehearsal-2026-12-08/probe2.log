@@ -1,0 +1,113 @@
+15:00:19 export rehearsal-bn8-from-bn3-20261208-1503.json.gz
+15:00:19 push stock_pre4s.js True
+15:00:19 push stock_pre4s_logic.js True
+15:00:19 push stock_early.js True
+15:00:19 push stock_estimate_logic.js True
+15:00:24 run probe (True, '{\n "ok": true,\n "leftWork": false,\n "output": [\n  "[home /]> home; run ram_probe.js startup.js mcp_supervisor.js hacking/crawler.js capital_bootstrap.js early_crime.js mcp.js maintenance_steward.js money.js stack_manager.js hud_consolidated.js run_report.js player_activity_controller.js xp_filler.js faction_join.js gang_create.js metrics_logger.js capital_manager.js stock_pre4s.js stock_early.js stock_engine.js augmentation_readiness.js gang-controller.js aug_install.js",\n  "Connected to home",\n  "Running script with 1 thread, pid 1 and args: [\\"startup.js\\",\\"mcp_supervisor.js\\",\\"hacking/crawler.js\\",\\"capital_bootstrap.js\\",\\"early_crime.js\\",\\"mcp.js\\",\\"maintenance_steward.js\\",\\"money.js\\",\\"stack_manager.js\\",\\"hud_consolidated.js\\",\\"run_report.js\\",\\"player_activity_controller.js\\",\\"xp_filler.js\\",\\"faction_join.js\\",\\"gang_create.js\\",\\"metrics_logger.js\\",\\"capital_manager.js\\",\\"stock_pre4s.js\\",\\"stock_early.js\\",\\"stock_engine.js\\",\\"augmentation_readiness.js\\",\\"gang-controller.js\\",\\"aug_install.js\\"]."\n ]\n}')
+15:00:29 RAM {
+ "startup.js": 3.55,
+ "mcp_supervisor.js": 3.65,
+ "hacking/crawler.js": 7.1,
+ "capital_bootstrap.js": 5.6,
+ "early_crime.js": 11.25,
+ "mcp.js": 16.95,
+ "maintenance_steward.js": 11.45,
+ "money.js": 3.95,
+ "stack_manager.js": 11.05,
+ "hud_consolidated.js": 16.45,
+ "run_report.js": 2.65,
+ "player_activity_controller.js": 36.8,
+ "xp_filler.js": 8.9,
+ "faction_join.js": 15.6,
+ "gang_create.js": 5.9,
+ "metrics_logger.js": 6.15,
+ "capital_manager.js": 18.95,
+ "stock_pre4s.js": 52.3,
+ "stock_early.js": 46.95,
+ "stock_engine.js": 34.35,
+ "augmentation_readiness.js": 35.35,
+ "gang-controller.js": 42,
+ "aug_install.js": 54.65
+}
+15:00:29 manifest profile bn3
+15:00:33 MEM stock_pre4s.js {
+ "ok": true,
+ "leftWork": false,
+ "output": [
+  "[home /]> mem stock_pre4s.js",
+  "This script requires 52.30GB of RAM to run for 1 thread(s)",
+  " 25.00GB | window (dom)",
+  "  2.50GB | stock.getForecast (fn)",
+  "  2.50GB | stock.getVolatility (fn)",
+  "  2.50GB | stock.sellStock (fn)",
+  "  2.50GB | stock.purchase4SMarketDataTixApi (fn)",
+  "  2.50GB | stock.buyStock (fn)",
+  "  2.00GB | stock.getSymbols (fn)",
+  "  2.00GB | stock.getPosition (fn)",
+  "  2.00GB | stock.getPrice (fn)",
+  "  2.00GB | stock.getAskPrice (fn)",
+  "  2.00GB | stock.getBidPrice (fn)",
+  "  2.00GB | stock.getMaxShares (fn)",
+  "  1.60GB | baseCost (misc)",
+  "  1.00GB | getResetInfo (fn)",
+  "  0.10GB | getServerMoneyAvailable (fn)",
+  "  0.05GB | stock.hasTixApiAccess (fn)",
+  "  0.05GB | stock.has4SDataTixApi (fn)"
+ ]
+}
+15:00:38 MEM stock_early.js {
+ "ok": true,
+ "leftWork": false,
+ "output": [
+  "[home /]> mem stock_early.js",
+  "This script requires 46.95GB of RAM to run for 1 thread(s)",
+  " 25.00GB | window (dom)",
+  "  2.50GB | stock.sellStock (fn)",
+  "  2.50GB | stock.buyStock (fn)",
+  "  2.00GB | stock.getSymbols (fn)",
+  "  2.00GB | stock.getPosition (fn)",
+  "  2.00GB | stock.getPrice (fn)",
+  "  2.00GB | stock.getAskPrice (fn)",
+  "  2.00GB | stock.getBidPrice (fn)",
+  "  2.00GB | stock.getMaxShares (fn)",
+  "  2.00GB | spawn (fn)",
+  "  1.60GB | baseCost (misc)",
+  "  1.00GB | getResetInfo (fn)",
+  "  0.10GB | getScriptRam (fn)",
+  "  0.10GB | getServerMoneyAvailable (fn)",
+  "  0.05GB | getServerMaxRam (fn)",
+  "  0.05GB | getServerUsedRam (fn)",
+  "  0.05GB | stock.hasTixApiAccess (fn)"
+ ]
+}
+15:00:42 MEM aug_install.js {
+ "ok": true,
+ "leftWork": false,
+ "output": [
+  "[home /]> mem aug_install.js",
+  "This script requires 54.65GB of RAM to run for 1 thread(s)",
+  "  5.00GB | singularity.getOwnedAugmentations (fn)",
+  "  5.00GB | singularity.getAugmentationsFromFaction (fn)",
+  "  5.00GB | singularity.getAugmentationPrereq (fn)",
+  "  5.00GB | singularity.donateToFaction (fn)",
+  "  5.00GB | singularity.purchaseAugmentation (fn)",
+  "  5.00GB | singularity.installAugmentations (fn)",
+  "  3.00GB | singularity.upgradeHomeRam (fn)",
+  "  3.00GB | singularity.upgradeHomeCores (fn)",
+  "  2.50GB | singularity.getAugmentationRepReq (fn)",
+  "  2.50GB | singularity.getAugmentationPrice (fn)",
+  "  2.40GB | share (fn)",
+  "  2.00GB | getServer (fn)",
+  "  1.60GB | baseCost (misc)",
+  "  1.50GB | singularity.getUpgradeHomeRamCost (fn)",
+  "  1.50GB | singularity.getUpgradeHomeCoresCost (fn)",
+  "  1.00GB | singularity.getFactionRep (fn)",
+  "  1.00GB | getResetInfo (fn)",
+  "  1.00GB | singularity.getFactionFavor (fn)",
+  "  1.00GB | run (fn)",
+  "  0.50GB | getPlayer (fn)",
+  "  0.10GB | getFavorToDonate (fn)",
+  "  0.05GB | getServerMaxRam (fn)"
+ ]
+}
+15:00:43 TOTAL 0 of 0 []

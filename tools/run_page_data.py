@@ -267,7 +267,8 @@ def delivery_alerts(state, now_ms, rows, readiness=None, install_state=None, app
         still = unchanged_for(rows, lambda r: sum(r["earned"].values()) if r.get("earned") else None, now_ms)
         if still is not None and still > 5 * minute:
             add("bad", "No money is arriving", f"Nothing earned for {int(still // minute)} min.")
-    if not state["gang"] and home >= 128 and age > 15 * minute:
+    # BN8: gang softcap is 0 and profiles/bn8 skips crime on purpose, so no karma alarm there.
+    if not state["gang"] and state.get("node") != 8 and home >= 128 and age > 15 * minute:
         still = unchanged_for(rows, lambda r: r.get("karma"), now_ms)
         if still is not None and still > 30 * minute:
             add("bad", "Karma has stopped", f"No movement toward the gang for {int(still // minute)} min.")

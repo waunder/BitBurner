@@ -1,3 +1,9 @@
+**2026-12-08 21:20 Mac (scheduled): BN8 run 1 cycle 2, healthy; auto install worked by itself; fixed a false karma alarm.** Remote API connected (pull ok, none missing), DevTools up, no pause files. Auto install fired 20:35 in BN8 (verdict install; backup saves/pre-install-auto-20261208-2035.json.gz ok; exit 0; confirmed 20:36): this settles the 19:17 "unverified" item. At 21:12: node 8, hacking 236, cash $30.4m, 6 augmentations installed, none queued, cloud 0, home 256GB, player on NiteSec hacking work, sleeves on shock recovery (no controller in bn8, known). Advisor wait (1.8h for Embedded Netburner Module). World Daemon not ready (no Red Pill, hacking 236 of 3000).
+
+Fixed: the run page's "Karma has stopped" alert (it would reach Ken's phone) fired in BN8, where the gang softcap is 0 and profiles/bn8 skips crime on purpose. tools/run_page_data.py now skips it in node 8; tools/tests/test_run_page.py 9 pass. The running run-page LaunchAgent has not been restarted, so the alert may show until it restarts (unverified).
+
+Look ahead: BN9 (draft profiles/bn9, no Hacknet server manager, not enterable) and BN13 (Stanek's Gift) still need builds; no build request filed because this task's prompt forbids changes outside the repository and step 3b needs a file in the IT runner folder. Nothing else built; number review skipped.
+
 **2026-12-08 19:17 Mac (scheduled): BN3 finished, BN8 run 1 live and trading.** Ready: The Red Pill installed, hacking 31464 of 6000, no graft. Preconditions: tree clean, last commit 18:47; the BN8 build session (pid 63280) was still alive but only waiting on timers to read the finish log and git.
 
 Finish: Ken notified 19:12:26; preflight 19:12:16 passed; `finish_node.py --next 8 --go` log runtime/finish-3-to-8-20261208-1912.log; backup saves/pre-finish-bn3-20261208-191237.json.gz decoded; DONE 19:13:15 entered BitNode 8, Source-File 3.1, run stamp 1796782359599; profile switched to bn8; residents running 19:14:11.

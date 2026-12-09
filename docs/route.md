@@ -15,7 +15,7 @@ Owned 2026-11-22: SF 1.2, 2.1, 4.3, 5.3, 6.1, 10.3, 12.1, 15.1. Never finished: 
 | 7 | 9 | 1 | no cloud servers, hacking income 10%, exp 5% | Hacknet servers |
 | 8 | 13 | 1 | hardest: hacking level 25%, exp 10%, gang softcap 0.3 | Stanek's Gift |
 
-**Next finish: BitNode 8** (BN3 run 1 is live, its only run; then BitNode 8). Check-ins read this line
+**Next finish: BitNode 9** (BN8 run 1 is live, its only run; then BitNode 9). Check-ins read this line
 when the World Daemon is ready and update it after each finish.
 
 10 runs from here, counting the current one. Revisit after each; give Ken the reason with any change.
@@ -27,6 +27,11 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-08 19:13 (check-in): finished BN3 run 1 by the World Daemon through tools/finish_node.py (backup
+  pre-finish-bn3-20261208-191237.json.gz), ~70h from entry; Source-File 3.1; entered BitNode 8 (run stamp 1796782359599),
+  profile bn8 live, residents running 19:14, first stock buy by 19:16.
+  Look-ahead: no profile covers BN9 (needs Hacknet servers) or BN13 (needs Stanek's Gift). No build request filed: the
+  scheduled task's prompt forbids changes outside the repository, which step 3b would need.
 - 2026-12-08 18:48 (build session): profiles/bn8 lists bitnode 8. Rehearsal 3 of 3 passed 5 of 5 on a fresh-BN8 copy from the live
   BN3 save (docs/evidence/bn8-rehearsal-2026-12-08/); preflight `finish_node.py --next 8` passed on the live game at 18:46. The next
   check-in finishes BN3 into BN8. Open in BN8: Daedalus needs $100b of cash while the trader holds ~90% in shares (write

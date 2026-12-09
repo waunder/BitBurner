@@ -97,6 +97,17 @@ class RunPage(unittest.TestCase):
         self.assertIn("The Red Pill is bought but not installed", titles({**base, "queued": ["The Red Pill"]}))
         self.assertEqual(titles({**base, "homeRam": 32, "scripts": ["capital_bootstrap.js"]}, readiness=None), [])  # bootstrap
 
+    def test_bn8_money_alarm_waits_for_trader_sales(self):
+        now = NODE_RESET + 90 * 60_000
+        base = {**rpd.state_from_save(save(scripts=("mcp.js", "capital_manager.js"))), "homeRam": 256, "node": 8}
+
+        def titles(quiet_min):
+            rows = [{"ts": now - m * 60_000, "earned": {"stock": 5}, "karma": 0} for m in range(quiet_min, -1, -1)]
+            return [a["title"] for a in rpd.delivery_alerts(base, now, rows, {"ts": now}, None, (True, ""), now)]
+
+        self.assertNotIn("No money is arriving", titles(20))
+        self.assertIn("No money is arriving", titles(50))
+
     def test_thin_keeps_cycle_edges(self):
         rows = [{"ts": i, "resetAt": i // 333} for i in range(2000)]
         kept = {r["ts"] for r in rpd.thin(rows, 50)}

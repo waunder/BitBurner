@@ -1,3 +1,5 @@
+**2026-12-08 17:13 Mac (scheduled): BN3 run 1 cycle 19, healthy; World Daemon ready, finish into BN8 still refused; the BN8 build session is rehearsing.** Remote API connected (pull ok, none missing), DevTools up, no pause files, run page no alarms (one note: World Daemon ready). At 17:12: node 3, hacking 31134 of 6000, The Red Pill installed, 80 augmentations (1 queued), cash $2.87q, no graft, entropy 0. Preflight `finish_node.py --next 8` at 17:12 refused: no single profile covers BitNode 8; --go not run. The build session (pid 63280, started 14:50, build/bn8-work) is running copy rehearsals; no result reported yet, so its hold on profiles/bn8 stands and was respected. No notification. Next finish: BitNode 8.
+
 **2026-12-08 13:13 Mac (scheduled): BN3 run 1 cycle 19, healthy; World Daemon ready, finish into BN8 still refused (no BN8 profile).** Remote API connected (pull ok, none missing), DevTools up, no pause files, run page no alarms (one note: World Daemon ready). Node 3, hacking 30077 of 6000, The Red Pill installed, 80 augmentations (1 queued), cash $1.36q, no graft running, entropy 0, MCP harvesting, contracts 0 waiting. Preflight `finish_node.py --next 8` at 13:12 refused for one reason: no single profile covers BitNode 8. Auto install holds by design (Red Pill owned; left alone). Ken was alerted 07:12 and 09:12; no third notification. **For Ken:** a session with Claude to finish BN8 (core startup.js order, player config, fresh-BN8 copy rehearsal). Next finish: BitNode 8.
 
 **2026-12-08 11:13 Mac (scheduled): BN3 run 1 cycle 19, healthy again after a game renderer crash; still waiting on BN8 to finish.** The Bitburner renderer process crashed at 10:09:47 (macOS report, SIGTRAP; cause not established) and a new one started 10:50:05 (not by a check-in); the run page alerted Ken 10:12-10:16 and cleared 10:50-10:51. At 11:12: Remote API connected (pull ok, none missing), DevTools up, no pause files, resident scripts running, run page has no alarms (one note: World Daemon ready). Node 3, hacking 26194 of 6000, The Red Pill installed, 77 augmentations (1 queued), cash $753t, karma -363k, entropy 5, gang 12 members, territory 14.3%, 8 sleeves on Heist, contracts 0 waiting, IPvGO 731 of 1299 won, advisor wait (gang cycle minimum). Not ready: grafting SmartJaw (ends about 11:15, computed). Finishing also still needs a BN8 profile that does not exist yet (preflight refusal of 09:12; not rerun). Ken was told at 09:12; no second notification. **For Ken:** a session with Claude to finish BN8 (core startup.js order, player config, fresh-BN8 copy rehearsal). Next finish: BitNode 8.
@@ -364,7 +366,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the entry at the top of this file (2026-12-07 21:14).
+See the entry at the top of this file (2026-12-08 17:13).
 
 ## Daedalus ready (2026-11-16 21:35)
 

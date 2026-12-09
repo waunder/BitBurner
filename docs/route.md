@@ -27,6 +27,13 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-08 19:27 (build session, after BN8): draft profiles/bn9, bitnodes EMPTY (not enterable): bn3's stack plus a BN9 run_target;
+  BN9 multipliers read from the game bundle (no cloud servers, home RAM x5, hack exp x0.05, World Daemon hacking 6000). Staged
+  tests 717 pass; not run in the game. Left: a Hacknet server manager (nothing in core uses ns.hacknet), MCP with no cloud,
+  capital policy for x5 home RAM, the 32GB start measured in a copy, a fresh-BN9 copy rehearsal (profile notes list them).
+  For Ken/chat: the 19:13 check-in could not use the new look-ahead step 3b (one build request per blocker) because the
+  scheduled task's own prompt, outside this repo, forbids writes outside the repository; that prompt needs to allow
+  /Volumes/ExternalData/observatory-repos/IT/runner/requests/ for 3b to work. Not changed by this session.
 - 2026-12-08 19:13 (check-in): finished BN3 run 1 by the World Daemon through tools/finish_node.py (backup
   pre-finish-bn3-20261208-191237.json.gz), ~70h from entry; Source-File 3.1; entered BitNode 8 (run stamp 1796782359599),
   profile bn8 live, residents running 19:14, first stock buy by 19:16.

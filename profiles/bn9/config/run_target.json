@@ -1,0 +1,63 @@
+{
+  "goal": "BN9 run 1 (Hacktocracy), DRAFT: SF9.1. No cloud servers (CloudServerLimit 0), home RAM x5 cost, hacking level x0.5, hack exp x0.05, script hack money x0.1, server max money x0.01, crime money x0.5, gang softcap 0.8, darknet money x0.05, World Daemon x2 (hacking 6000). Hacknet nodes are Hacknet servers here (hashes). Stop at the World Daemon: finishing follows docs/finish-procedure.md.",
+  "updated": "2026-12-08",
+  "gangFaction": "Slum Snakes",
+  "steps": [
+    {
+      "label": "Gang: Slum Snakes (karma -54k; crime money x0.25, karma pace unchanged)",
+      "metric": {
+        "kind": "karma",
+        "target": -54000
+      }
+    },
+    {
+      "label": "Early installs for multipliers",
+      "install": true,
+      "metric": {
+        "kind": "installed",
+        "target": 3
+      }
+    },
+    {
+      "label": "Daedalus: 30 augs installed, $100b, hacking 2500",
+      "metrics": [
+        {
+          "kind": "installed",
+          "target": 30
+        },
+        {
+          "kind": "money",
+          "target": 100000000000.0
+        },
+        {
+          "kind": "hacking",
+          "target": 2500
+        }
+      ]
+    },
+    {
+      "label": "The Red Pill from Daedalus (aug rep x3: favor 75 then donations), then hacking 6000"
+    },
+    {
+      "label": "World Daemon: stop for the finish procedure (backup first)"
+    }
+  ],
+  "augWeightsWhy": "BN3 (2026-11-22, unmeasured): BN12 run 2's weights; faction_rep worth more at aug rep x3 (0.5 -> 0.8). Review after the first cycle (docs/number-review.md).",
+  "augWeights": {
+    "hacking": 1,
+    "strength": 0.05,
+    "defense": 0.05,
+    "dexterity": 0.05,
+    "agility": 0.05,
+    "hacking_exp": 0.1,
+    "strength_exp": 0.01,
+    "defense_exp": 0.01,
+    "dexterity_exp": 0.01,
+    "agility_exp": 0.01,
+    "faction_rep": 0.8,
+    "hacking_money": 0.4,
+    "hacking_grow": 0.2,
+    "hacking_chance": 0.2,
+    "hacking_speed": 0.3
+  }
+}

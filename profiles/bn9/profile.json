@@ -1,0 +1,27 @@
+{
+  "name": "bn9",
+  "description": "DRAFT, not enterable: BitNode 9 (Hacktocracy). bn3's stack (core, bn15 darknet, sleeves, grafts) for now; the Hacknet server engine is not built.",
+  "extends": [
+    "core",
+    "bn15",
+    "sleeves"
+  ],
+  "bitnodes": [],
+  "files": {
+    "graft_scan.js": "core/player/graft_scan.js",
+    "graft_scan_meta.js": "core/player/graft_scan_meta.js",
+    "graft_controller.js": "core/player/graft_controller.js"
+  },
+  "config": {
+    "player_activity_config.json": "profiles/bn3/config/player_activity_config.json",
+    "run_target.json": "profiles/bn9/config/run_target.json",
+    "gang_capital_policy.json": "profiles/bn3/config/gang_capital_policy.json",
+    "graft_config.json": "profiles/bn3/config/graft_config.json"
+  },
+  "startup": [
+    "allocator.js",
+    "graft_controller.js",
+    "ipvgo_player.js"
+  ],
+  "notes": "Draft 2026-12-08 by the BN8 build session; bitnodes stays EMPTY (a finish must not enter it). BN9 multipliers read from the game's bundle (Bitburner 3.0.2): hacking level x0.5, other stats x0.45, server max money x0.01, starting money x0.1, starting security x2.5, home RAM cost x5, cloud server limit 0, crime money x0.5, script hack money x0.1, hack exp x0.05, 4S x5/x4, gang softcap 0.8, gang unique augs x0.25, darknet money x0.05, World Daemon x2 (hacking 6000). Reuses bn3's player, gang and graft config (gang income carried BN3 at script money x0.2). STILL NEEDED before listing 9: (1) a Hacknet server manager (no core script touches ns.hacknet today): buy and upgrade servers, spend hashes (sell for money early; later study or server boosts), and decide its home-RAM and cash share; (2) MCP and xp_filler with no cloud (only rooted servers and home); hacking exp x0.05 makes hacking 6000 the long pole; (3) capital_policy for x5 home RAM cost (the core default homeRamFloor 512 is about 5x dearer here); (4) whether the 32GB start fits capital_bootstrap and the residents as in BN8 (measure in a copy); (5) a fresh-BN9 copy rehearsal from the BN8 save."
+}

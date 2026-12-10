@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-10 01:15 (check-in): BN9 blocker found by reading code: xp_filler.js, mcp.js and mcpMulti.js have no hacknet-server
+  exclusion, so their workers would likely cut hash production. Needs a core change (build session). No build request
+  filed (task prompt forbids writes outside the repo).
 - 2026-12-09 23:15 (check-in): BN9 draft has its own capital_policy.json (home RAM floor 256GB, since home costs x5; computed, not
   measured; staged bn9 tests 726 pass). Left: RAM and 32GB start measured in a copy, MCP with no cloud, hash spending beyond money,
   a fresh-BN9 copy rehearsal. bitnodes stays empty.

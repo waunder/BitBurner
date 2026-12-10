@@ -3520,6 +3520,13 @@ current path. Nothing below is called by `mcp.js`.
 
 ---
 
+## Hacknet servers (BN9), added 2026-12-09
+
+`hacknet_manager.js` (`core/capital/`, decisions in `hacknet_logic.js`): sells every 4 hashes for $1m, then buys the server or
+level/RAM/core upgrade that pays back soonest within `maxPaybackHours`. Argument `--dry` spends nothing. Input
+`hacknet_config.json` (optional); output `hacknet_status.json`. Exits where there are no hacknet servers. Buys no cache.
+In no manifest and not yet run in the game.
+
 ## Generated files
 
 All gitignored — they are game output, and the log lives inside the save file,

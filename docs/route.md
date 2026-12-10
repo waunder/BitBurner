@@ -27,6 +27,11 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-09 19:15 (check-in): BN9: core/capital/hacknet_manager.js + hacknet_logic.js sell hashes for money and buy the server or
+  upgrade with the soonest payback (formulas from bitburner-src dev; 4h payback limit is unmeasured; 9 unit tests pass with a
+  stand-in ns). In no manifest, not run in the game. Left: list it in profiles/bn9 with startup and RAM measured, hash spending
+  beyond money, then the other bn9 notes items and a fresh-BN9 copy rehearsal.
+  BN13 (Stanek's Gift) still has nothing. No build request filed (task prompt forbids writes outside the repo).
 - 2026-12-08 19:27 (build session, after BN8): draft profiles/bn9, bitnodes EMPTY (not enterable): bn3's stack plus a BN9 run_target;
   BN9 multipliers read from the game bundle (no cloud servers, home RAM x5, hack exp x0.05, World Daemon hacking 6000). Staged
   tests 717 pass; not run in the game. Left: a Hacknet server manager (nothing in core uses ns.hacknet), MCP with no cloud,

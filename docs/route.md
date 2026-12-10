@@ -27,6 +27,8 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-10 03:15 (check-in): brief for the BN9 worker conflict written, docs/bn9-hacknet-build-brief.md; no build request
+  filed yet (needs a session allowed to write to IT/runner/requests).
 - 2026-12-10 01:15 (check-in): BN9 blocker found by reading code: xp_filler.js, mcp.js and mcpMulti.js have no hacknet-server
   exclusion, so their workers would likely cut hash production. Needs a core change (build session). No build request
   filed (task prompt forbids writes outside the repo).

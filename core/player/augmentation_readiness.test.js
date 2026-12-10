@@ -4,7 +4,7 @@ import { main } from "./augmentation_readiness.js"
 
 // Two or more --once passes against a fake game, as the steward runs them: the settling mark must
 // survive through the status file.
-async function passes({ settles, joined = true, gain = 160, at = [1.1, 1.4] }) {
+async function passes({ settles, joined = true, gain = 160, at = [1.1, 1.4], threshold = 156, statuses = [] }) {
   const reset = Date.now() - 1e8
   const files = {
     "player_activity_config.json": JSON.stringify({ gangCycleSettles: settles, favorTarget: "Daedalus", countFillersTo: 31, planByValue: true }),
@@ -16,7 +16,7 @@ async function passes({ settles, joined = true, gain = 160, at = [1.1, 1.4] }) {
   const ns = {
     args: ["--once"], disableLog() {},
     read: (file) => files[file] ?? "", write: (file, text) => { files[file] = text },
-    getResetInfo: () => ({ lastAugReset: reset }), getFavorToDonate: () => 156,
+    getResetInfo: () => ({ lastAugReset: reset }), getFavorToDonate: () => threshold,
     getPlayer: () => ({ money: 1e15, mults: { faction_rep: 1 }, exp: { hacking: 1e9 + step }, skills: { hacking: 3000 },
       factions: joined ? ["Slum Snakes", "Daedalus"] : ["Slum Snakes"] }),
     gang: { inGang: () => true, getGangInformation: () => ({ faction: "Slum Snakes" }) },
@@ -36,7 +36,8 @@ async function passes({ settles, joined = true, gain = 160, at = [1.1, 1.4] }) {
       Date.now = () => reset + hours * 3_600_000
       step++
       await main(ns)
-      out.push(JSON.parse(files["augmentation_readiness.json"]).advice)
+      statuses.push(JSON.parse(files["augmentation_readiness.json"]))
+      out.push(statuses.at(-1).advice)
     }
   } finally {
     Date.now = realNow
@@ -97,4 +98,11 @@ test("pill alone, through donation and plan: install, and not yet counted as own
   assert.equal(status.installPlan.donations[0][0], "Daedalus")
   assert.equal(status.advice.verdict, "install")
   assert.ok(!status.owned.includes("The Red Pill")) // auto install holds once it is
+})
+
+test("a donation threshold of 0 (BN8) is kept: every faction but the gang's takes donations", async () => {
+  const statuses = []
+  await passes({ settles: false, threshold: 0, statuses })
+  assert.equal(statuses[0].favorToDonate, 0)
+  assert.deepEqual(statuses[0].donating, ["Daedalus"])
 })

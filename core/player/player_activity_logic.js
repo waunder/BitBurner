@@ -281,8 +281,11 @@ function repTarget(player, augmentation, config, only = null) {
   // An augmentation another faction already sells us needs no more rep anywhere.
   const repReady = new Set(targets.filter((item) => number(item.repGap) <= 0).map((item) => item.name))
   // A faction at the donation threshold sells rep for cash (aug_install.js), so working it, or any
-  // other faction selling the same augmentation, for that rep wastes the time.
-  const cashBought = new Set(targets.filter((item) => item.donatable === true).map((item) => item.name))
+  // other faction selling the same augmentation, for that rep wastes the time. Not at a threshold of 0
+  // (BN8): every faction takes donations but cash is the scarce input, so work still earns rep for free.
+  const donationsSpareWork = augmentation?.favorToDonate !== 0
+  const bought = (item) => donationsSpareWork && item.donatable === true
+  const cashBought = new Set(targets.filter(bought).map((item) => item.name))
   // The gang faction sells these; its rep comes from the gang, never from player work. A row stays
   // workable only while its own gap is smaller than the gang's: a new gang (154 rep, 2026-11-12)
   // would otherwise strand the player 2.3k short of CSP Gen I at CyberSec for ~290h of gang rep.
@@ -293,7 +296,7 @@ function repTarget(player, augmentation, config, only = null) {
   // credits a faction with every name its rep reaches, so the cheapest route wins on value per rep.
   const eligible = targets
     .filter((item) => (!only || only.has(item.name)) && !repReady.has(item.name) && !cashBought.has(item.name) && !gangCovers(item)
-      && item.canWorkForRep !== false && item.donatable !== true && number(item.repGap) > 0 && item.faction
+      && item.canWorkForRep !== false && !bought(item) && number(item.repGap) > 0 && item.faction
       && (item.cashReady || number(item.price) <= repPriceLimit))
     // Valued candidates (augmentation_readiness.js, install_advisor_logic.js weights) rank by value per rep,
     // since rep time is the cost; a zero-value one is not worth the time. Named lists (`only`) and
@@ -322,7 +325,7 @@ export function favorPush(player, augmentation, config) {
   if (!faction || !(player.factions || []).includes(faction)) return null
   const row = augmentation?.ok ? augmentation.favor?.[faction] : null
   if (!row) return null
-  const threshold = number(augmentation.favorToDonate || 150)
+  const threshold = number(augmentation.favorToDonate ?? 150)
   const projected = number(row.favor) + number(row.gain)
   if (projected >= threshold) return null
   return {

@@ -1545,6 +1545,8 @@ over the joined non-gang factions at the threshold (readiness `donating`). Candi
 them), and so count in the advisor's batch. Every candidate of a donating faction is marked `donatable`: the advisor
 never scores it as a wait-for-rep target (ones cash cannot yet cover are listed in `advice.cashLimited`), `workCandidate`
 skips it, and `repTarget` (player_activity_logic.js) never sends the player to work for it, priority names included.
+Exception (2026-12-10): at a threshold of 0 (BN8) every faction takes donations but cash is scarce, so `repTarget` does
+work for donatable offers. Readiness had read 0 as 150 (`|| 150`) until the same day.
 Before this, The Syndicate at favor 152 still read "build, NEMEAN in 2.2h" and the controller ground its rep.
 Names the gang faction sells (readiness `gangSells`) are likewise left to the gang, but only while the gang's gap
 (`repRequired - gangRep`) is no larger than the player's gap at the workable faction (2026-11-12: a 3h-old gang at

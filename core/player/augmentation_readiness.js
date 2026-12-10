@@ -169,8 +169,10 @@ function assess(ns, previous = null) {
     const favor = Object.fromEntries(factions.map((faction) => [faction, {
       favor: Number(ns.singularity.getFactionFavor(faction)) || 0, gain: Number(ns.singularity.getFactionFavorGain(faction)) || 0,
     }]))
-    const favorToDonate = Number(ns.getFavorToDonate()) || 150
-    // At favor 150 rep is bought with cash (aug_install.js donates first), so plan and advise on
+    // 0 is a real threshold (BN8: every faction takes donations), so only a non-number falls back to 150.
+    const threshold = Number(ns.getFavorToDonate() ?? NaN)
+    const favorToDonate = Number.isFinite(threshold) ? threshold : 150
+    // At that favor rep is bought with cash (aug_install.js donates first), so plan and advise on
     // the candidates as they stand after those donations. A gang faction takes no donations.
     const donating = factions.filter((faction) => faction !== gangFaction && favor[faction].favor >= favorToDonate)
     // What `aug_install.js` would buy right now, before NeuroFlux and home upgrades.

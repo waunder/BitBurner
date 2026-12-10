@@ -364,3 +364,14 @@ test("a gym stat at its target releases the switch cooldown", () => {
   assert.equal(shouldSwitch({ now: 61_000, previous, desired: crime, finished: true }).switch, true)
   assert.equal(shouldSwitch({ now: 61_000, previous, desired: { action: "hold" }, finished: true }).switch, false)
 })
+
+test("donatable offers are rep targets only when the donation threshold is 0 (BN8)", () => {
+  const player = { money: 1e9, factions: ["BitRunners"], skills: { hacking: 1300, charisma: 1 } }
+  const workCandidates = [{ faction: "BitRunners", name: "Gen V", repGap: 195000, cashReady: false, price: 2.25e9, value: 0.26, donatable: true }]
+  const config = { physicalTarget: 0, repBeforeGates: true }
+  const nextGate = { host: "fulcrumassets", required: 1556 }
+  assert.equal(choosePlayerActivity({ player, config, nextGate, augmentation: { ok: true, workCandidates, favorToDonate: 150 } }).action, "algorithms")
+  const free = choosePlayerActivity({ player, config, nextGate, augmentation: { ok: true, workCandidates, favorToDonate: 0 } })
+  assert.equal(free.action, "faction")
+  assert.equal(free.augmentation, "Gen V")
+})

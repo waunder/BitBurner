@@ -4,6 +4,13 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-10 BN8: hacking 2500 is likely the slow gate; MCP RAM earns only exp
+
+- Finding: script hack money is x0 in BN8, so MCP's hack/grow work is worth only its exp. At 15:11 hacking was 1659 on about 50m exp this cycle (multiplier about 4.5); at that multiplier level 2500 needs about 1.7e10 exp, against 17m/h measured (computed from the level formula; installs add multipliers, which shortens this a lot).
+- Evidence: mcp_status targets about 2.2TB; xp_filler 156 threads on joesguns; `expPerSec` is all scripts together, so MCP's exp per GB against the filler's is not measured.
+- Expected gain: unknown until compared; a weaken-only exp mode is likely well above MCP's mix per GB (inferred).
+- Status: open. Next: after the 30-augmentation install, compare hackExpPerHour over an hour with MCP as now and with its RAM given to xp work; also check which multiplier augmentations (NeuroFlux by donation) cash can buy.
+
 ## 2026-12-08 05:18 check (BN3 run 1, cycle 16)
 
 - **A stack reset costs about three weaken times.** Evidence: stack_status_clarkinc.json reset 05:03:35 (money 47% of max, floor 50%,

@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-09 21:15 (check-in): BN9 draft now lists hacknet_manager.js + hacknet_logic.js and starts the manager (staged bn9 tests 726
+  pass). Not run in the game. Left: RAM and 32GB start measured in a copy, hash spending beyond money, the other bn9 notes items,
+  a fresh-BN9 copy rehearsal. bitnodes stays empty.
 - 2026-12-09 19:15 (check-in): BN9: core/capital/hacknet_manager.js + hacknet_logic.js sell hashes for money and buy the server or
   upgrade with the soonest payback (formulas from bitburner-src dev; 4h payback limit is unmeasured; 9 unit tests pass with a
   stand-in ns). In no manifest, not run in the game. Left: list it in profiles/bn9 with startup and RAM measured, hash spending

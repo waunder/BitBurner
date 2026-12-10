@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { augValue, bestRepRate, installAdvice, multFactorNeeded, withDonations } from "./install_advisor_logic.js"
-import { donationFor, planPurchases } from "./aug_install_logic.js"
+import { countGateInReach, donationFor, planPurchases } from "./aug_install_logic.js"
 
 test("value is weighted log gain, so stacked augmentations add", () => {
   const a = augValue({ hacking: 1.1 }, { hacking: 1 })
@@ -237,4 +237,20 @@ test("The Red Pill alone installs from 1h, only with the flag and nothing else i
   assert.equal(installAdvice({ ...alone, repPerHour: 1000, candidates: [far] }).verdict, "install")
   const gang = { rate: 100000, candidates: gangItems }
   assert.equal(installAdvice({ ...alone, cycleHours: 5, money: 5e9, gang }).verdict, "wait") // a gang aug in reach goes in with it
+})
+
+test("a reachable augmentation count installs even with nothing of value, after 1h", () => {
+  const none = { batch: [], candidates: [], cycleHours: 1.1, repPerHour: 1000, countGate: { target: 30 } }
+  assert.equal(installAdvice(none).verdict, "install")
+  assert.equal(installAdvice({ ...none, cycleHours: 0.5 }).verdict, "wait")
+  assert.equal(installAdvice({ ...none, countGate: null }).verdict, "build")
+})
+
+test("count gate is in reach only when plan plus affordable fillers get there", () => {
+  const offer = (name, price, rep = 10) => ({ name, price, rep, repRequired: 5, prerequisites: [] })
+  const offers = [offer("a", 10), offer("b", 20), offer("locked", 1, 0)]
+  assert.deepEqual(countGateInReach(offers, ["x"], ["x"], [], 1000, 3, 1)?.fillers, ["a", "b"])
+  assert.equal(countGateInReach(offers, ["x"], ["x"], [], 25, 3, 1), null)
+  assert.equal(countGateInReach(offers, ["x"], ["x"], [], 1000, 4, 1), null)
+  assert.equal(countGateInReach(offers, ["x", "y", "z"], ["x", "y", "z"], [], 1000, 3, 1), null)
 })

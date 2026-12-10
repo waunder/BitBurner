@@ -397,6 +397,10 @@ raises the price of the NeuroFlux levels bought after them (added 2026-11-13, in
 With `countFillersTo: N` (same file; bn12 31 since 2026-11-21, Daedalus's count) and owned + plan short of N,
 the cheapest rep-ready augmentations outside the plan are added, value 0 included, while the whole ladder
 stays within `countFillerShare` (default 0.1) of cash (`countFillers`). Each counts toward Daedalus.
+BN8 sets the share to 1 (2026-12-10): an install resets cash, so whatever the plan leaves is otherwise lost.
+With `countGateInstall: true` (bn8) the install advisor says `install` (cycle at least 1h) as soon as owned + plan +
+affordable fillers reach the count (`countGateInReach`), even with nothing of value in the batch; without it the
+verdict stays `build` once only value-0 augmentations are left.
 With `planByValue: true` (same file; bn10 since 2026-11-17) the readiness plan is chosen by value per
 added ladder cost (`selectByValue`), and with `priorityAugs` empty `aug_install.js` buys that plan.
 A donation is made only if the cash left still covers the cheapest augmentation it newly

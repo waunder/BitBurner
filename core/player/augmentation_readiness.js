@@ -11,7 +11,7 @@
  * @param {NS} ns
  */
 
-import { donationRate, planPurchases, readyGates, runRules } from "./aug_install_logic.js"
+import { countGateInReach, donationRate, planPurchases, readyGates, runRules } from "./aug_install_logic.js"
 import { spendableShares } from "./stock_engine_logic.js"
 import { DEFAULT_WEIGHTS, augValue, batchMark, bestRepRate, factionRepRates, favorGate, floorState, gangRepPerHour, installAdvice, multFactorNeeded, withDonations } from "./install_advisor_logic.js"
 
@@ -48,7 +48,7 @@ function augValuer(ns) {
   return value
 }
 
-function advise(ns, { now, player, previous, factionRep, queued, plan, candidates, gangFaction = null, route = null, pillAlone = false, priceStep = 1.9, value = augValuer(ns) }) {
+function advise(ns, { now, player, previous, factionRep, queued, plan, candidates, gangFaction = null, route = null, pillAlone = false, countGate = null, priceStep = 1.9, value = augValuer(ns) }) {
   // The player controller ranks rep targets by this value per rep (player_activity_logic.js).
   for (const item of candidates) item.value = value(item.name)
   const inBatch = new Set([...queued, ...plan.map((item) => item.name)])
@@ -97,7 +97,7 @@ function advise(ns, { now, player, previous, factionRep, queued, plan, candidate
     floor = floorState({ cycleHours, mark, now, gangRep: factionRep[gangFaction], gangRepNeeded: route.gangRepNeeded, gate, endgame: route.endgame })
   }
   const advice = installAdvice({
-    floor, gate, pillAlone, priceStep,
+    floor, gate, pillAlone, countGate, priceStep,
     batch, cycleHours, repPerHour,
     candidates: [...gaps].map(([name, { repGap, donatable, faction }]) => ({ name, repGap, donatable, value: value(name), repPerHour: rates[faction] || null })),
     gang: gangFaction ? { rate: gangRate, candidates: [...gangGaps.values()] } : null,
@@ -216,7 +216,10 @@ function assess(ns, previous = null) {
         },
       }
     }
-    try { advice = advise(ns, { now, player, previous, factionRep, queued, plan, candidates: donated.candidates, gangFaction, route, pillAlone: activity.installRedPillAlone === true, priceStep: rules.priceStep, value }) } catch (error) { advice = { verdict: "error", reason: String(error?.message || error) } }
+    const countGate = activity.countGateInstall === true
+      ? countGateInReach(donated.candidates, installed, includingQueued, installPlan.names, donated.left, rules.fillersTo, Number(activity.countFillerShare) || 0.1, rules.priceStep)
+      : null
+    try { advice = advise(ns, { countGate, now, player, previous, factionRep, queued, plan, candidates: donated.candidates, gangFaction, route, pillAlone: activity.installRedPillAlone === true, priceStep: rules.priceStep, value }) } catch (error) { advice = { verdict: "error", reason: String(error?.message || error) } }
     // After advise(), which sets each one's value. Donatable ones stay listed, marked, so the
     // player controller can see them and skip them.
     const workCandidates = donated.candidates.filter((item) => item.canWorkForRep)

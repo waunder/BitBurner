@@ -19,6 +19,7 @@
   "charismaAugs": [],
   "installRedPillAlone": true,
   "countFillersTo": "auto",
-  "countFillerShare": 0.1,
-  "why": "BN8 2026-12-08: stocks are the only income. No gym (physicalTarget 0) and no crime for karma (gang softcap is 0 in BN8, so a gang earns nothing): the player works faction hacking jobs for rep, which is free. Favor to donate is 0 here, so aug_install.js buys rep with cash from the first install; no favorTarget. Daedalus fillers and The Red Pill alone as in bn3."
+  "countFillerShare": 1,
+  "countGateInstall": true,
+  "why": "BN8 2026-12-08: stocks are the only income. No gym (physicalTarget 0) and no crime for karma (gang softcap is 0 in BN8, so a gang earns nothing): the player works faction hacking jobs for rep, which is free. Favor to donate is 0 here, so aug_install.js buys rep with cash from the first install; no favorTarget. The Red Pill alone as in bn3. Daedalus fillers may use all cash left after the plan (countFillerShare 1, an install resets BN8 cash to $250m anyway), and countGateInstall installs as soon as fillers reach the count (2026-12-10)."
 }

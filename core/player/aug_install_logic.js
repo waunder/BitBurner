@@ -129,6 +129,17 @@ export function countFillers(offers, owned, planNames, money, target, share = 0.
   return add
 }
 
+/**
+ * The count gate, when this install would cross it: `installed` is short of `target` and owned + queued +
+ * plan + the fillers aug_install.js would add reaches it. Otherwise null.
+ */
+export function countGateInReach(offers, installed, held, planNames, money, target, share = 0.1, priceStep = 1.9) {
+  if (!(target > 0) || new Set(installed).size >= target) return null
+  const fillers = countFillers(offers, held, planNames, money, target, share, priceStep)
+  const after = new Set([...held, ...planNames, ...fillers]).size
+  return after >= target ? { target, after, fillers } : null
+}
+
 /** Home RAM and cores survive an install, so leftover cash goes on the cheaper of the two. */
 export function nextHomeUpgrade(ramCost, coreCost, money) {
   const pick = coreCost < ramCost ? { kind: "cores", cost: coreCost } : { kind: "ram", cost: ramCost }

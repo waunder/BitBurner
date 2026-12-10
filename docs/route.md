@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-09 23:15 (check-in): BN9 draft has its own capital_policy.json (home RAM floor 256GB, since home costs x5; computed, not
+  measured; staged bn9 tests 726 pass). Left: RAM and 32GB start measured in a copy, MCP with no cloud, hash spending beyond money,
+  a fresh-BN9 copy rehearsal. bitnodes stays empty.
 - 2026-12-09 21:15 (check-in): BN9 draft now lists hacknet_manager.js + hacknet_logic.js and starts the manager (staged bn9 tests 726
   pass). Not run in the game. Left: RAM and 32GB start measured in a copy, hash spending beyond money, the other bn9 notes items,
   a fresh-BN9 copy rehearsal. bitnodes stays empty.

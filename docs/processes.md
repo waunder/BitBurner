@@ -447,21 +447,34 @@ One-shot. Writes `hacking_survey.json`: hacking level, exp, multipliers, the Bit
 combat skills, karma, joined factions and invitations, and every augmentation that raises hacking or hacking exp
 with price, rep and factions. Lists every game faction, joined or not. Takes no actions.
 
+### Hacknet servers and host pickers (`host_kind.js`, 2026-12-10)
+
+`core/lib/host_kind.js` `isHacknetServer(host)`: true for `hacknet-server-N` / `hacknet-node-N` (the game reserves
+both prefixes). Every worker-host picker skips them (xp_filler, mcp, mcpMulti, share_deploy, mcp_watchdog,
+cct_worker_pool, fleet_ram), because a Hacknet server's hash rate falls with its used RAM. Every scan that reaches a
+money, security, level, ports, time or analysis call skips them too (capital_manager `readPortsNeeded`, mcp and
+mcpMulti `scanNetwork`, stack_manager, get_stats, get_target_stats, player_activity_controller and mcp_xp gates):
+in BN9 the game throws "The server must not be a hacknet server" on 14 such calls (probed in a copy); `getServer`,
+`hasRootAccess`, RAM, `ps` and `scan` are safe. `skim_probe.js` (one-shot diagnostic) was not changed.
+`hacknet_manager.js` (profile bn9): sells hashes, buys the server or upgrade with the soonest payback
+(`hacknet_config.json`, status `hacknet_status.json`); 8.7GB.
+
 ### `capital_manager.js`
 
 Cloud buying stops while MCP's own jobs in `mcp_status.json` `cloudWorkers` fill under `cloudDemandFloor` of cloud RAM (default 0.5). Set it to 0 in the policy when cash has no better use and the RAM should go to `xp_filler.js` instead. With `lateCloudDemandFloor` set, `cloudDemandFloor` applies only for the first `earlyCycleHours` (default 1.5) after an install and `lateCloudDemandFloor` after that (`cloudDemandFloorFor`; an install deletes cloud servers, and in BN10 run 2 cycle 7 MCP income stopped growing with RAM after about 1.3h). BN10 live policy since 2026-11-10: floor 0, late floor 0.5, 1.5h. `restart_capital.js` restarts the manager and restores work focus.
 
 
-Spends cash on hacking capacity. `capital_bootstrap.js` needs about 5.6GB, so it
-fits on a fresh 32GB home: it upgrades home RAM until the 17GB manager can run,
-then hands over and exits. Each pass buys the first affordable item: TOR, then
+Spends cash on hacking capacity. `capital_bootstrap.js` needs 6.6GB (game's count, 2026-12-10), so it
+fits on a fresh 32GB home: it upgrades home RAM until the 18.95GB manager can run,
+then hands over and exits. While it waits it also sells Hacknet hashes for money (4 hashes = $1m; nothing to
+sell outside BN9/SF9): a fresh BN9 has a free Hacknet server and $1k cash. Each pass buys the first affordable item: TOR, then
 programs, then home RAM up to `homeRamTarget` (only while `homeDemand`, the share of home that scripts other than
 xp_filler's workers need, is at least `homeDemandFloor`, default 0.5, or home is under `homeRamFloor`), then cloud RAM up to
 `cloudFraction` of spendable cash. Full cloud slots upgrade the smallest server.
 Cloud buying pauses when ten-minute average income can reach the next program or home
 upgrade within `saveWindowSec` (default 300), and always below `homeRamFloor`
 (default 128). It also starts waiting managers once they fit, one per pass in order:
-steward, `money.js`, `stack_manager.js`, `faction_join.js`, HUD, `player_activity_controller.js`,
+the policy's optional `firstScripts` (bn9: `hacknet_manager.js`, the node's income engine), steward, `money.js`, `stack_manager.js`, `faction_join.js`, HUD, `player_activity_controller.js`,
 `dnet_root.js`, the profile's `startup` scripts (bn10: `sleeve_controller.js`), then `xp_filler.js`.
 `gang_create.js` (which starts `gang-controller.js`) is left to `startup.js`. It
 never touches augmentations. While `mcp.js` is not running on home, it holds back

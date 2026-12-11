@@ -56,7 +56,8 @@ Read from the game's own bundle (Bitburner 3.0.2, `main.bundle.js` unpacked to b
 - Script RAM by the game's own count in the copy (**observed**): capital_bootstrap 6.6 (was 5.6), capital_manager
   18.95, hacknet_manager 8.7, mcp 16.95, xp_filler 8.9, player_activity_controller 36.8, allocator 5.45,
   graft_controller 12.1, ipvgo_player 28.95, augmentation_readiness 35.35, startup 3.55.
-- Home RAM 32->64GB costs about $160m here (x5; **computed** from the bundle's formula).
+- Home RAM 32->64GB was bought about 10 minutes after entry from hash sales alone, for about $50-60m (**observed**:
+  $33m cash at 22:41, 64GB and $1.3m at 22:46 in rehearsal 5); my earlier $160m estimate was wrong.
 
 ## Limits for the build session
 

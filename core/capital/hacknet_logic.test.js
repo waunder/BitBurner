@@ -1,7 +1,25 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { chooseBuy, freshRate, paybackHours, sellCount, upgradeGain, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
+import { chooseBuy, freshRate, homeSaveReserve, paybackHours, sellCount, upgradeGain, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
 import { main } from "./hacknet_manager.js"
+
+test("holds capital_manager's home RAM save while it is fresh (BN9 rehearsal 5)", () => {
+  const now = 1_000_000
+  const saving = { ts: now - 10_000, action: { kind: "save", reason: "home RAM floor", cost: 159e6 } }
+  assert.equal(homeSaveReserve(saving, now), 159e6)
+  assert.equal(homeSaveReserve({ ...saving, ts: now - 120_000 }, now), 0, "stale status")
+  assert.equal(homeSaveReserve({ ...saving, action: { kind: "save", reason: "next program", cost: 5e6 } }, now), 0, "not home")
+  assert.equal(homeSaveReserve({ ...saving, action: { kind: "home", cost: 159e6 } }, now), 0, "buying, not saving")
+  assert.equal(homeSaveReserve(null, now), 0)
+  assert.equal(homeSaveReserve(saving, now, { ...DEFAULT_HACKNET_CONFIG, yieldToHomeSave: false }), 0)
+})
+
+test("with the home save held, a purchase that fits only the held cash is not chosen", () => {
+  const servers = [{ level: 100, ram: 8, cores: 10, ramUsed: 0, production: 0.44, costs: { level: 100e6, ram: 50e6, core: 80e6 } }]
+  const money = 200e6
+  assert.ok(chooseBuy({ servers, newServerCost: Infinity, money }, DEFAULT_HACKNET_CONFIG))
+  assert.equal(chooseBuy({ servers, newServerCost: Infinity, money: money - 159e6 }, DEFAULT_HACKNET_CONFIG), null)
+})
 
 const server = (over = {}) => ({
   level: 1, ram: 1, cores: 1, ramUsed: 0, production: 0.001,

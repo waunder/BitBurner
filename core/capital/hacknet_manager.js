@@ -8,7 +8,7 @@
  * In no manifest, and not yet run against the game.
  * @param {NS} ns
  */
-import { chooseBuy, sellCount, SELL_UPGRADE, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
+import { chooseBuy, homeSaveReserve, sellCount, SELL_UPGRADE, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
 
 const CONFIG = "hacknet_config.json"
 const STATUS = "hacknet_status.json"
@@ -60,9 +60,12 @@ export async function main(ns) {
     const count = sellCount(ns.hacknet.numHashes())
     if (!dry && count > 0 && ns.hacknet.spendHashes(SELL_UPGRADE, "", count)) sold += count
     let next = null
+    let capital = null
+    try { capital = JSON.parse(ns.read("capital_status.json") || "null") } catch { capital = null }
+    const held = homeSaveReserve(capital, Date.now(), config)
     for (let i = 0; i < config.maxBuysPerPoll; i++) {
       const cost = newServerCost(ns)
-      next = chooseBuy({ servers: readServers(ns), newServerCost: cost, money: ns.getServerMoneyAvailable("home") }, config)
+      next = chooseBuy({ servers: readServers(ns), newServerCost: cost, money: ns.getServerMoneyAvailable("home") - held }, config)
       if (!next || dry || !apply(ns, next)) break
       bought += 1
       spent += next.cost
@@ -71,7 +74,7 @@ export async function main(ns) {
     ns.write(STATUS, JSON.stringify({
       ts: Date.now(), ok: true, mode: dry ? "dry" : "live", servers: servers.length,
       hashesPerSec: servers.reduce((sum, s) => sum + s.production, 0),
-      soldDollars: sold * 1e6, bought, spent, next,
+      soldDollars: sold * 1e6, bought, spent, next, heldForHome: held,
     }), "w")
     await ns.sleep(config.pollMs)
   }

@@ -16,6 +16,22 @@ export const DEFAULT_HACKNET_CONFIG = {
   reserve: 0, // dollars never spent
   maxBuysPerPoll: 20,
   pollMs: 10000,
+  // 2026-12-10, fresh-BN9 copy (rehearsal 5): the manager spent every dollar it sold while capital_manager saved
+  // for the home RAM floor, so home stayed 64GB and 13 residents (the player's work among them) never started.
+  // While capital_status.json (fresh) says it is saving for home RAM, keep that cost untouched.
+  yieldToHomeSave: true,
+  capitalStatusMaxAgeMs: 60000,
+}
+
+/** Dollars to leave alone for capital_manager's home RAM save, from its status file; 0 when stale or not saving. */
+export function homeSaveReserve(capitalStatus, now, config = DEFAULT_HACKNET_CONFIG) {
+  if (!config.yieldToHomeSave || !capitalStatus) return 0
+  const age = now - Number(capitalStatus.ts)
+  if (!(age >= 0 && age <= config.capitalStatusMaxAgeMs)) return 0
+  const action = capitalStatus.action
+  if (action?.kind !== "save" || !/home/i.test(String(action.reason ?? ""))) return 0
+  const cost = Number(action.cost)
+  return Number.isFinite(cost) && cost > 0 ? cost : 0
 }
 
 export function sellCount(hashes) {

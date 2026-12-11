@@ -8,7 +8,7 @@
  * In no manifest, and not yet run against the game.
  * @param {NS} ns
  */
-import { chooseBuy, homeSaveReserve, sellCount, SELL_UPGRADE, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
+import { chooseBuyHolding, homeSaveReserve, sellCount, SELL_UPGRADE, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
 
 const CONFIG = "hacknet_config.json"
 const STATUS = "hacknet_status.json"
@@ -65,7 +65,7 @@ export async function main(ns) {
     const held = homeSaveReserve(capital, Date.now(), config)
     for (let i = 0; i < config.maxBuysPerPoll; i++) {
       const cost = newServerCost(ns)
-      next = chooseBuy({ servers: readServers(ns), newServerCost: cost, money: ns.getServerMoneyAvailable("home") - held }, config)
+      next = chooseBuyHolding({ servers: readServers(ns), newServerCost: cost, money: ns.getServerMoneyAvailable("home"), held }, config)
       if (!next || dry || !apply(ns, next)) break
       bought += 1
       spent += next.cost

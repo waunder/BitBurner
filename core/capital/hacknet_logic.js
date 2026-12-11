@@ -21,6 +21,17 @@ export const DEFAULT_HACKNET_CONFIG = {
   // While capital_status.json (fresh) says it is saving for home RAM, keep that cost untouched.
   yieldToHomeSave: true,
   capitalStatusMaxAgeMs: 60000,
+  // Rehearsal 6: holding the whole save froze the hash rate (0.358/s) for the ~2h to the 256GB floor, while in
+  // rehearsal 5 the short-payback buys doubled it in 30 min. While holding, anything that pays back within this
+  // many hours is still bought from all cash: it returns its price before the save is due.
+  paybackWhileHolding: 1,
+}
+
+/** The purchase to make now, given capital_manager's home save `held` (dollars). */
+export function chooseBuyHolding({ servers, newServerCost, money, held }, config = DEFAULT_HACKNET_CONFIG) {
+  const normal = chooseBuy({ servers, newServerCost, money: money - held }, config)
+  if (normal || !(held > 0)) return normal
+  return chooseBuy({ servers, newServerCost, money }, { ...config, maxPaybackHours: Math.min(config.maxPaybackHours, config.paybackWhileHolding) })
 }
 
 /** Dollars to leave alone for capital_manager's home RAM save, from its status file; 0 when stale or not saving. */

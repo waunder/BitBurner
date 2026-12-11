@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { chooseBuy, freshRate, homeSaveReserve, paybackHours, sellCount, upgradeGain, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
+import { chooseBuy, chooseBuyHolding, freshRate, homeSaveReserve, paybackHours, sellCount, upgradeGain, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
 import { main } from "./hacknet_manager.js"
 
 test("holds capital_manager's home RAM save while it is fresh (BN9 rehearsal 5)", () => {
@@ -19,6 +19,16 @@ test("with the home save held, a purchase that fits only the held cash is not ch
   const money = 200e6
   assert.ok(chooseBuy({ servers, newServerCost: Infinity, money }, DEFAULT_HACKNET_CONFIG))
   assert.equal(chooseBuy({ servers, newServerCost: Infinity, money: money - 159e6 }, DEFAULT_HACKNET_CONFIG), null)
+})
+
+test("while holding the home save, only purchases paying back within paybackWhileHolding use the held cash", () => {
+  // server-0 at entry: 0.358 h/s; one RAM step (+7%) for $1m pays back in ~0.16h; a $20m level step in ~2.3h
+  const fresh = [{ level: 100, ram: 1, cores: 10, ramUsed: 0, production: 0.358, costs: { level: 20e6, ram: 1e6, core: 50e6 } }]
+  const quick = chooseBuyHolding({ servers: fresh, newServerCost: Infinity, money: 30e6, held: 159e6 }, DEFAULT_HACKNET_CONFIG)
+  assert.equal(quick.kind, "ram")
+  const slow = [{ ...fresh[0], costs: { level: 5e6, ram: 40e6, core: 50e6 } }] // paybacks 1.55h, 1.78h, 2.17h
+  assert.equal(chooseBuyHolding({ servers: slow, newServerCost: Infinity, money: 30e6, held: 159e6 }, DEFAULT_HACKNET_CONFIG), null)
+  assert.equal(chooseBuyHolding({ servers: slow, newServerCost: Infinity, money: 300e6, held: 0 }, DEFAULT_HACKNET_CONFIG).kind, "level")
 })
 
 const server = (over = {}) => ({

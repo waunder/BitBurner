@@ -1,0 +1,27 @@
+22:19:15 export rehearsal-bn8-tactics-20261210.json.gz (doctored: Red Pill, hacking exp 1e12)
+22:19:17 copy loaded {'node': 8, 'nodeResetAt': 1796782359599, 'installed': 27, 'redPill': True, 'money': 40057625.44401795} 4020 {'required': 3000, 'rooted': False} {1: 2, 5: 3, 4: 3, 2: 1, 15: 1, 10: 3, 6: 1, 12: 3, 11: 3, 7: 1, 14: 1, 3: 1}
+22:20:20 driver --next 9 --go -> exit 0
+[2026-12-10 22:19:20] finish: profile bn9: builds and passes its tests
+[2026-12-10 22:19:20] finish: plan {"from": 8, "next": 9, "path": "worldDaemon", "profile": "bn9", "switch": true, "callback": "none", "resetAt": 1796782359599}
+[2026-12-10 22:19:21] finish: backup pre-finish-bn8-20261210-221920.json.gz decoded: BitNode 8, run stamp 1796782359599, ready by worldDaemon
+[2026-12-10 22:19:26] finish: ran finish_node.js 9 callback=none path=worldDaemon: typed
+[2026-12-10 22:20:00] finish: DONE: entered BitNode 9; Source-File 8.1, run stamp 1796966362435
+[2026-12-10 22:20:00] finish: removed finish_node.js
+[2026-12-10 22:20:02] finish: profile switch to bn9: exit 0: ed 172, deleted 7
+  deleted sleeve_faction_logic.js
+  deleted sleeve_faction_work.js
+  deleted stock_config.json
+  deleted stock_early.js
+  deleted stock_estimate_logic.js
+  deleted stock_pre4s.js
+  deleted stock_pre4s_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-10 22:20:07] finish: run startup.js: typed
+[2026-12-10 22:20:07] finish: installs approved for BitNode 9 run 1 (handover)
+[2026-12-10 22:20:20] finish: residents running in BitNode 9: ['capital_bootstrap.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js']
+22:20:22 PASS a: finish enters BN9 on profile bn9 [9, {"1": 2, "5": 3, "4": 3, "2": 1, "15": 1, "10": 3, "6": 1, "12": 3, "11": 3, "7": 1, "14": 1, "3": 1, "8": 1}, "bn9", 0]
+22:20:24 bn9 money 4001262 home 32 hacking 1 work Idle hn [('hacknet-server-0', 100, 1, 10, 0.358, [])] hashes 1.0991733122837435 status {'ok': None, 'soldDollars': None, 'bought': None, 'spent': None, 'hashesPerSec': None, 'note': None} scripts ['capital_bootstrap.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 0
+22:22:33 ram probe (True, '{\n "ok": true,\n "leftWork": false,\n "output": [\n  "[home /]> home; run ram_probe.js startup.js capital_bootstrap.js capital_manager.js hacknet_manager.js mcp.js xp_filler.js player_activity_controller.js allocator.js graft_controller.js ipvgo_player.js augmentation_readiness.js",\n  "Connected to home",\n  "Running script with 1 thread, pid 9 and args: [\\"startup.js\\",\\"capital_bootstrap.js\\",\\"capital_manager.js\\",\\"hacknet_manager.js\\",\\"mcp.js\\",\\"xp_filler.js\\",\\"player_activity_controller.js\\",\\"allocator.js\\",\\"graft_controller.js\\",\\"ipvgo_player.js\\",\\"augmentation_readiness.js\\"]."\n ]\n}')
+22:22:38 RAM {"startup.js": 3.55, "capital_bootstrap.js": 6.6, "capital_manager.js": 18.95, "hacknet_manager.js": 8.7, "mcp.js": 16.95, "xp_filler.js": 8.9, "player_activity_controller.js": 36.8, "allocator.js": 5.45, "graft_controller.js": 12.1, "ipvgo_player.js": 28.95, "augmentation_readiness.js": 35.35}
+22:25:46 bn9 money 33001262 home 32 hacking 1 work Idle hn [('hacknet-server-0', 100, 1, 10, 0.358, [])] hashes 3.1478593594309165 status {'ok': None, 'soldDollars': None, 'bought': None, 'spent': None, 'hashesPerSec': None, 'note': None} scripts ['capital_bootstrap.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 0
+22:30:57 bn9 money 586770 home 64 hacking 1 work Idle hn [('hacknet-server-0', 100, 1, 10, 0.358, [])] hashes 38.46484667501926 status {'ok': None, 'soldDollars': None, 'bought': None, 'spent': None, 'hashesPerSec': None, 'note': None} scripts ['hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 0

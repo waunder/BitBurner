@@ -1,0 +1,15 @@
+analyse.py series7-full.jsonl (2026-12-11 02:00). The harness itself was killed by the session's 2h background-task
+limit at 01:58, after its last poll (01:56:59) and before it printed checks b-f; check a printed PASS at 23:58:43.
+
+PASS b: the free Hacknet server exists and the manager sells hashes and buys by itself
+  first: hacknet-server-0 level 100, 1GB, 10 cores, cache 5, 0.358 h/s
+  last: server-0 100/64GB/10 cores 0.537 h/s; servers 1-4 at level 34-35, 32GB, 7-8 cores, 0.134-0.151 h/s each
+  status: sold $1.254b, bought 190, spent $604m, hashesPerSec 1.097, heldForHome 0
+PASS c: no script ever ran on a Hacknet server (113 polls), workers on up to 30 other hosts; Hacknet RAM up to 64GB
+PASS d: 18 residents (allocator, capital_manager, cct_watcher, dnet_root, faction_join, crawler, hacknet_manager, HUD,
+  steward, mcp, mcp_supervisor, metrics_logger, money, player_activity_controller, run_report, sleeve_buyer,
+  stack_manager, xp_filler); home 32 -> 256GB; capital purchases only home and program; cloud 0
+PASS e: hash rate 0.358 -> 1.093 h/s over 1.97h, servers 1 -> 5; hashes sold $1.254b, Hacknet spend $604m
+PASS f: home 64GB 00:08 (10 min), 128GB 00:40 (42 min), 256GB 01:27 (88 min); player_activity_controller from 01:30;
+  works: gym str/def/dex/agi, Deal Drugs, Homicide; hacking 1 -> 25, hacking exp 6 -> 990
+TOTAL with a: 6 of 6

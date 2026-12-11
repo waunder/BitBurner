@@ -1,0 +1,13 @@
+{
+ "startup.js": 3.55,
+ "capital_bootstrap.js": 6.6,
+ "capital_manager.js": 18.95,
+ "hacknet_manager.js": 8.7,
+ "mcp.js": 16.95,
+ "xp_filler.js": 8.9,
+ "player_activity_controller.js": 36.8,
+ "allocator.js": 5.45,
+ "graft_controller.js": 12.1,
+ "ipvgo_player.js": 28.95,
+ "augmentation_readiness.js": 35.35
+}

@@ -6,7 +6,7 @@
     "bn15",
     "sleeves"
   ],
-  "bitnodes": [],
+  "bitnodes": [9],
   "files": {
     "graft_scan.js": "core/player/graft_scan.js",
     "graft_scan_meta.js": "core/player/graft_scan_meta.js",

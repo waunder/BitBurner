@@ -1,0 +1,31 @@
+22:34:33 export rehearsal-bn8-tactics-20261210.json.gz (doctored: Red Pill, hacking exp 1e12)
+22:34:35 copy loaded {'node': 8, 'nodeResetAt': 1796782359599, 'installed': 27, 'redPill': True, 'money': 40057625.44401795} 4020 {'required': 3000, 'rooted': False} {1: 2, 5: 3, 4: 3, 2: 1, 15: 1, 10: 3, 6: 1, 12: 3, 11: 3, 7: 1, 14: 1, 3: 1}
+22:35:38 driver --next 9 --go -> exit 0
+[2026-12-10 22:34:37] finish: profile bn9: builds and passes its tests
+[2026-12-10 22:34:37] finish: plan {"from": 8, "next": 9, "path": "worldDaemon", "profile": "bn9", "switch": true, "callback": "none", "resetAt": 1796782359599}
+[2026-12-10 22:34:39] finish: backup pre-finish-bn8-20261210-223438.json.gz decoded: BitNode 8, run stamp 1796782359599, ready by worldDaemon
+[2026-12-10 22:34:44] finish: ran finish_node.js 9 callback=none path=worldDaemon: typed
+[2026-12-10 22:35:18] finish: DONE: entered BitNode 9; Source-File 8.1, run stamp 1796967280269
+[2026-12-10 22:35:18] finish: removed finish_node.js
+[2026-12-10 22:35:20] finish: profile switch to bn9: exit 0: ed 172, deleted 7
+  deleted sleeve_faction_logic.js
+  deleted sleeve_faction_work.js
+  deleted stock_config.json
+  deleted stock_early.js
+  deleted stock_estimate_logic.js
+  deleted stock_pre4s.js
+  deleted stock_pre4s_logic.js
+next: `run startup.js` in the game, then `python tools/profile.py check`
+[2026-12-10 22:35:25] finish: run startup.js: typed
+[2026-12-10 22:35:25] finish: installs approved for BitNode 9 run 1 (handover)
+[2026-12-10 22:35:38] finish: residents running in BitNode 9: ['capital_bootstrap.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js']
+22:35:40 PASS a: finish enters BN9 on profile bn9 [9, {"1": 2, "5": 3, "4": 3, "2": 1, "15": 1, "10": 3, "6": 1, "12": 3, "11": 3, "7": 1, "14": 1, "3": 1, "8": 1}, "bn9", 0]
+22:35:42 bn9 money 4001262 home 32 hacking 1 work Idle hn [('hacknet-server-0', 100, 1, 10, 0.358, [])] hashes 1.1707179704941357 status {'ok': None, 'soldDollars': None, 'bought': None, 'spent': None, 'hashesPerSec': None, 'note': None} scripts ['capital_bootstrap.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 0
+22:37:50 ram probe (True, '{\n "ok": true,\n "leftWork": false,\n "output": [\n  "[home /]> home; run ram_probe.js startup.js capital_bootstrap.js capital_manager.js hacknet_manager.js mcp.js xp_filler.js player_activity_controller.js allocator.js graft_controller.js ipvgo_player.js augmentation_readiness.js",\n  "Connected to home",\n  "Running script with 1 thread, pid 9 and args: [\\"startup.js\\",\\"capital_bootstrap.js\\",\\"capital_manager.js\\",\\"hacknet_manager.js\\",\\"mcp.js\\",\\"xp_filler.js\\",\\"player_activity_controller.js\\",\\"allocator.js\\",\\"graft_controller.js\\",\\"ipvgo_player.js\\",\\"augmentation_readiness.js\\"]."\n ]\n}')
+22:37:56 RAM {"startup.js": 3.55, "capital_bootstrap.js": 6.6, "capital_manager.js": 18.95, "hacknet_manager.js": 8.7, "mcp.js": 16.95, "xp_filler.js": 8.9, "player_activity_controller.js": 36.8, "allocator.js": 5.45, "graft_controller.js": 12.1, "ipvgo_player.js": 28.95, "augmentation_readiness.js": 35.35}
+22:41:02 bn9 money 33001262 home 32 hacking 1 work Idle hn [('hacknet-server-0', 100, 1, 10, 0.358, [])] hashes 3.2194040176413097 status {'ok': None, 'soldDollars': None, 'bought': None, 'spent': None, 'hashesPerSec': None, 'note': None} scripts ['capital_bootstrap.js', 'hacking/crawler.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 0
+22:46:13 bn9 money 1316292 home 64 hacking 1 work Idle hn [('hacknet-server-0', 100, 8, 10, 0.438, []), ('hacknet-server-1', 7, 4, 2, 0.012, []), ('hacknet-server-2', 6, 4, 1, 0.009, [])] hashes 0.3273954947675727 status {'ok': True, 'soldDollars': 12000000, 'bought': 23, 'spent': 11726461.147285722, 'hashesPerSec': 0.462507316398601, 'note': None} scripts ['capital_manager.js', 'hacking/crawler.js', 'hacknet_manager.js', 'mcp.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 2
+22:51:23 bn9 money 2042321 home 64 hacking 1 work Idle hn [('hacknet-server-0', 100, 8, 10, 0.438, []), ('hacknet-server-1', 15, 8, 4, 0.038, []), ('hacknet-server-2', 14, 8, 3, 0.031, []), ('hacknet-server-3', 13, 4, 3, 0.027, [])] hashes 4.33190380333684 status {'ok': True, 'soldDollars': 50000000, 'bought': 61, 'spent': 48771766.45722913, 'hashesPerSec': 0.5349492435078897, 'note': None} scripts ['capital_manager.js', 'hacking/crawler.js', 'hacknet_manager.js', 'mcp.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 2
+22:56:34 bn9 money 2830945 home 64 hacking 2 work Idle hn [('hacknet-server-0', 100, 8, 10, 0.438, []), ('hacknet-server-1', 20, 8, 5, 0.056, []), ('hacknet-server-2', 19, 8, 5, 0.054, []), ('hacknet-server-3', 19, 8, 5, 0.054, [])] hashes 7.000414994271204 status {'ok': True, 'soldDollars': 95000000, 'bought': 83, 'spent': 93149370.90872742, 'hashesPerSec': 0.6044394319565448, 'note': None} scripts ['capital_manager.js', 'hacking/crawler.js', 'hacknet_manager.js', 'mcp.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 2
+23:01:44 bn9 money 6153192 home 64 hacking 3 work Idle hn [('hacknet-server-0', 100, 16, 10, 0.469, []), ('hacknet-server-1', 23, 16, 5, 0.069, []), ('hacknet-server-2', 23, 16, 5, 0.069, []), ('hacknet-server-3', 23, 16, 5, 0.069, [])] hashes 5.746582492636445 status {'ok': True, 'soldDollars': 144000000, 'bought': 98, 'spent': 138937969.09650487, 'hashesPerSec': 0.6799082807627194, 'note': None} scripts ['capital_manager.js', 'hacking/crawler.js', 'hacknet_manager.js', 'mcp.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 2
+23:06:55 bn9 money 2273143 home 64 hacking 4 work Idle hn [('hacknet-server-0', 100, 16, 10, 0.469, []), ('hacknet-server-1', 26, 16, 6, 0.087, []), ('hacknet-server-2', 25, 16, 6, 0.084, []), ('hacknet-server-3', 25, 16, 6, 0.084, []), ('hacknet-server-4', 13, 8, 4, 0.033, [])] hashes 9.65675042619394 status {'ok': True, 'soldDollars': 198000000, 'bought': 127, 'spent': 195664721.4908466, 'hashesPerSec': 0.7585073182377522, 'note': None} scripts ['capital_manager.js', 'hacking/crawler.js', 'hacknet_manager.js', 'mcp.js', 'mcp_supervisor.js', 'money.js', 'run_report.js'] workers 2

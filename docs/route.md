@@ -27,6 +27,11 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-10 20:00 (build session): BN8 end game built and merged (1cce487): installs hold from 30 installed while both
+  Daedalus gates finish sooner this cycle; trader sells at the gate; sleeves on faction work; check-ins carry a pace line.
+  Rehearsed 7 of 7 on a copy. Path (computed): next install (~30 augs, hacking mult ~7.3), then ~18h to $100b, the
+  join, The Red Pill by donation, install, hacking 3000. The game was closed from 18:56 (Ken to relaunch).
+
 - 2026-12-10 03:15 (check-in): brief for the BN9 worker conflict written, docs/bn9-hacknet-build-brief.md; no build request
   filed yet (needs a session allowed to write to IT/runner/requests).
 - 2026-12-10 01:15 (check-in): BN9 blocker found by reading code: xp_filler.js, mcp.js and mcpMulti.js have no hacknet-server

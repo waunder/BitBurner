@@ -9,6 +9,7 @@
  * @param {NS} ns
  */
 import { actionKey, choosePlayerActivity, externalPlayerOwner, gymFinished, pickCrime, shouldFocus, shouldSwitch } from "./player_activity_logic.js"
+import { isHacknetServer } from "./host_kind.js"
 
 const CONFIG = "player_activity_config.json"
 const STATUS = "player_activity_status.json"
@@ -49,7 +50,7 @@ function nextGate(ns, hacking) {
       for (let index = 0; index < queue.length; index++) {
         const host = queue[index]
         for (const neighbor of ns.scan(host)) if (!seen.has(neighbor)) { seen.add(neighbor); queue.push(neighbor) }
-        if (host !== "home") gates.push({ host, required: Number(ns.getServerRequiredHackingLevel(host)) || 0 })
+        if (host !== "home" && !isHacknetServer(host)) gates.push({ host, required: Number(ns.getServerRequiredHackingLevel(host)) || 0 })
       }
       gateCache = { ts: now, gates: gates.sort((a, b) => a.required - b.required || a.host.localeCompare(b.host)), ok: true }
     } catch {

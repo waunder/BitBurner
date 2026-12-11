@@ -1,4 +1,5 @@
 import { capturePriorTailPosition, loadTailPosition, saveTailPosition } from "./tail_geometry.js"
+import { isHacknetServer } from "./host_kind.js"
 /** 
  * @param {NS} ns 
  **/
@@ -22,7 +23,7 @@ function get_all_servers(ns, all=false) {
 			var con = s[j]
 			if (servers.indexOf(con) < 0) {
 				servers.push(con)
-				if (all || (ns.hasRootAccess(con) && parseInt(ns.getServerMaxMoney(con)) > 0)) {
+				if (all || (!isHacknetServer(con) && ns.hasRootAccess(con) && parseInt(ns.getServerMaxMoney(con)) > 0)) {
 					result.push(con)
 				}
 			}

@@ -273,7 +273,8 @@ function scanNetwork(ns) {
   const visited = new Set(queue)
   for (let i = 0; i < queue.length; i++) {
     for (const neighbor of ns.scan(queue[i])) {
-      if (!visited.has(neighbor)) {
+      // Hacknet servers are never targets or workers, and the game throws on their money/level (BN9).
+      if (!visited.has(neighbor) && !isHacknetServer(neighbor)) {
         visited.add(neighbor)
         queue.push(neighbor)
       }

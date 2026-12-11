@@ -12,6 +12,7 @@ import { capturePriorTailPosition, loadTailPosition, saveTailPosition } from "./
  * @param {NS} ns
  */
 import { chooseProgressionGuidance } from "./progression_guidance_logic.js"
+import { isHacknetServer } from "./host_kind.js"
 
 const POLL_MS = 20_000
 const GATE_REFRESH_MS = 600_000
@@ -83,7 +84,7 @@ function nextGate(ns, hacking) {
             queue.push(neighbor)
           }
         }
-        if (host !== "home") {
+        if (host !== "home" && !isHacknetServer(host)) {
           const required = Number(ns.getServerRequiredHackingLevel(host))
           if (Number.isFinite(required)) gates.push({ host, required })
         }

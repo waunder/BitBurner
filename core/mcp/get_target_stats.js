@@ -1,5 +1,6 @@
 import { capturePriorTailPosition, loadTailPosition, saveTailPosition } from "./tail_geometry.js"
 import { formatRamGroup, readFleetRam } from "./fleet_ram.js"
+import { isHacknetServer } from "./host_kind.js"
 /** Live stats for MCP's selected targets, including cloud-hosted actions. */
 function money(n) {for(const [scale,suffix]of [[1e15,'P'],[1e12,'T'],[1e9,'G'],[1e6,'M'],[1e3,'K']])if(Math.abs(n)>=scale)return(n/scale).toFixed(1)+suffix;return String(Math.trunc(n))}
 function ram(n) {return n>=1024?`${(n/1024).toFixed(2)}TB`:n>=100?`${Math.round(n)}GB`:`${n.toFixed(1)}GB`}
@@ -9,7 +10,7 @@ function allServers(ns) {
   const seen=new Set(['home']),queue=['home']
   while(queue.length)for(const host of ns.scan(queue.shift()))if(!seen.has(host)){seen.add(host);queue.push(host)}
   for(const host of ns.cloud.getServerNames())seen.add(host)
-  return [...seen]
+  return [...seen].filter(host=>!isHacknetServer(host))
 }
 function readPage(ns) {
   const page=Number.parseInt(ns.read(PAGE_FILE),10)

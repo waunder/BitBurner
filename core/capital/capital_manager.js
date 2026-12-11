@@ -12,6 +12,7 @@
  * @param {NS} ns
  */
 import { readStacks } from "stack_files.js"
+import { isHacknetServer } from "./host_kind.js"
 import { flagFor, grantFor, kindOf } from "valuation_logic.js"
 import { PROGRAMS, chooseCapitalAction, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "capital_logic.js"
 
@@ -130,6 +131,8 @@ function readPortsNeeded(ns) {
     for (const host of ns.scan(queue.shift())) {
       if (seen.has(host)) continue
       seen.add(host)
+      // The game throws on a Hacknet server's required level and ports (BN9 copy, 2026-12-10: this crashed the manager).
+      if (isHacknetServer(host)) continue
       queue.push(host)
       servers.push({ rooted: ns.hasRootAccess(host), required: ns.getServerRequiredHackingLevel(host), ports: ns.getServerNumPortsRequired(host) })
     }

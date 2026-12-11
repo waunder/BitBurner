@@ -8,6 +8,7 @@
  */
 import { LEGACY_BUDGET_GB, readStacks } from "stack_files.js"
 import { batchThreads, estimateStack, planStacks } from "stack_logic.js"
+import { isHacknetServer } from "./host_kind.js"
 
 const RUNNER = "stack_batch.js"
 const STATUS = "stack_manager_status.json"
@@ -37,7 +38,7 @@ const FIRST_PORT = 101
 function rootedTargets(ns) {
   const seen = new Set(["home"]), cloud = new Set(ns.cloud.getServerNames())
   for (const host of seen) for (const next of ns.scan(host)) seen.add(next)
-  return [...seen].filter(h => h !== "home" && !cloud.has(h) && ns.hasRootAccess(h) && ns.getServerMaxMoney(h) > 0 && ns.getServerRequiredHackingLevel(h) <= ns.getHackingLevel())
+  return [...seen].filter(h => h !== "home" && !cloud.has(h) && !isHacknetServer(h) && ns.hasRootAccess(h) && ns.getServerMaxMoney(h) > 0 && ns.getServerRequiredHackingLevel(h) <= ns.getHackingLevel())
 }
 
 function estimate(ns, target, player) {

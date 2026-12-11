@@ -55,6 +55,12 @@ and where it is already built in. Newest BitNode first. Started 2026-11-16 at th
    *Do:* test a future profile only with `tools/stage.py <profile>` (writes `build/<profile>`), or
    `profile.py build <profile> --out <scratch path>`; never `build` without `--out` for a profile that is not live.
 
+14. **A rehearsal's checks must include the node's long pole, not only "the engine runs".** BN9 copy run 5
+   (2026-12-10) passed every check (servers bought, hash rate x2, nothing on Hacknet) while home sat at 64GB and the
+   player idled, so hacking exp, BN9's real gate, got nothing. *Do:* add one check per rehearsal on the slowest gate
+   (here: home RAM grows and the player works). Also probe the API on the node's new object kinds first: in BN9 the
+   game throws on 14 money/level calls for a Hacknet server (docs/processes.md, host pickers).
+
 ## BN6 (Bladeburners), run 1: 2026-11-14 17:15 to 2026-11-16 21:47 (about 52.5 hours)
 
 Code that stays ready: `profiles/bn6/` (bladeburner.js, bladeburner_logic.js, bb_probe.js, gang policy).

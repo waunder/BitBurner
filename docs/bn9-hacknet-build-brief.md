@@ -1,5 +1,10 @@
 # Build brief: keep workers off Hacknet servers (BN9 blocker)
 
+**Done 2026-12-11 by the BN9 build session**: profiles/bn9 lists bitnode 9 (rehearsal 7 passed 6 of 6,
+docs/evidence/bn9-rehearsal-2026-12-10/). The brief below is kept as written; facts found since are under "BN9 facts".
+A second blocker the brief did not foresee: the game THROWS on money/level/ports calls for a Hacknet server, which
+crashed capital_manager in a copy; every such scan now skips them.
+
 Written 2026-12-10 03:15 Mac by a scheduled check-in. **Not filed** with the runner: the check-in's stored prompt
 forbids writes outside this repository, while AGENTS.md "Look ahead" asks for a request in
 `IT/runner/requests/`. A session allowed to write there can file it from this brief (one request per blocker).

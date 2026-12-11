@@ -27,8 +27,11 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
-- 2026-12-10 22:00 HOLD (build session, request 2026-12-10-4-bitburner-bn9-build): a build session is working on BN9 in
-  build/bn9-work; check-ins leave profiles/bn9 and the core host pickers alone until this line is removed.
+- 2026-12-11 02:10 (build session): **profiles/bn9 lists bitnode 9.** Rehearsal 7 of 7 passed 6 of 6 on a fresh-BN9 copy
+  entered with the real finish_node.py (docs/evidence/bn9-rehearsal-2026-12-10/): hashes sold from entry, home 256GB in
+  88 min, hash rate x3 in 2h, nothing on a Hacknet server, the player working. Core: one Hacknet-server predicate
+  (host_kind.js); scans skip Hacknet servers where the game throws. A check-in may finish BN8 into BN9 when ready
+  (`finish_node.py --next 9`). Hold of 22:00 removed. BN13 (next after BN9) blockers: docs/bn13-stanek-build-brief.md.
 
 - 2026-12-10 21:15 (check-in): BN8 `countGateInstall` off so Neurolink + ENM Core V2 and the fillers install in one batch.
   BN9 build request already filed (2026-12-10-4-bitburner-bn9-build.sh, go); BN13 (after BN9) has no profile yet.

@@ -6,5 +6,7 @@
   "cloudDemandFloor": 0,
   "lateCloudDemandFloor": 0.5,
   "earlyCycleHours": 1.5,
-  "why": "BN9 draft 2026-12-09: home RAM costs x5 and there are no cloud servers. Floor 256GB (core default 512): the core residents took about 166GB in BN8, so 256 should hold them; 32->256 is about $713m here and 512 about $1.6b more (BN8's formula costs x5, computed). Above the floor home is bought on demand as usual. Not measured in a BN9 game."
+  "firstScripts": ["hacknet_manager.js"],
+  "whyFirst": "2026-12-10 BN9 build, rehearsal 3 (fresh-BN9 copy): the free Hacknet server made 0.358 hashes/s (~$320m/h sold) while cash came only from Shoplift ($1.9m in 5 min) and the manager waited behind the core residents. It starts first now; capital_bootstrap sells hashes until capital_manager runs.",
+  "why":"BN9 draft 2026-12-09: home RAM costs x5 and there are no cloud servers. Floor 256GB (core default 512): the core residents took about 166GB in BN8, so 256 should hold them; 32->256 is about $713m here and 512 about $1.6b more (BN8's formula costs x5, computed). Above the floor home is bought on demand as usual. Not measured in a BN9 game."
 }

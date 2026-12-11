@@ -30,11 +30,14 @@ function readPolicy(ns) {
   try { return JSON.parse(ns.read(POLICY) || "{}") } catch { return {} }
 }
 
-/** MANAGERS, then the active profile's startup scripts, then leftovers fillers. */
+/** capital_policy firstScripts, then MANAGERS, then the active profile's startup scripts, then leftovers fillers.
+ * firstScripts (BN9, 2026-12-10): a node whose income engine is a profile script starts it before the residents;
+ * observed in a fresh-BN9 copy, the Hacknet manager otherwise waited behind 36.8GB of residents on a 32GB home. */
 function managerList(ns) {
   let profile = []
   try { profile = JSON.parse(ns.read("sync_manifest.json") || "{}").startup ?? [] } catch { /* core only */ }
-  return [...new Set([...MANAGERS, ...profile, ...LAST])]
+  const first = readPolicy(ns).firstScripts
+  return [...new Set([...(Array.isArray(first) ? first.map(String) : []), ...MANAGERS, ...profile, ...LAST])]
 }
 
 function observe(ns, policy) {

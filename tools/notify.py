@@ -74,8 +74,12 @@ def send(message, title="Bitburner", priority=0):
 # Forwarding (pure part: tools/tests/test_notify.py)
 # ---------------------------------------------------------------------------------------------------------------
 
-def plan(alerts, page_ok, now_s, state):
-    """(messages, new_state). messages: [(title, text, priority)]. alerts: the run page's [{level, title, text}]."""
+def plan(alerts, page_ok, now_s, state, hold=False):
+    """(messages, new_state). messages: [(title, text, priority)]. alerts: the run page's [{level, title, text}].
+
+    hold: a game relaunch is pending or inside its window (tools/game_relaunch.py), so every alarm but the
+    ones that wait on Ken himself is kept back; each keeps its first-seen time and goes out when the hold ends
+    if it still stands. One the relaunch fixes clears without ever reaching his phone."""
     state = {"seen": dict(state.get("seen", {})), "sent": list(state.get("sent", [])),
              "page_down_since": state.get("page_down_since")}
     out = []
@@ -92,7 +96,7 @@ def plan(alerts, page_ok, now_s, state):
         wait = 0 if alert["level"] == "you" or alert.get("settled") else SETTLE_S
         due = entry["sent_s"] is None and now_s - entry["first_s"] >= wait
         again = entry["sent_s"] is not None and now_s - entry["sent_s"] >= REPEAT_S
-        if due or again:
+        if (due or again) and not (hold and alert["level"] != "you"):
             out.append((title, alert.get("text", ""), 1 if alert["level"] == "you" else 0))
             entry = dict(entry, sent_s=now_s)
         seen[title] = entry
@@ -120,8 +124,8 @@ def read_page():
         return False, []
 
 
-def alarm_pass(now_s=None):
-    """One forwarding pass. Never raises. Does nothing until the keys exist."""
+def alarm_pass(now_s=None, hold=False):
+    """One forwarding pass. Never raises. Does nothing until the keys exist. hold: see plan()."""
     if not keys():
         return
     try:
@@ -130,7 +134,7 @@ def alarm_pass(now_s=None):
         state = {}
     try:
         ok, alerts = read_page()
-        messages, state = plan(alerts, ok, now_s or time.time(), state)
+        messages, state = plan(alerts, ok, now_s or time.time(), state, hold=hold)
         for title, text, priority in messages:
             sent, detail = send(text or title, title=title, priority=priority)
             log(f"{'sent' if sent else 'NOT sent'} [{priority}] {title}: {detail}")

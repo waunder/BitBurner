@@ -13,7 +13,10 @@ read docs/Codex-todo.md and the relevant part of docs/processes.md. Run `git sta
 session is clearly working (fresh uncommitted edits or a commit in the last 15 minutes), stand aside, say so, end.
 
 Where the game is: it must run on exactly one machine. If STATE.md says the game has moved back to the PC, report
-"game on the PC, standing by" and change nothing. Never launch, reload or quit the game.
+"game on the PC, standing by" and change nothing. Do not launch, reload or quit the game yourself: since Ken's
+"Auto-relaunch" (2026-12-10) the watchdog relaunches a closed game through Steam (tools/game_relaunch.py). If the
+game is closed, read `runtime/game_closes.log` and the `relaunch:` lines of runtime/watchdog_mac.log, report them,
+and tell Ken only if it says it was left to him or nothing has happened for 15 minutes.
 
 Authority (AGENTS.md "Handover", 2026-11-22): the route and completion of this game are yours; Ken asked that the
 agent's autonomy be exercised. Not yours: starting a new game over this save, restoring, deleting or overwriting it,

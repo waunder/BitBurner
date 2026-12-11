@@ -76,3 +76,4 @@ tools/bb_remote_daemon.out.*
 tools/.remote_api_recovery.lock
 saves/*.save
 tools/watchdog_mac_state.json
+tools/game_relaunch_state.json

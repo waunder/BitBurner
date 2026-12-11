@@ -3694,6 +3694,33 @@ The Mac's outage watchdog (LaunchAgent `com.bitburner.watchdog`, 2026-11-22).
   the same run within 2h. A command that failed to type retries after 5 minutes.
 - **Args:** `--interval` (30), `--once` (prints the decision, acts on nothing).
 - **Writes:** `runtime/watchdog_mac.log`, `tools/watchdog_mac_state.json` (every pass: its heartbeat).
+- Each pass also runs `tools/game_relaunch.py` (below), then the alarm forwarding pass.
+
+### `tools/game_relaunch.py` (auto-relaunch, 2026-12-10)
+
+Ken, 2026-12-10: "Auto-relaunch": when the game closes, it is restarted through Steam within a few minutes.
+Run from the watchdog loop every 30 s; no service of its own.
+
+- **Closed:** the real app process (`steamapps/common/Bitburner/.../MacOS/bitburner`, DevTools 9222) is gone and the
+  Remote API is disconnected or the autosave is over 2 min old. **Hung:** the process is there, the Remote API is
+  down, no autosave for 10 min and DevTools 9222 has no page (a renderer crash); the app is stopped (TERM, then KILL
+  after 30 s) before the relaunch. Either must last 60 s. Checked against the closes of Dec 5 14:53, Dec 7 15:33,
+  Dec 8 10:09 and Dec 10 18:56: each was a Remote API close 1001 with no reconnect for 7-180 min, and Steam's
+  `lastexit` agreed for Dec 10 (18:56:11). Installs never dropped the Remote API in those logs.
+- **Relaunch:** `open steam://rungameid/<appid>`, appid read from Steam's `appmanifest_*.acf` (Bitburner 1812820);
+  Steam's launch option `--remote-debugging-port=9222` comes with it. If Steam is not running, `open -a Steam` first.
+- **Holds:** `tools/watchdog.pause`; `finish_node.py`, a `rehearse.py`/`harness.py`, or a copy (any other DevTools
+  port, headless Chrome) running; an auto install in the last 15 min. At most one relaunch per 30 min and 3 per
+  day; then Ken gets one line and it is his. A copy is never relaunched, stopped or contacted.
+- **After:** back 2 min (resync done), residents on `RESTART_STALE` (maintenance_steward, stock_pre4s,
+  metrics_logger, augmentation_readiness unless `--once`) whose import closure changed in the repo after the
+  last good pass are restarted with their own args (`game_terminal.py --port 9222`, kill then run). Other stale
+  scripts are named, not touched.
+- **Ken hears:** one line per close in `runtime/game_closes.log` and one `notify` line after the fact ("closed at X,
+  relaunched at Y; restarted ..."). While a relaunch is pending or in its 10-min window the run page's alarms are
+  held from his phone (`notify.plan(hold=)`); a hold, a give-up or a failed relaunch lifts that.
+- **Run by itself:** prints what it would do; acts on nothing. State `tools/game_relaunch_state.json`.
+- **Tests:** `tools/tests/test_game_relaunch.py` (no real launches).
 
 ### `tools/finish_node.py` and `tools/finish_node.js`
 

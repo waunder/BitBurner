@@ -8,7 +8,8 @@ starts a newly entered BitNode.
 
 It only ever runs startup.js. It holds when:
 - tools/watchdog.pause exists (scripts stopped on purpose);
-- the game is not saving (quit or hung: nothing here may launch or reload it);
+- the game is not saving (quit or hung: that is tools/game_relaunch.py's job, run from this loop since
+  Ken's "Auto-relaunch" of 2026-12-10);
 - the active profile does not cover the BitNode (profile.py switch is never run unattended);
 - it already restarted this run in the last RESTART_GAP_S (something keeps killing scripts).
 A command that could not be typed is retried after RETRY_S.
@@ -28,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_page_data as rpd  # noqa: E402
 from outage_watchdog import PAUSE, REPO, run_startup  # noqa: E402
 import notify  # noqa: E402
+import game_relaunch  # noqa: E402
 
 STATE = REPO / "tools" / "watchdog_mac_state.json"
 LOG = REPO / "runtime" / "watchdog_mac.log"
@@ -96,6 +98,11 @@ def log(message):
         pass
 
 
+def notify_line(text):
+    ok, detail = notify.send(text)
+    notify.log(f"{'sent' if ok else 'NOT sent'}: {text[:120]}: {detail}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--interval", type=float, default=30.0)
@@ -108,6 +115,7 @@ def main():
     if not args.once:
         log(f"started (every {args.interval:.0f}s)")
     seen_blob, save, said = None, None, None
+    relauncher = game_relaunch.Relauncher(log, lambda text: notify_line(text))
     while True:
         try:
             found = rpd.newest_blob(rpd.blob_dir())
@@ -133,7 +141,12 @@ def main():
             said = reason
             state.update(action=action, reason=reason)
             STATE.write_text(json.dumps(state), encoding="utf-8")
-            notify.alarm_pass()  # run page alarms to Ken's iPhone; does nothing until the keys exist
+            try:  # auto-relaunch (Ken, 2026-12-10); its own failure must not stop the watchdog
+                relauncher.check(save, PAUSE.exists(), now_s)
+            except Exception as error:
+                log(f"relaunch pass error: {error!r}")
+            # run page alarms to Ken's iPhone; held while a relaunch is pending; does nothing until the keys exist
+            notify.alarm_pass(hold=game_relaunch.quiet(game_relaunch.load_state(), time.time()))
         except Exception as error:
             if args.once:
                 print(f"watchdog: once: error {error!r}")

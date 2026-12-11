@@ -70,6 +70,12 @@ It may also say `install` when The Red Pill is the only valued augmentation in t
 Outage watchdog on the Mac (Ken, 2026-11-22, "Yes, install it"): `tools/watchdog_mac.py` runs
 `startup.js` when no resident script runs. Create `tools/watchdog.pause` before stopping scripts on purpose.
 
+Auto-relaunch (Ken, review card 2026-12-10): "Auto-relaunch": when the game closes, it is restarted through Steam
+within a few minutes. This replaces the rule that check-ins never launch the game. The watchdog does it
+(`tools/game_relaunch.py`): at most once per 30 minutes and three times a day, then it is Ken's; never during
+`tools/watchdog.pause`, a finish, an install or a rehearsal; never a copy. Sessions still do not launch it by hand.
+(The game closed unexplained on Dec 5, 7, 8 and 10 and each time waited for Ken.)
+
 Install trigger (Ken, 2026-11-19): the install advisor's verdict is the trigger.
 `tools/auto_install.py` (in the supervisor) backs up the save and installs when the
 verdict reads `install` for 5 minutes; checks no longer time installs, they review

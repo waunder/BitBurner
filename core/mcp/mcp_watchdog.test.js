@@ -1,6 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { evaluateMcpProgress, inspectMcpWorkers, repairMcpProgress } from './mcp_watchdog.js'
+test('hacknet servers add no capacity to the progress sample (BN9)', () => {
+ const fake = hosts => ({scan:h=>h==='home'?hosts:[],cloud:{getServerNames:()=>[]},read:()=>'',hasRootAccess:()=>true,getServerMaxRam:h=>h.startsWith('hacknet')?256:64,getServerUsedRam:()=>0,ps:()=>[]})
+ assert.equal(inspectMcpWorkers(fake(['w','hacknet-server-0']),{}).capacityRam,64)
+ assert.equal(inspectMcpWorkers(fake(['w']),{}).capacityRam,64)
+})
 const base = 1_000_000
 const mcpAt = now => ({ts:now,runId:'r',config:{OBJECTIVE:'xp'},workerMode:'continuous',target:'a'})
 const sample = jobs => ({capacityRam:100,actionRam:jobs.length*2,jobs,security:5,moneyPct:.02,totalHacked:0,completedBatches:0})

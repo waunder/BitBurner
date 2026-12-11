@@ -33,6 +33,7 @@
 
 import { readStacks, LEGACY_BUDGET_GB } from "./stack_files.js"
 import { SHARE_POLICY, shareCloudHosts } from "./xp_filler_logic.js"
+import { isHacknetServer } from "./host_kind.js"
 
 export { shareCloudHosts }
 
@@ -138,7 +139,7 @@ export async function main(ns) {
 
   if (mode === "network") {
     for (const host of scanNetwork(ns)) {
-      if (host === "home") continue
+      if (host === "home" || isHacknetServer(host)) continue
       if (!ns.hasRootAccess(host)) continue
       await launchOn(host, 0)
     }

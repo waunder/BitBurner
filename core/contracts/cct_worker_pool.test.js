@@ -34,3 +34,9 @@ test('free RAM beside the XP filler hosts contract work; a full filler host does
  assert.equal((await prepareContractWorker(ns,{host:'full',cloud:true},8)).ok,false)
  assert.deepEqual(killed,[])
 })
+test('a hacknet server is never a contract worker; without one the pick is unchanged (BN9)', () => {
+ const fake=hosts=>({cloud:{getServerNames:()=>[]},scan:h=>h==='home'?hosts:[],hasRootAccess:()=>true,getServerMaxRam:h=>h.startsWith('hacknet')?1024:64,getServerUsedRam:()=>0,ps:()=>[]})
+ assert.equal(selectContractWorker(fake(['hacknet-server-0']),8),null)
+ assert.equal(selectContractWorker(fake(['hacknet-server-0','worker']),8).host,'worker')
+ assert.equal(selectContractWorker(fake(['worker']),8).host,'worker')
+})

@@ -53,6 +53,7 @@ import {
   evaluateStuckTarget,
 } from "./mcp_logic.js"
 import { computeTargetPoolNeed, partitionHostsAcrossTargets } from "./mcpMulti_logic.js"
+import { isHacknetServer } from "./host_kind.js"
 
 let SECURITY_CAP = 1
 let TARGET_MONEY_GOAL = 0.95
@@ -361,6 +362,7 @@ function getWorkerHosts(ns, servers) {
   const workers = []
   for (const server of servers) {
     if (!ns.hasRootAccess(server)) continue
+    if (isHacknetServer(server)) continue
     if (ns.getServerMaxRam(server) <= 2.5) continue
     workers.push(server)
   }

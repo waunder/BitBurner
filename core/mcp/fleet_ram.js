@@ -3,6 +3,8 @@
  * Measured from running processes, so it includes xp_filler.js workers, which
  * mcp_status.json leaves out. Shared by hud_consolidated.js and get_target_stats.js.
  */
+import { isHacknetServer } from "./host_kind.js"
+
 const ACTIONS = { "scripts/weaken.js": "weaken", "scripts/xp_weaken.js": "weaken", "scripts/grow.js": "grow", "scripts/hack.js": "hack" }
 const STACK_ACTION = p => p.filename.replace(/^\//, "") === "scripts/stack_job.js" ? String(p.args[0]) : null
 
@@ -37,7 +39,7 @@ export function readFleetRam(ns) {
   const seen = new Set(["home"])
   for (const host of seen) for (const next of ns.scan(host)) seen.add(next)
   for (const host of cloud) seen.add(host)
-  const hosts = [...seen].filter(host => host !== "home" && ns.hasRootAccess(host) && ns.getServerMaxRam(host) > 0).map(host => ({
+  const hosts = [...seen].filter(host => host !== "home" && !isHacknetServer(host) && ns.hasRootAccess(host) && ns.getServerMaxRam(host) > 0).map(host => ({
     cloud: cloud.has(host),
     max: ns.getServerMaxRam(host),
     jobs: ns.ps(host).map(p => ({ filename: p.filename, action: STACK_ACTION(p), ram: p.threads * ns.getScriptRam(p.filename, host) })),

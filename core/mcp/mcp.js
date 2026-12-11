@@ -22,6 +22,7 @@ import {
   missingActionLaunchPlan,
 } from "mcp_logic.js"
 import { auditTargetModels } from "./formulas_logic.js"
+import { isHacknetServer } from "./host_kind.js"
 import { reconcileReputation, readReputationConfig } from "./mcp_reputation.js"
 import { cloudTick, cloudWakeDelay, retireLegacyActionWorkers } from "./mcp_cloud.js"
 
@@ -942,6 +943,8 @@ function getWorkerHosts(ns, servers = null) {
     // Cloud servers are bought by us and accept work even though the normal
     // rooted-network predicate need not identify them in the Cloud API era.
     if (!cloudHosts.has(server) && !ns.hasRootAccess(server)) continue
+    // Workers on a Hacknet server cut its hash rate (x (1 - used/max)); BN9.
+    if (isHacknetServer(server)) continue
     // Needs room for at least a couple of action threads to be worth the
     // scp/exec overhead; the largest action script is ~1.75GB.
     if (ns.getServerMaxRam(server) <= 2.5) continue

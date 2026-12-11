@@ -109,6 +109,7 @@
     "metrics_logger.js": "core/maintenance/metrics_logger.js",
     "metrics_logic.js": "core/maintenance/metrics_logic.js",
     "lsf.js": "core/lib/lsf.js",
+    "host_kind.js": "core/lib/host_kind.js",
     "sync_from_github.js": "core/startup/sync_from_github.js",
     "startup_browser.js": "core/startup/startup_browser.js",
     "scripts/copyScripts.js": "core/scripts/copyScripts.js",

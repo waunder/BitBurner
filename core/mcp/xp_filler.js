@@ -10,6 +10,7 @@
  * @param {NS} ns
  */
 import { LEGACY_BUDGET_GB, readStacks } from "stack_files.js"
+import { isHacknetServer } from "./host_kind.js"
 import { SHARE_POLICY, bestXpTarget, fillableCloud, fillerThreads, shareCloudHosts, shareServers } from "xp_filler_logic.js"
 
 const WORKER = "scripts/xp_weaken.js"
@@ -24,7 +25,7 @@ function stackReserve(ns) {
 function rootedHosts(ns) {
   const seen = new Set(["home"])
   for (const host of seen) for (const next of ns.scan(host)) seen.add(next)
-  return [...seen].filter(h => h !== "home" && h !== "darkweb" && ns.hasRootAccess(h) && ns.getServerRequiredHackingLevel(h) <= ns.getHackingLevel())
+  return [...seen].filter(h => h !== "home" && h !== "darkweb" && !isHacknetServer(h) && ns.hasRootAccess(h) && ns.getServerRequiredHackingLevel(h) <= ns.getHackingLevel())
 }
 
 /** Fills the share servers with share.js and stops it on every other cloud server. */

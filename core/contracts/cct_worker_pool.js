@@ -6,6 +6,8 @@
  * A host with enough RAM already free takes the job whatever else runs there
  * (XP filler, share, stacks), because nothing on it is touched.
  */
+import { isHacknetServer } from "./host_kind.js"
+
 const ACTION_SCRIPTS = new Set(["scripts/hack.js", "scripts/grow.js", "scripts/weaken.js"])
 
 function allServers(ns) {
@@ -34,7 +36,7 @@ export function selectContractWorker(ns, requiredRam) {
   const cloud = new Set(ns.cloud.getServerNames())
   const hosts = [...cloud, ...allServers(ns).filter((host) => !cloud.has(host))]
   const candidates = hosts
-    .filter((host) => host !== "home" && ns.hasRootAccess(host) && ns.getServerMaxRam(host) >= requiredRam)
+    .filter((host) => host !== "home" && !isHacknetServer(host) && ns.hasRootAccess(host) && ns.getServerMaxRam(host) >= requiredRam)
     .map((host) => {
       const processes = ns.ps(host)
       const blockers = processes.filter((proc) => !isActionScript(proc))

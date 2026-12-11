@@ -1,4 +1,5 @@
 /** Independent progress evidence for the maintenance steward; no player-work actions. */
+import { isHacknetServer } from './host_kind.js'
 const ACTIONS = new Set(['scripts/hack.js', 'scripts/grow.js', 'scripts/weaken.js'])
 export const WATCHDOG_VERSION = 'progress-v1'
 
@@ -17,7 +18,7 @@ export function inspectMcpWorkers(ns, mcp) {
   const jobs = []
   for (const host of hosts) {
     const maxRam = ns.getServerMaxRam(host)
-    if (host === 'home' || maxRam <= 2.5 || (!cloud.has(host) && !ns.hasRootAccess(host))) continue
+    if (host === 'home' || isHacknetServer(host) || maxRam <= 2.5 || (!cloud.has(host) && !ns.hasRootAccess(host))) continue
     let ownedRam = 0
     for (const p of ns.ps(host)) {
       const filename = p.filename.replace(/^\//, '')

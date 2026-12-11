@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-10 22:00 HOLD (build session, request 2026-12-10-4-bitburner-bn9-build): a build session is working on BN9 in
+  build/bn9-work; check-ins leave profiles/bn9 and the core host pickers alone until this line is removed.
+
 - 2026-12-10 21:15 (check-in): BN8 `countGateInstall` off so Neurolink + ENM Core V2 and the fillers install in one batch.
   BN9 build request already filed (2026-12-10-4-bitburner-bn9-build.sh, go); BN13 (after BN9) has no profile yet.
 

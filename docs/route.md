@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-10 21:15 (check-in): BN8 `countGateInstall` off so Neurolink + ENM Core V2 and the fillers install in one batch.
+  BN9 build request already filed (2026-12-10-4-bitburner-bn9-build.sh, go); BN13 (after BN9) has no profile yet.
+
 - 2026-12-10 20:00 (build session): BN8 end game built and merged (1cce487): installs hold from 30 installed while both
   Daedalus gates finish sooner this cycle; trader sells at the gate; sleeves on faction work; check-ins carry a pace line.
   Rehearsed 7 of 7 on a copy. Path (computed): next install (~30 augs, hacking mult ~7.3), then ~18h to $100b, the

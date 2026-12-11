@@ -4,6 +4,23 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-10 21:15 check-in: tactics review, cycle 12 (first after the 17:45 install)
+
+**Is the tactic working?** Too early for the new one: it merged at 20:00, after the 17:45 install. The cycle that ended
+at 17:45 (7.7h) grew cash at ln 0.29/h; this one reads 0.29/h at 21:11 (advisor's `cashGrowthMeasured`, includes the
+18:56-20:01 closure). Config `cashGrowthPerHour` 0.3 matches, unchanged. Count went 23 -> 26.
+
+**Flaw found:** `countGateInstall` would have installed as soon as net worth reached $1.2b (observed in the live
+logic on the live offers; $665m at 21:11): four value-0 fillers, count 30, hacking multiplier unchanged at 5.88.
+BitRunners Neurolink and ENM Core V2 would then need another whole cycle. Computed at ln 0.34/h: fillers first,
+~1.7h + ~11.4h to afford both after the reset = ~13h; one batch (both + 2 fillers, $12.5b) = ~8.6h. About 4h saved.
+
+**Choice:** `countGateInstall` false (bn8 config, live 21:12). The normal advice installs; aug_install.js still adds
+fillers to the same batch. **Risk:** the advisor may install Neurolink without V2; then V2 costs a further cycle.
+
+**Measured to decide:** at the next install, that it holds Neurolink (and V2), the count after it, the hacking
+multiplier (target ~7.3), and hours from 17:45 on 12-10.
+
 ## 2026-12-10 build session: BN8 end game, tactics review and phase switch
 
 **Is the tactic working?** No. 10 installs in 46h, one every ~4h, each resetting cash to $250m and exp to 0; the

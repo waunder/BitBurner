@@ -65,7 +65,7 @@ async function refreshAugmentationReadiness(ns) {
     if (!prepared.ok) return await readinessOnHome(ns, ram, current, prepared.reason)
     // The planner and advisor it imports, the files it reads and its last status (for rates) travel with it.
     // scp fails on a missing file: the stock status exists only where stock_engine.js runs.
-    const travel = ["augmentation_readiness.js", "aug_install_logic.js", "install_advisor_logic.js", "stock_engine_logic.js", "player_activity_config.json", "run_target.json", "augmentation_readiness.json"]
+    const travel = ["augmentation_readiness.js", "aug_install_logic.js", "install_advisor_logic.js", "stock_engine_logic.js", "endgame_logic.js", "player_activity_config.json", "run_target.json", "augmentation_readiness.json"]
     if (ns.fileExists("stock_engine_status.json", "home")) travel.push("stock_engine_status.json")
     const copied = await ns.scp(travel, prepared.worker, "home")
     const pid = copied ? ns.exec("augmentation_readiness.js", prepared.worker, 1, "--once") : 0

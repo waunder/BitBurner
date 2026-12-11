@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-11 03:13 (check-in): BN13 build request filed: IT/runner/requests/2026-12-11-bitburner-bn13-stanek-build.sh
+  (awaits the runner's review and Ken's go/no-go). Next finish stays BitNode 9.
+
 - 2026-12-11 02:10 (build session): **profiles/bn9 lists bitnode 9.** Rehearsal 7 of 7 passed 6 of 6 on a fresh-BN9 copy
   entered with the real finish_node.py (docs/evidence/bn9-rehearsal-2026-12-10/): hashes sold from entry, home 256GB in
   88 min, hash rate x3 in 2h, nothing on a Hacknet server, the player working. Core: one Hacknet-server predicate

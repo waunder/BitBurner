@@ -13,6 +13,7 @@
 
 import { countGateInReach, donationRate, planPurchases, readyGates, runRules } from "./aug_install_logic.js"
 import { spendableShares } from "./stock_engine_logic.js"
+import { applyEndgame, endgamePlan } from "./endgame_logic.js"
 import { DEFAULT_WEIGHTS, augValue, batchMark, bestRepRate, factionRepRates, favorGate, floorState, gangRepPerHour, installAdvice, multFactorNeeded, withDonations } from "./install_advisor_logic.js"
 
 const STATUS = "augmentation_readiness.json"
@@ -220,6 +221,26 @@ function assess(ns, previous = null) {
       ? countGateInReach(donated.candidates, installed, includingQueued, installPlan.names, donated.left, rules.fillersTo, Number(activity.countFillerShare) || 0.1, rules.priceStep)
       : null
     try { advice = advise(ns, { countGate, now, player, previous, factionRep, queued, plan, candidates: donated.candidates, gangFaction, route, pillAlone: activity.installRedPillAlone === true, priceStep: rules.priceStep, value }) } catch (error) { advice = { verdict: "error", reason: String(error?.message || error) } }
+    // End-game phase switch (endgame_logic.js), only where the profile sets `endgame` (BN8).
+    if (activity.endgame && activity.endgame.enabled !== false && advice.verdict !== "error") {
+      try {
+        const cfg = activity.endgame
+        const reset = resetAt(ns)
+        const names = [...new Set([...queued, ...plan.map((item) => item.name), ...(countGate?.fillers || []).map((item) => item.name || item)])]
+        const pill = cfg.pill || "The Red Pill"
+        advice = applyEndgame(advice, endgamePlan({
+          config: cfg, installed: installed.length, need: rules.daedalusAugs,
+          joined: factions.includes(cfg.faction || "Daedalus"),
+          pillHeld: includingQueued.includes(pill) || names.includes(pill),
+          level: player.skills.hacking, exp: Number(player.exp.hacking) || 0,
+          cycleHours: reset ? (now - reset) / 3_600_000 : 0,
+          netWorth: money, cash: rawPlayer.money,
+          batchStats: names.map((name) => ns.singularity.getAugmentationStats(name)),
+        }))
+      } catch (error) {
+        advice = { ...advice, endgame: { error: String(error?.message || error) } }
+      }
+    }
     // After advise(), which sets each one's value. Donatable ones stay listed, marked, so the
     // player controller can see them and skip them.
     const workCandidates = donated.candidates.filter((item) => item.canWorkForRep)

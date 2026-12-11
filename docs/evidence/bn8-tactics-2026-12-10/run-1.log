@@ -1,0 +1,66 @@
+19:01:57 loaded rehearsal-bn8-tactics-20261210.json.gz
+19:02:05 startup True {
+}
+19:02:30 assign sleeves (True, '{\n "ok": true,\n "leftWork": true,\n "output": [\n  "[home /]> home; run sleeve_probe.js assign",\n  "Connected to home",\n  "Running script with 1 thread, pid 177 and args: [\\"assign\\"].",\n  "hacking/worm.js: The-Cave hacking level:925",\n  "hacking/worm.js: not enough ports open",\n  "hacking/worm.js: fulcrumassets hacking level:1472",\n  "hacking/worm.js: not enough ports open"\n ],\n "refocus": "refocused"\n}')
+19:02:35 assign result [[0, "The Black Hand", true], [1, "NiteSec", true], [2, "Tian Di Hui", true], [3, "CyberSec", true], [4, "BitRunners", true]]
+19:03:24 natural build | build hold False liq False holdH None instH None mult 5.87 exp/h 6504825 | stock collecting price history 363838827.9398808
+19:04:12 natural build | build hold False liq False holdH None instH None mult 5.87 exp/h 6504825 | stock trading 360104019.31654227
+19:05:00 natural build | build hold False liq False holdH None instH None mult 5.87 exp/h 6504825 | stock trading 357619986.7978511
+19:05:49 natural build | build hold False liq False holdH None instH None mult 5.88 exp/h 6604650 | stock trading 358294953.8401356
+19:05:49 PASS a: advice.endgame written, phase build at 26, no error, verdict not hold {"verdict": "build", "endgame": {"phase": "build", "hold": false, "liquidate": false, "mult": 5.88, "expPerHour": 6604650, "cashGrowthUsed": 0.3, "cashGrowthMeasured": 0.35, "batchHackMult": 1, "batchExpMult": 1, "gates": {"count": {"now": 26, "target": 30}, "hacking": {"now": 1830, "target": 2500, "hoursLeft": 45.3}, "cash": {"now": 40057625, "netWorth": 397677612, "target": 100000000000, "hoursLeft": 18.42}}, "holdHours": null, "installHours": null, "reason": "26 of 30 augmentations installed: installs continue"}}
+19:06:37 trade build | build hold False liq False holdH None instH None mult 5.88 exp/h 6604650 | stock trading 359068555.81882054
+19:06:37 push config count 26 True
+19:07:26 gate build | build hold False liq False holdH None instH None mult 5.88 exp/h 6604650 | stock trading 366233350.98855215
+19:08:14 gate build | build hold False liq False holdH None instH None mult 5.88 exp/h 6604650 | stock trading 370320396.3471331
+19:09:02 gate build | build hold False liq False holdH None instH None mult 5.88 exp/h 6604650 | stock trading 368770444.174023
+19:09:51 gate build | build hold False liq False holdH None instH None mult 5.88 exp/h 6604650 | stock trading 365037307.77634776
+19:10:40 gate hold | gate hold True liq False holdH 44.39 instH 45.79 mult 5.88 exp/h 6736253 | stock trading 366322220.95814764
+19:10:40 PASS b: forced gate: verdict hold, no liquidation {"verdict": "hold", "reason": "hold installs: both gates in 44.39h this cycle vs 45.79h after an install (advisor said build: nothing to install; no valued augmentation in joined factions (value lies in factions not yet joined))", "endgame": {"phase": "gate", "hold": true, "liquidate": false, "mult": 5.88, "expPerHour": 6736253, "cashGrowthUsed": 0.3, "cashGrowthMeasured": 0.34, "batchHackMult": 1, "batchExpMult": 1, "gates": {"count": {"now": 26, "target": 26}, "hacking": {"now": 1845, "target": 2500, "hoursLeft": 44.39}, "cash": {"now": 40057625, "netWorth": 403688028, "target": 100000000000, "hoursLeft": 18.37}}, "holdHours": 44.39, "installHours": 45.79, "reason": "hold installs: both gates in 44.39h this cycle vs 45.79h after an install"}}
+19:10:40 push config gate reached True
+19:11:28 liquidate hold | gate hold True liq False holdH 44.39 instH 45.79 mult 5.88 exp/h 6736253 | stock trading 374746525.3626091
+19:12:16 liquidate hold | gate hold True liq False holdH 44.39 instH 45.79 mult 5.88 exp/h 6736253 | stock trading 362786206.61850405
+19:13:05 liquidate hold | gate hold True liq False holdH 44.39 instH 45.79 mult 5.88 exp/h 6736253 | stock trading 341287631.80862767
+19:13:53 liquidate hold | gate hold True liq False holdH 44.39 instH 45.79 mult 5.88 exp/h 6736253 | stock trading 335722343.60373676
+19:14:42 liquidate hold | gate hold True liq True holdH 0 instH 0.01 mult 5.88 exp/h 7069245 | stock liquidating: end-game gate: cash for the invite 0
+19:14:42 PASS c: gate reached: trader sells everything for the invite {"stock": {"ts": 1796955273438, "mode": "liquidating: end-game gate: cash for the invite", "cash": 373054925.1807167, "holdingsValue": 0, "netWorth": 373054925.1807167}, "endgame": {"phase": "gate", "hold": true, "liquidate": true, "mult": 5.88, "expPerHour": 7069245, "cashGrowthUsed": 0.3, "cashGrowthMeasured": 0.27, "batchHackMult": 1, "batchExpMult": 1, "gates": {"count": {"now": 26, "target": 26}, "hacking": {"now": 1864, "target": 1000, "hoursLeft": 0}, "cash": {"now": 37499441, "netWorth": 371663232, "target": 100000000, "hoursLeft": 0}}, "holdHours": 0, "installHours": 0.01, "reason": "hold installs: both gates in 0h this cycle vs 0.01h after an install; at the gate: sell shares so cash meets Daedalus's invite"}}
+19:14:42 push config restored True
+19:15:31 restored hold | gate hold True liq True holdH 0 instH 0.01 mult 5.88 exp/h 7069245 | stock liquidating: end-game gate: cash for the invite 0
+19:16:20 restored hold | gate hold True liq True holdH 0 instH 0.01 mult 5.88 exp/h 7069245 | stock liquidating: end-game gate: cash for the invite 0
+19:17:08 restored build | build hold False liq False holdH None instH None mult 5.87 exp/h 7076691 | stock trading 109249171.83597144
+19:17:08 PASS d: config restored: trader trades again by itself {"stock": {"ts": 1796955423497, "mode": "trading", "cash": 12311452.152726486, "holdingsValue": 109249171.83597144, "netWorth": 121560623.98869793}, "verdict": "build"}
+19:17:57 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7076691 | stock trading 108097850.93984728
+19:18:45 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7076691 | stock trading 111473316.68616223
+19:19:34 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7076691 | stock trading 106471956.25095643
+19:20:23 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7076691 | stock trading 107120897.81175818
+19:21:11 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7314302 | stock trading 104596694.55133362
+19:22:00 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7314302 | stock trading 105257336.18985456
+19:22:49 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7314302 | stock trading 107475052.68139279
+19:23:38 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7314302 | stock trading 107227765.81234924
+19:24:26 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7314302 | stock trading 109430080.73498052
+19:25:15 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7506068 | stock trading 108175706.32412326
+19:26:03 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7506068 | stock trading 111225325.04435134
+19:26:52 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7506068 | stock trading 113183138.28130718
+19:27:41 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7571973 | stock trading 112482881.06971888
+19:28:29 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7571973 | stock trading 121895148.37998904
+19:29:18 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7571973 | stock trading 124955121.6013179
+19:30:07 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 135642832.12623513
+19:30:55 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 139669221.75687525
+19:31:44 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 136078064.19898582
+19:32:33 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 133215262.1787937
+19:33:21 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 136027874.7537299
+19:34:10 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 123810005.31669222
+19:34:58 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7661812 | stock trading 118680125.78712039
+19:35:47 sleeves build | build hold False liq False holdH None instH None mult 5.88 exp/h 7701461 | stock trading 121963059.23216844
+19:36:36 sleeves build | build hold False liq False holdH None instH None mult 5.88 exp/h 7701461 | stock trading 122934272.15614244
+19:37:24 sleeves build | build hold False liq False holdH None instH None mult 5.88 exp/h 7701461 | stock trading 125021031.34352565
+19:38:13 sleeves build | build hold False liq False holdH None instH None mult 5.88 exp/h 7701461 | stock trading 123206149.56370673
+19:39:02 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7593446 | stock trading 129727886.44791505
+19:39:50 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7593446 | stock trading 133549300.57571939
+19:40:39 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7593446 | stock trading 137972588.27090287
+19:41:28 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7593446 | stock trading 140158141.97823417
+19:42:17 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7490447 | stock trading 152177087.71275783
+19:43:05 sleeves build | build hold False liq False holdH None instH None mult 5.87 exp/h 7490447 | stock trading 148243293.23860604
+19:43:05 PASS e: metrics lines carry netWorth and endgame [{"ts": 1796956200016, "money": 12230292.451146051, "netWorth": 141086683.6824113, "endgame": {"phase": "build", "hold": false, "holdHours": null, "installHours": null, "hackHours": 38.63, "cashHours": 21.88, "mult": 5.87, "expPerHour": 7661812, "cashGrowthMeasured": -0.33}}, {"ts": 1796956500049, "money": 13817946.555447072, "netWorth": 141086683.6824113, "endgame": {"phase": "build", "hold": false, "holdHours": null, "installHours": null, "hackHours": 38.63, "cashHours": 21.88, "mult": 5.87, "expPerHour": 7661812, "cashGrowthMeasured": -0.33}}, {"ts": 1796956800037, "money": 13817946.555447072, "netWorth": 140031457.7339951, "endgame": {"phase": "build", "hold": false, "holdHours": null, "installHours": null, "hackHours": 38.84, "cashHours": 21.9, "mult": 5.87, "expPerHour": 7593446, "cashGrowthMeasured": -0.31}}]
+19:43:06 TOTAL 5 of 5 []
+
+[exited with code 0]

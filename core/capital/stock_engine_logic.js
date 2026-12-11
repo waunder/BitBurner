@@ -79,9 +79,14 @@ export function accessPurchase({ cash, costs, config }) {
   return { buy: true, why: `buying access for ${need}` }
 }
 
-/** Sell everything before an install: the advisor says install, or a liquidate request is fresh. */
-export function shouldLiquidate({ verdict, requestTs, now, resetAt = 0, maxRequestAgeMs = 3600e3 }) {
+/**
+ * Sell everything before an install: the advisor says install, or a liquidate request is fresh. Also at the
+ * end-game gate (endgame_logic.js): the advisor's `endgame.liquidate`, from a readiness file under 10 minutes
+ * old, so cash rather than shares meets Daedalus's invite.
+ */
+export function shouldLiquidate({ verdict, requestTs, now, resetAt = 0, maxRequestAgeMs = 3600e3, endgame = null, readinessTs = 0 }) {
   if (verdict === "install") return { liquidate: true, why: "install advisor says install" }
+  if (endgame?.liquidate === true && now - readinessTs < 600e3) return { liquidate: true, why: "end-game gate: cash for the invite" }
   // a request from before the last install has done its job
   if (requestTs && requestTs > resetAt && now - requestTs < maxRequestAgeMs) return { liquidate: true, why: "liquidate requested" }
   return { liquidate: false, why: "" }

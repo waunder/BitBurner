@@ -73,6 +73,13 @@ test("liquidates on an install verdict or a fresh request", () => {
   assert.equal(shouldLiquidate({ verdict: "wait", now: 0 }).liquidate, false)
 })
 
+test("liquidates at the end-game gate only on a fresh readiness file", () => {
+  const endgame = { liquidate: true }
+  assert.equal(shouldLiquidate({ verdict: "hold", now: 1000e3, endgame, readinessTs: 900e3 }).liquidate, true)
+  assert.equal(shouldLiquidate({ verdict: "hold", now: 1000e3 + 700e3, endgame, readinessTs: 900e3 }).liquidate, false)
+  assert.equal(shouldLiquidate({ verdict: "hold", now: 1000e3, endgame: { liquidate: false }, readinessTs: 900e3 }).liquidate, false)
+})
+
 test("an install is refused while shares are held", () => {
   assert.equal(sharesBlockInstall(null), "")
   assert.equal(sharesBlockInstall({ holdings: [], holdingsValue: 0 }), "")

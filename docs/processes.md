@@ -1509,6 +1509,28 @@ Running `gang-controller.js` again now kills older copies on home before
 continuing, preventing duplicate controllers from assigning tasks or
 overwriting status.
 
+**End-game phase switch (`endgame_logic.js`, pure, tested; added 2026-12-10 for BN8).** Only where
+`player_activity_config.json` has an `endgame` block (bn8). After the install advice, `augmentation_readiness.js` adds
+`advice.endgame`: phase `build` (fewer than `rules.daedalusAugs` installed: installs continue), `gate` (count met, not in
+Daedalus), `joined` (in Daedalus without The Red Pill: always hold, an install drops the membership) or `pill` (The Red
+Pill owned, queued or planned: normal advice). In `gate` it compares `holdHours` (both gates this cycle: hacking exp left
+at this cycle's exp/h, multiplier inferred from level and exp; net worth to `cashTarget` at the configured
+`cashGrowthPerHour`) with `installHours` (both from zero after installing the batch: multiplier and exp rate times the
+batch's `hacking` and `hacking_exp`; cash from `startCash`) and holds while hold <= install + `marginHours`. A hold
+sets `verdict` to `hold` (auto install acts only on `install`), keeping the original verdict in the reason. At hacking
+`hackTarget` and net worth >= `cashTarget` x `liquidateAt`, `endgame.liquidate` is true and `stock_pre4s.js` sells
+everything (`shouldLiquidate`, readiness under 10 min old) so cash meets the invite; joining (faction_join.js) ends it.
+No hold in the first hour of a cycle (exp rate not measured). `metrics_log.txt` lines carry `netWorth` and an `endgame`
+summary; `tools/pace.py` turns the newest line into the check-in's pace line and alerts.
+
+**BN8 sleeves on faction work (`profiles/bn8/sleeve_faction_work.js` + `sleeve_faction_logic.js`, added 2026-12-10).**
+In bn8's startup. Every 5 minutes puts one sleeve on hacking work at each joined faction (the game allows one sleeve
+per faction; the player may share one): Daedalus first once joined, then the player's current faction, then the
+others by the rep their dearest unowned offer still needs (`augmentation_readiness.json` offers). Moves only sleeves
+whose task differs (idles a sleeve first if its faction goes to another). Spends no cash. Writes
+`sleeve_faction_status.json` (`plan`, `assigned`, `failed`, `error`). Reason, measured in a copy 2026-12-10:
+~170-180k rep/h per sleeve, and ~1e5 hacking exp/h each shared with the player.
+
 **Install advisor (an input to judgement, `install_advisor_logic.js`, pure, tested).** `augmentation_readiness.js` writes
 `advice` each run: an install ends a foraging cycle, so it advises waiting while the next augmentation's weighted log
 multiplier gain per hour (rep gap / best observed rep rate) beats the cycle's average since `lastAugReset` (rebuild

@@ -21,5 +21,16 @@
   "countFillersTo": "auto",
   "countFillerShare": 1,
   "countGateInstall": true,
+  "endgame": {
+    "enabled": true,
+    "faction": "Daedalus",
+    "hackTarget": 2500,
+    "cashTarget": 100000000000,
+    "startCash": 250000000,
+    "cashGrowthPerHour": 0.3,
+    "marginHours": 0.5,
+    "liquidateAt": 1.02,
+    "why": "2026-12-10 build session: hold installs once 30 are installed while both Daedalus gates finish no later this cycle than after an install (endgame_logic.js). cashGrowthPerHour 0.3 = ln growth per hour, a little under the median 0.34 of the 6 measured BN8 cycles of 3h+ (0.23 to 0.58, end-of-cycle cash after the sale over $250m). Check-ins compare it with advice.endgame.cashGrowthMeasured and adjust."
+  },
   "why": "BN8 2026-12-08: stocks are the only income. No gym (physicalTarget 0) and no crime for karma (gang softcap is 0 in BN8, so a gang earns nothing): the player works faction hacking jobs for rep, which is free. Favor to donate is 0 here, so aug_install.js buys rep with cash from the first install; no favorTarget. The Red Pill alone as in bn3. Daedalus fillers may use all cash left after the plan (countFillerShare 1, an install resets BN8 cash to $250m anyway), and countGateInstall installs as soon as fillers reach the count (2026-12-10)."
 }

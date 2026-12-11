@@ -24,6 +24,14 @@ only so long as necessary".
   request per blocker in `/Volumes/ExternalData/observatory-repos/IT/runner/requests/` (format in its README.md)
   instead of only notifying Ken; details in `docs/mac-bn10-checkin-task.md` step 3b. No other rule changes.
   (BN8 stalled 2026-12-07/08 because check-ins only notified.)
+- Wonder, don't just watch (Ken, 2026-12-10: "your tactics may continue to evolve only if you've ongoing reviews of
+  your current tactics. What I do not expect is that you will watch and yet fail to wonder." and "Make your own
+  choices; measure the results and adjust accordingly."). "Healthy" may no longer stand alone (BN8: 23 check-ins in a
+  row said healthy while the node could not finish). Every check-in entry carries a pace line
+  (`tools/pace.py --record`: each gate's now, target, rate, ETA and change since the last check-in) and sends Ken the
+  `ALERT:` lines it prints (an ETA later at three check-ins in a row, or a gate with no progress for 6h). Once per
+  cycle, a short tactics review goes at the top of `docs/opportunities.md`: is the current tactic working by the
+  numbers, what else could be tried, and what will be measured to decide. Details: `docs/mac-bn10-checkin-task.md`.
 - Not covered: starting a new game over this save, deleting or overwriting it, permanently deleting
   game files, and everything outside the game (`docs/governance.md`). Those still go to Ken.
 Where the older per-run paragraphs below disagree, this one holds.

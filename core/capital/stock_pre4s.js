@@ -52,9 +52,11 @@ export async function main(ns) {
     const status = { ts: Date.now(), enabled: config.enabled, trade: config.trade, mode: "off", realized }
     if (config.enabled && ns.stock.hasTixApiAccess()) {
       try {
-        const verdict = readJson(ns, READINESS)?.advice?.verdict
+        const readiness = readJson(ns, READINESS)
+        const verdict = readiness?.advice?.verdict
         const requestTs = Number(ns.read(REQUEST)) || 0
-        const liq = shouldLiquidate({ verdict, requestTs, now: Date.now(), resetAt: ns.getResetInfo().lastAugReset })
+        const liq = shouldLiquidate({ verdict, requestTs, now: Date.now(), resetAt: ns.getResetInfo().lastAugReset,
+          endgame: readiness?.advice?.endgame, readinessTs: Number(readiness?.ts) || 0 })
         let has4S = ns.stock.has4SDataTixApi()
         // 4S is judged on net worth: positions keep most of it invested, so cash alone would only get there at
         // about ten times as much. When it is worth buying, sell everything and buy in the same update.

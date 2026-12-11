@@ -78,6 +78,17 @@ Each run:
    the same blocker (`.sh`, `.review.md`, `.go`, `.nogo`, or done): one request per blocker, never a second.
    Record it in docs/route.md Progress ("build request filed: <file>"). The runner's review and Ken's go/no-go
    decide whether it runs; this does not loosen any other rule here.
+3c. Pace and wondering (Ken, 2026-12-10: "What I do not expect is that you will watch and yet fail to wonder."):
+   after the ctl-pull, run `.venv/bin/python3 tools/pace.py --record`. Put its `Pace` line in the STATE.md entry
+   (each gate: current, target, rate, ETA, change since the last check-in; mark computed ETAs as computed). Send each
+   `ALERT:` line it prints to Ken with tools/notify.py (one message, all alerts in it). A pace line without an
+   `endgame` block still lists what it can; in a node without an end-game rule, write the node's own gates by hand.
+   On the first check-in after an install (once per cycle), write a short tactics review at the top of
+   docs/opportunities.md: is the current tactic working by the numbers (compare pace with the previous cycle), what
+   else could be tried, and what will be measured to decide. In BN8 also compare the configured
+   `endgame.cashGrowthPerHour` (profiles/bn8/config/player_activity_config.json) with the measured
+   `cashGrowthMeasured` of finished cycles and adjust the config when they differ by more than 0.05 (say why).
+   An entry that only says "healthy" is incomplete.
 4. Review one row of docs/number-review.md (step 5c) if time remains.
 5. Replace "Latest check" in STATE.md and put the full entry at the top of docs/check-log.md.
 6. Write runtime/run_report.json ({ts, title, lines}; ts in epoch milliseconds, not text) and push it with ctl-push so the in-game Run report updates.

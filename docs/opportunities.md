@@ -4,6 +4,50 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-10 build session: BN8 end game, tactics review and phase switch
+
+**Is the tactic working?** No. 10 installs in 46h, one every ~4h, each resetting cash to $250m and exp to 0; the
+Daedalus join needs 30 installed, $100b CASH and hacking 2500 in one cycle, so it could never happen. The 23
+"healthy" check-ins checked plumbing, not progress.
+
+**Measured (observed: runtime/run_page_samples.jsonl, metrics_log.txt; cycles of 3h+):** cash at the end of each cycle
+(after the pre-install sale) over the $250m start, as ln growth per hour: 0.29 (3.6h, $714m), 0.385 (12.4h, $29.8b),
+0.23 (8.3h, $1.63b), 0.58 (4.3h, $3.06b), 0.58 (4.1h, $2.70b), 0.29 (7.7h, $2.36b); median 0.34. Correction: chat's
+"$1.9b in the 12h cycle" read cash alone; net worth was ~$30b (the trader keeps ~90% in one or two stocks). No sign
+of flattening up to $30b; above that unmeasured. Hacking exp per hour (all scripts plus faction work): ~9.5m/h at
+multiplier 4.52 (cycle 23, steady 1-7.7h); 7.4m/h in the first hour at 5.88 (cycle 26). Hacking level multiplier
+(from level and exp): 1.45, 1.54, 1.80, 2.03, 2.13, 2.37, 2.40, 3.98, 4.10, 4.14, 4.52, 5.88 by install.
+
+**Model (computed; core/player/endgame_logic.js, level = m x (32 ln(exp + 534.6) - 200)):**
+- Hacking 2500 needs exp e^((2500/m + 200)/32): 3.0e8 at m 5.88 (~32h at 9.5m/h), 2.3e7 at m 7.3 (~2h).
+- The next batch, BitRunners Neurolink (hacking x1.15, exp x1.2) + ENM Core V2 (x1.08, x1.15) + fillers to 30
+  (game bundle), takes m from 5.88 to ~7.3 and the exp rate x1.38. So after that install, cash is the long gate:
+  $250m -> $100b is ln 400 = 6.0, about 18h at 0.34/h (10h-26h over the measured range).
+- Hacking 3000 for the World Daemon at m 7.3: ~2.0e8 exp, ~16h at ~12m/h, in the cycle after The Red Pill.
+- The Red Pill: 2.5m rep, by donation $2.5t / faction_rep mult; aug_install's donation share is 0.25 of cash, so net
+  worth must reach ~4x that (~$5t-$7t, ~13h more at 0.3/h). Untested; see "next" below.
+- Rough path from the next install: ~18-20h to join, ~13h to the pill, ~16h to hacking 3000: World Daemon in ~2 days
+  (computed, wide error), against never under the old tactic.
+
+**Choice (made, live after the merge):** the phase switch in endgame_logic.js. Installs go on below 30; from 30, hold
+while both gates finish no later this cycle than after an install (+0.5h slack); in Daedalus, hold until The Red Pill;
+sell shares at the gate (net worth >= $102b and hacking >= 2500). 4S moved from $75b to $125b net worth so its $25b
+does not land just below the cash gate. Cash growth in the rule is a config value (0.30, under the median) that the
+check-ins compare with `cashGrowthMeasured`.
+
+**What else could be tried, and what will decide it:**
+- Red Pill donation share: let the pill's donation use most of the cash (an install resets it anyway); would save
+  ~ln 4 / 0.3 = 4.6h. Decide after measuring faction_rep mult and Daedalus rep/h from work once joined.
+- 4S data at $125b: does it raise ln growth/h above ~0.35? Measure net worth per hour before and after the buy.
+- Trader concentration: it holds 1-2 stocks; at $100b+ price impact may flatten growth. Measure ln growth per hour by
+  net worth band in metrics_log (`netWorth`, every 5 min, new).
+- MCP RAM only earns exp in BN8 (script money 0): a weaken-only exp mode (entry below) matters less once m is 7.3.
+- Sleeves (tested and enabled, docs/evidence/bn8-tactics-2026-12-10/): all 8 sat idle all node. In a copy, one
+  sleeve per faction on hacking work gave ~190-210k rep/h each (BitRunners 522k/h with player + sleeve, against
+  ~278k/h for the player alone), ~5% more player hacking exp, no cash. Now profiles/bn8/sleeve_faction_work.js.
+  Measure live: BitRunners rep/h this cycle against 278k/h, and Daedalus rep/h once joined (it cuts the pill's
+  donation).
+
 ## 2026-12-10 BN8: hacking 2500 is likely the slow gate; MCP RAM earns only exp
 
 - Finding: script hack money is x0 in BN8, so MCP's hack/grow work is worth only its exp. At 15:11 hacking was 1659 on about 50m exp this cycle (multiplier about 4.5); at that multiplier level 2500 needs about 1.7e10 exp, against 17m/h measured (computed from the level formula; installs add multipliers, which shortens this a lot).

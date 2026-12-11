@@ -14,6 +14,7 @@ export const INCOME = ["hacking", "servers", "augmentations", "darknet", "coding
   "sleeves", "gang_expenses", "other", "class", "hospitalization", "gang", "work", "crime", "stock", "hacknet", "hacknet_expenses"]
 
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : null)
+const opt = (v) => (v === null || v === undefined ? null : num(v))
 const pick = (obj, keys) => Object.fromEntries(keys.map((k) => [k, num(obj?.[k])]))
 
 /** Age in seconds of a status file, or null when it has no usable ts. */
@@ -126,6 +127,16 @@ export function buildSample({ now, resetAt, money, sources, player, sharePower, 
     installedCount: readyOk ? num(readiness.installedCount) : null,
     queuedCount: readyOk ? num(readiness.queuedCount) : null,
     verdict: readyOk ? readiness.advice?.verdict ?? null : null,
+    // Cash plus spendable shares (the advisor's money; BN8 holds most of it in shares), and the end-game
+    // gates with their hours left (endgame_logic.js), for the check-in's pace line.
+    netWorth: readyOk ? num(readiness.money) : null,
+    endgame: readyOk && readiness.advice?.endgame ? {
+      phase: readiness.advice.endgame.phase ?? null, hold: readiness.advice.endgame.hold ?? null,
+      holdHours: opt(readiness.advice.endgame.holdHours), installHours: opt(readiness.advice.endgame.installHours),
+      hackHours: opt(readiness.advice.endgame.gates?.hacking?.hoursLeft), cashHours: opt(readiness.advice.endgame.gates?.cash?.hoursLeft),
+      mult: opt(readiness.advice.endgame.mult), expPerHour: opt(readiness.advice.endgame.expPerHour),
+      cashGrowthMeasured: opt(readiness.advice.endgame.cashGrowthMeasured),
+    } : null,
     // The advisor's batch value and its per-cycle-hour average (allocator baseline B3).
     batchValue: readyOk ? num(readiness.advice?.batchValue) : null,
     batchAverage: readyOk ? num(readiness.advice?.average) : null,

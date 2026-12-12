@@ -51,6 +51,7 @@
     "purchaseServer-8GB.js": "core/capital/purchaseServer-8GB.js",
     "purchase_worker_server.js": "core/capital/purchase_worker_server.js",
     "capital_bootstrap.js": "core/capital/capital_bootstrap.js",
+    "capital_bootstrap_logic.js": "core/capital/capital_bootstrap_logic.js",
     "aug_install.js": "core/player/aug_install.js",
     "aug_install_logic.js": "core/player/aug_install_logic.js",
     "install_advisor_logic.js": "core/player/install_advisor_logic.js",

@@ -491,7 +491,11 @@ Cloud buying stops while MCP's own jobs in `mcp_status.json` `cloudWorkers` fill
 Spends cash on hacking capacity. `capital_bootstrap.js` needs 6.6GB (game's count, 2026-12-10), so it
 fits on a fresh 32GB home: it upgrades home RAM until the 18.95GB manager can run,
 then hands over and exits. While it waits it also sells Hacknet hashes for money (4 hashes = $1m; nothing to
-sell outside BN9/SF9): a fresh BN9 has a free Hacknet server and $1k cash. Each pass buys the first affordable item: TOR, then
+sell outside BN9/SF9): a fresh BN9 has a free Hacknet server and $1k cash. While it waits it also starts each script in
+capital_policy `bootstrapScripts` once (retried until it starts; no key: nothing). bn13 lists `crime_start.js` (7.2GB, player
+crime for money, exits when capital_manager.js or player_activity_controller.js runs, status `crime_start_status.json`):
+a fresh BN13 copy (2026-12-12) left 8.05GB free on 32GB beside the five core residents, so early_crime.js and mcp.js never
+started, there were no hashes, and the player idled at $200k. Each pass buys the first affordable item: TOR, then
 programs, then home RAM up to `homeRamTarget` (only while `homeDemand`, the share of home that scripts other than
 xp_filler's workers need, is at least `homeDemandFloor`, default 0.5, or home is under `homeRamFloor`), then cloud RAM up to
 `cloudFraction` of spendable cash. Full cloud slots upgrade the smallest server.

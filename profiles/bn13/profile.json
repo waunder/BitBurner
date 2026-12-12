@@ -13,7 +13,8 @@
     "graft_controller.js": "core/player/graft_controller.js",
     "stanek_manager.js": "profiles/bn13/stanek_manager.js",
     "stanek_setup.js": "profiles/bn13/stanek_setup.js",
-    "stanek_charge.js": "profiles/bn13/stanek_charge.js"
+    "stanek_charge.js": "profiles/bn13/stanek_charge.js",
+    "crime_start.js": "profiles/bn13/crime_start.js"
   },
   "config": {
     "player_activity_config.json": "profiles/bn3/config/player_activity_config.json",

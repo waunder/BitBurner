@@ -79,9 +79,10 @@ within a few minutes. This replaces the rule that check-ins never launch the gam
 Install trigger (Ken, 2026-11-19): the install advisor's verdict is the trigger.
 `tools/auto_install.py` (in the supervisor) backs up the save and installs when the
 verdict reads `install` for 5 minutes; checks no longer time installs, they review
-the `autoinstall:` log lines and the advisor. It never acts once The Red Pill is
-owned; the World Daemon stop above is unchanged. To stop it, create
-`tools/autoinstall.pause`.
+the `autoinstall:` log lines and the advisor. It installs a bought (queued) Red Pill like any
+batch, with the same backup (build session 2026-12-12, under the 2026-11-22 handover: BN8 stalled
+when it held the pill for a person); once the pill is installed it holds, and the next step is the
+finish. To stop it, create `tools/autoinstall.pause`.
 
 For everything else, proceed without asking: deploy capital (including stock
 capital), change automation, commit/push, restart scripts, and use reversible

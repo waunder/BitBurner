@@ -70,6 +70,30 @@ test("an augmentation sold by two donating factions is donated for where the gap
   assert.deepEqual(plan.map((gift) => [gift.faction, gift.rep]), [["B", 1e6]])
 })
 
+test("The Red Pill's donation may use all cash when the cash share cannot cover it (BN8, 2026-12-12)", () => {
+  // Daedalus: the pill needs 2.5m rep, a $0.8t gap at this rate; cash is $1t, so a 0.25 share ($250b) falls short.
+  const pill = { name: "The Red Pill", faction: "Daedalus", rep: 1.7e6, repRequired: 2.5e6, price: 0, prerequisites: [] }
+  const other = { name: "Other", faction: "N", rep: 0, repRequired: 1e3, price: 1, prerequisites: [] }
+  const plan = donationPlan([pill, other], [], 1e12, 1, ["Daedalus", "N"])
+  assert.deepEqual(plan[0], { faction: "Daedalus", amount: donationFor(8e5, 1), rep: 2.5e6 })
+  assert.ok(plan[0].amount > 0.25e12 && plan[0].amount <= 1e12)
+  // The share is spent, so the other faction's gift waits.
+  assert.equal(plan.length, 1)
+  // Short of the whole gap even with all cash: nothing is donated.
+  assert.deepEqual(donationPlan([pill], [], 7e11, 1, ["Daedalus"]), [])
+  // Owned (installed or queued), or Daedalus not taking donations: no all-cash gift.
+  assert.deepEqual(donationPlan([pill], ["The Red Pill"], 1e12, 1, ["Daedalus"]), [])
+  assert.deepEqual(donationPlan([pill], [], 1e12, 1, []), [])
+})
+
+test("The Red Pill's all-cash gift is sized to the pill, not the faction's dearer offers", () => {
+  const pill = { name: "The Red Pill", faction: "Daedalus", rep: 0, repRequired: 2.5e6, price: 0, prerequisites: [] }
+  const dear = { name: "Dear", faction: "Daedalus", rep: 0, repRequired: 1e7, price: 1, prerequisites: [] }
+  assert.deepEqual(donationPlan([pill, dear], [], 3e12, 1, ["Daedalus"]), [{ faction: "Daedalus", amount: donationFor(2.5e6, 1), rep: 2.5e6 }])
+  // With cash to spare within the share, the whole faction target is donated as before.
+  assert.deepEqual(donationPlan([pill, dear], [], 1e14, 1, ["Daedalus"]), [{ faction: "Daedalus", amount: donationFor(1e7, 1), rep: 1e7 }])
+})
+
 test("NeuroFlux is bought from a donating faction first, then the one with most rep", () => {
   const sellers = [{ faction: "A", rep: 5 }, { faction: "B", rep: 9 }, { faction: "C", rep: 1 }]
   assert.equal(fluxSeller(sellers, ["C"]), "C")

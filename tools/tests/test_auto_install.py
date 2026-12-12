@@ -13,8 +13,8 @@ def status(pull_age_ms=5_000, connected=True, now=NOW):
     return {"connected": connected, "last_pull_read_at_ms": now * 1000 - pull_age_ms}
 
 
-def readiness(verdict="install", age_s=30, reset_ms=RESET_MS, owned=()):
-    return {"ok": True, "ts_age_s": age_s, "resetAt": reset_ms, "owned": list(owned),
+def readiness(verdict="install", age_s=30, reset_ms=RESET_MS, owned=(), queued=()):
+    return {"ok": True, "ts_age_s": age_s, "resetAt": reset_ms, "owned": list(owned), "queued": list(queued),
             "advice": {"verdict": verdict, "reason": "best next adds +12%/h, under the cycle's +45%/h"}}
 
 
@@ -47,9 +47,20 @@ class Guards(unittest.TestCase):
 
     def test_pause_red_pill_young_cycle_and_hold_window(self):
         self.assertEqual(decide(readiness(), self.seen, paused=True)[0], "hold")
-        self.assertEqual(decide(readiness(owned=["The Red Pill"]), self.seen)[0], "hold")
+        self.assertEqual(decide(readiness(owned=["The Red Pill"]), self.seen)[0], "hold")  # installed
         self.assertEqual(decide(readiness(reset_ms=(NOW - 1800) * 1000), self.seen)[0], "hold")
         self.assertEqual(decide(readiness(), {**self.seen, "hold_until_s": NOW + 60})[0], "hold")
+
+    def test_a_queued_red_pill_is_installed(self):
+        # BN8 2026-12-12: the pill was bought (queued) and auto install held it for a person.
+        r = readiness(owned=["BitWire", "The Red Pill"], queued=["The Red Pill"])
+        action, reason, _ = decide(r, self.seen)
+        self.assertEqual(action, "install", reason)
+
+    def test_an_installed_red_pill_holds_for_the_finish(self):
+        action, reason, _ = decide(readiness(owned=["The Red Pill"], queued=["BitWire"]), self.seen)
+        self.assertEqual(action, "hold")
+        self.assertIn("finish", reason)
 
     def test_untrusted_inputs_do_nothing(self):
         self.assertEqual(decide(readiness(), self.seen, st=status(connected=False))[0], "ok")

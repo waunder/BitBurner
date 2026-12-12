@@ -108,13 +108,41 @@ export function externalPlayerOwner({ now, currentWork = null, graft = null, bla
   return null
 }
 
-export function choosePlayerActivity({ player = {}, nextGate = null, augmentation = null, crimeCandidate = null, config = {}, bitNode = null, externalOwner = null } = {}) {
+/** Dark web prices of TOR and the five port openers (fixed in the game). */
+export const DARKWEB = { tor: 200e3, "BruteSSH.exe": 500e3, "FTPCrack.exe": 1.5e6, "relaySMTP.exe": 5e6, "HTTPWorm.exe": 30e6, "SQLInject.exe": 250e6 }
+export const SQLINJECT_HACKING = 750
+
+/**
+ * After The Red Pill is installed, the World Daemon needs all five port openers on home, and SQLInject.exe ($250m)
+ * is the one cash may not reach: an install resets cash (BN8: to $250m) and TOR and the other four cost $37.2m first
+ * (2026-12-12: SQLInject was missing and the finish failed with rooted:false). When the cash still short of the
+ * missing ones is more than `incomePerSec` earns in `waitSec`, the player writes SQLInject itself (createProgram);
+ * capital_manager.js buys it the moment cash allows. Null when not needed.
+ * @param {{pillInstalled:boolean, programs:string[], hasTor:boolean, money:number, hacking:number, incomePerSec?:number, waitSec?:number}} p
+ */
+export function endgameProgramWork({ pillInstalled = false, programs = [], hasTor = false, money = 0, hacking = 0, incomePerSec = 0, waitSec = 1800 } = {}) {
+  const name = "SQLInject.exe"
+  if (!pillInstalled || programs.includes(name) || number(hacking) < SQLINJECT_HACKING) return null
+  const missing = Object.keys(DARKWEB).filter((key) => key !== "tor" && !programs.includes(key))
+  const cost = (hasTor ? 0 : DARKWEB.tor) + missing.reduce((sum, key) => sum + DARKWEB[key], 0)
+  const short = cost - number(money)
+  if (short <= Math.max(0, number(incomePerSec)) * waitSec) return null
+  return {
+    action: "createProgram", program: name,
+    reason: `create ${name} for the World Daemon: cash $${Math.round(number(money) / 1e6)}m of $${Math.round(cost / 1e6)}m for TOR and the port openers`,
+    confidence: "HIGH",
+  }
+}
+
+export function choosePlayerActivity({ player = {}, nextGate = null, augmentation = null, crimeCandidate = null, config = {}, bitNode = null, externalOwner = null, endgameProgram = null } = {}) {
   const override = String(config.override || "auto").toLowerCase()
   if (config.enabled === false || override === "manual") {
     return { action: "hold", reason: "manual override is active", confidence: "HIGH" }
   }
   // Another controller (bladeburner.js) holds the player's one action slot.
   if (externalOwner) return { action: "hold", reason: `player owned by ${externalOwner}`, confidence: "HIGH" }
+  // The run's last gate (the World Daemon) outranks every other use of the player once The Red Pill is installed.
+  if (endgameProgram) return endgameProgram
 
   if (override === "algorithms") {
     return { action: "algorithms", university: config.university || "Rothman University", city: config.universityCity || "Sector-12", course: "Algorithms", reason: "explicit Algorithms override", confidence: "HIGH" }
@@ -242,6 +270,7 @@ export function actionKey(decision) {
   if (decision.action === "faction") return `faction:${decision.faction}:${decision.workType}`
   if (decision.action === "crime") return `crime:${decision.crime}`
   if (decision.action === "company") return `company:${decision.company}`
+  if (decision.action === "createProgram") return `createProgram:${decision.program}`
   return String(decision.action)
 }
 

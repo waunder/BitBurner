@@ -172,7 +172,8 @@ export const NEUROFLUX = "NeuroFlux Governor"
  * Augmentations the run cannot finish without. They carry no multipliers, so the by-value plan would
  * never add them. (valuation_logic.js keeps its own list: the steward's remote advisor copies only this file.)
  */
-const RUN_GATES = ["The Red Pill"]
+const PILL = "The Red Pill"
+const RUN_GATES = [PILL]
 
 /** Names of run gates that are rep-ready among `offers` and not yet held, for the plan's priority. */
 export function readyGates(offers, owned) {
@@ -207,7 +208,8 @@ export function donationFor(gap, repMult) {
 
 /**
  * Donations that lift each donating faction to the dearest rep any of its unowned offers needs,
- * while the total stays within `cashShare` of cash. Cheapest factions first.
+ * while the total stays within `cashShare` of cash. Cheapest factions first. The exception is The Red Pill:
+ * its faction's gift comes first and may use all cash (see below).
  * @param {string[]} donating factions whose favor allows donations
  */
 export function donationPlan(offers, owned, money, repMult, donating, cashShare = 0.25) {
@@ -232,6 +234,24 @@ export function donationPlan(offers, owned, money, repMult, donating, cashShare 
   let budget = money * cashShare
   let cash = money
   const plan = []
+  // The Red Pill first, and from all cash when the share cannot cover it (2026-12-12, BN8: a $0.8t gap for its
+  // 2.5m rep at Daedalus was never donated under the 0.25 share, and the advisor held every install "until The
+  // Red Pill is bought"). It is the run's gate and an install resets cash anyway. Its faction's gift is sized
+  // to the pill alone; the faction's dearer offers wait for a later cycle.
+  const pill = via.get(PILL)
+  if (pill) {
+    const { rep, target, cheapest } = need.get(pill.faction)
+    const whole = donationFor(target - rep, repMult)
+    const gift = whole <= budget && cash - whole >= cheapest
+      ? { faction: pill.faction, amount: whole, rep: target }
+      : { faction: pill.faction, amount: donationFor(pill.repRequired - pill.rep, repMult), rep: pill.repRequired }
+    if (gift.amount && gift.amount <= cash - pill.price) {
+      budget = Math.max(0, budget - gift.amount)
+      cash -= gift.amount
+      plan.push(gift)
+    }
+    need.delete(pill.faction)
+  }
   for (const [faction, { rep, target, cheapest }] of [...need].sort((a, b) => (a[1].target - a[1].rep) - (b[1].target - b[1].rep))) {
     const amount = donationFor(target - rep, repMult)
     if (!amount || amount > budget || cash - amount < cheapest) continue

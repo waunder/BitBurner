@@ -8,7 +8,7 @@
  *
  * @param {NS} ns
  */
-import { actionKey, choosePlayerActivity, externalPlayerOwner, gymFinished, pickCrime, shouldFocus, shouldSwitch } from "./player_activity_logic.js"
+import { DARKWEB, actionKey, choosePlayerActivity, endgameProgramWork, externalPlayerOwner, gymFinished, pickCrime, shouldFocus, shouldSwitch } from "./player_activity_logic.js"
 import { isHacknetServer } from "./host_kind.js"
 
 const CONFIG = "player_activity_config.json"
@@ -101,6 +101,7 @@ function startActivity(ns, decision) {
     if (ns.getPlayer().city !== decision.city && !ns.singularity.travelToCity(decision.city)) return false
     return ns.singularity.universityCourse(decision.university, decision.course, false)
   }
+  if (decision.action === "createProgram") return ns.singularity.createProgram(decision.program, false)
   if (decision.action === "faction") return ns.singularity.workForFaction(decision.faction, decision.workType, false)
   if (decision.action === "crime") return ns.singularity.commitCrime(decision.crime, false)
   if (decision.action === "company") {
@@ -120,6 +121,7 @@ function alreadyDoing(work, decision) {
   if (decision.action === "algorithms") return work.type === "CLASS" && work.classType === decision.course
   if (decision.action === "leadership") return work.type === "CLASS" && work.classType === decision.course && work.location === decision.university
   if (decision.action === "crime") return work.type === "CRIME" && work.crimeType === decision.crime
+  if (decision.action === "createProgram") return work.type === "CREATE_PROGRAM" && work.programName === decision.program
   if (decision.action === "company") return work.type === "COMPANY" && work.companyName === decision.company
   return false
 }
@@ -168,7 +170,15 @@ export async function main(ns) {
       graft: readJson(ns, "graft_status.json", null),
       blade: readJson(ns, "bladeburner_status.json", null),
     })
-    const decision = choosePlayerActivity({ player, nextGate: gateState.gate, augmentation, crimeCandidate, config, bitNode: capability.currentNode, externalOwner })
+    // After The Red Pill: write SQLInject.exe when cash cannot buy it soon (BN8, 2026-12-12). Installed = owned, not queued.
+    const pillInstalled = Boolean(augmentation?.ok && (augmentation.owned || []).includes("The Red Pill") && !(augmentation.queued || []).includes("The Red Pill"))
+    const endgameProgram = pillInstalled ? endgameProgramWork({
+      pillInstalled, hasTor: ns.hasTorRouter(), money: player.money, hacking: player.skills?.hacking,
+      programs: Object.keys(DARKWEB).filter((name) => name !== "tor" && ns.fileExists(name, "home")),
+      incomePerSec: Number(readJson(ns, "capital_status.json", {})?.incomePerSec) || 0,
+      waitSec: Number(config.endgameProgramWaitSec) || 1800,
+    }) : null
+    const decision = choosePlayerActivity({ player, nextGate: gateState.gate, augmentation, crimeCandidate, config, bitNode: capability.currentNode, externalOwner, endgameProgram })
     if (decision.action === "faction" && capability.available) decision.workType = offeredWorkType(ns, decision.faction, decision.workType)
     const key = actionKey(decision)
     // Applying again is how a rising rep takes the promotion.

@@ -4,6 +4,14 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-12 13:12 check-in: tactics review, cycle 16 (first after the 12-11 12:41 install)
+
+**Is the tactic working?** The gates for count (37/30) and hacking (4238/2500) are met; the open gate is cash (net worth $2.26b of $100b). The endgame tactic (hold installs, pill, then finish) is in place, but the finish is blocked by SQLInject.exe (the only missing port program). Measured: net worth ln 0.9/h in this cycle since the install (pace, computed, in-cycle, not a finished cycle). At 0.9/h the target is about 4h away; at the configured 0.3 it is about 12.8h away. Config `cashGrowthPerHour` 0.3 unchanged: the rule compares finished cycles only.
+
+**What else could be tried:** buy SQLInject.exe outright at $250m once cash allows (capital_manager already buys TOR and the five openers after the pill; the createProgram route in player_activity_controller is the one running now). Creating it is the slower path; both are already in the build, so no new change now.
+
+**Measured to decide:** (1) when SQLInject.exe lands on home (game_terminal `ls -g exe`), whether the preflight passes and the finish runs; (2) at the next install, the finished-cycle cash rate against 0.3 (adjust the config if they differ by more than 0.05).
+
 ## 2026-12-10 21:15 check-in: tactics review, cycle 12 (first after the 17:45 install)
 
 **Is the tactic working?** Too early for the new one: it merged at 20:00, after the 17:45 install. The cycle that ended

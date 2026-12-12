@@ -132,6 +132,8 @@ def state_from_save(save):
         "factions": factions, "gang": gang,
         "earned": earned, "spent": spent, "runEarned": run_earned, "runSpent": run_spent,
         "homeRam": home.get("maxRam", 0), "cores": home.get("cpuCores", 1),
+        # Programs on home (port openers for the World Daemon); None when the save does not list them.
+        "programs": sorted(home["programs"]) if isinstance(home.get("programs"), list) else None,
         "ramUsed": sum((r.get("ramUsage") or 0) * (r.get("threads") or 1) for r in running),
         "cloud": {"count": len(cloud), "ram": sum(cloud)},
         "scripts": sorted({r.get("filename", "").lstrip("/") for r in running}),

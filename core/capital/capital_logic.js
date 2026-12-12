@@ -61,9 +61,33 @@ export function holdsCloudFor(action, spendable, hold) {
   return spendable - (Number(action.cost) || 0) < hold
 }
 
+/** True when The Red Pill is installed (owned and not merely queued) per augmentation_readiness.json. */
+export function redPillInstalled(readiness) {
+  const pill = "The Red Pill"
+  return Boolean(readiness?.ok !== false && (readiness?.owned || []).includes(pill) && !(readiness?.queued || []).includes(pill))
+}
+
+/**
+ * Once The Red Pill is installed the next step is rooting the World Daemon, which needs all five port openers
+ * (2026-12-12, BN8: the pill install reset them, SQLInject.exe was missing and the finish failed with
+ * rooted:false). TOR, then each missing opener in order, ahead of everything else; short of cash, save for it.
+ * Null once all five are on home.
+ */
+export function endgameProgramAction({ spendable, hasTor, torCost = 200e3, programs = [] }) {
+  if (!hasTor) return spendable >= torCost ? { kind: "tor", cost: torCost, reason: "World Daemon" } : { kind: "save", reason: "TOR for the World Daemon's port programs", cost: torCost }
+  const missing = programs.find(p => !p.owned && p.name in PORT_OPENERS && Number.isFinite(p.cost) && p.cost > 0)
+  if (!missing) return null
+  return missing.cost <= spendable ? { kind: "program", name: missing.name, cost: missing.cost, reason: "World Daemon" }
+    : { kind: "save", reason: `${missing.name} for the World Daemon`, cost: missing.cost }
+}
+
 export function chooseCapitalAction({ spendable, hasTor, torCost = 200e3, programs = [], homeRam, homeRamTarget, homeRamCost,
   cloud = [], cloudLimit = 0, cloudQuotes = [], upgradeQuotes = [], cloudFraction = 0.5, incomePerSec = 0, saveWindowSec = 300, homeRamFloor = 128, ramUtilization = 1, cloudDemandFloor = 0.5,
-  homeDemand = 1, homeDemandFloor = 0.5, homeSpendLimit = Infinity, mcpBlocked = false, mcpStarvedRam = 0, portsNeeded = Infinity, homeBlocked = false }) {
+  homeDemand = 1, homeDemandFloor = 0.5, homeSpendLimit = Infinity, mcpBlocked = false, mcpStarvedRam = 0, portsNeeded = Infinity, homeBlocked = false, endgame = false }) {
+  if (endgame) {
+    const first = endgameProgramAction({ spendable, hasTor, torCost, programs })
+    if (first) return first
+  }
   if (!hasTor) return spendable >= torCost ? { kind: "tor", cost: torCost } : { kind: "save", reason: "TOR", cost: torCost }
   const missing = programs.find(p => !p.owned && Number.isFinite(p.cost) && p.cost > 0 && !((PORT_OPENERS[p.name] ?? 0) > portsNeeded))
   if (missing && missing.cost <= spendable) return { kind: "program", name: missing.name, cost: missing.cost }

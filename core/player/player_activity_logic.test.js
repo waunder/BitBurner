@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { actionKey, choosePlayerActivity, covenantGymHours, expForLevel, externalPlayerOwner, gymFinished, pickCrime, shouldFocus, shouldSwitch } from "./player_activity_logic.js"
+import { DARKWEB, actionKey, choosePlayerActivity, endgameProgramWork, covenantGymHours, expForLevel, externalPlayerOwner, gymFinished, pickCrime, shouldFocus, shouldSwitch } from "./player_activity_logic.js"
 
 test("externalPlayerOwner: a fresh graft status or GRAFTING work holds; stale files do not", () => {
   const now = 1_000_000_000
@@ -374,4 +374,31 @@ test("donatable offers are rep targets only when the donation threshold is 0 (BN
   const free = choosePlayerActivity({ player, config, nextGate, augmentation: { ok: true, workCandidates, favorToDonate: 0 } })
   assert.equal(free.action, "faction")
   assert.equal(free.augmentation, "Gen V")
+})
+
+test("after The Red Pill, a short-cash player writes SQLInject.exe; enough cash or income leaves it to capital_manager (BN8, 2026-12-12)", () => {
+  const four = ["BruteSSH.exe", "FTPCrack.exe", "relaySMTP.exe", "HTTPWorm.exe"]
+  const base = { pillInstalled: true, programs: [], hasTor: false, money: 250e6, hacking: 3600, incomePerSec: 0 }
+  // Fresh after the pill install: $250m, no TOR, nothing owned. $287.2m needed, so the player creates it.
+  const work = endgameProgramWork(base)
+  assert.equal(work.action, "createProgram")
+  assert.equal(work.program, "SQLInject.exe")
+  assert.equal(actionKey(work), "createProgram:SQLInject.exe")
+  // Enough cash for TOR and all five, or income that covers the gap within waitSec: no createProgram.
+  assert.equal(endgameProgramWork({ ...base, money: 300e6 }), null)
+  assert.equal(endgameProgramWork({ ...base, money: 0, hasTor: true, programs: four, incomePerSec: 1e6 }), null)
+  assert.ok(endgameProgramWork({ ...base, money: 0, hasTor: true, programs: four, incomePerSec: 1e3 }))
+  // Owned already, pill not installed, or hacking below 750: no.
+  assert.equal(endgameProgramWork({ ...base, programs: [...four, "SQLInject.exe"] }), null)
+  assert.equal(endgameProgramWork({ ...base, pillInstalled: false }), null)
+  assert.equal(endgameProgramWork({ ...base, hacking: 700 }), null)
+  assert.equal(DARKWEB["SQLInject.exe"], 250e6)
+})
+
+test("the endgame program outranks other work but not a graft or a manual override", () => {
+  const endgameProgram = endgameProgramWork({ pillInstalled: true, money: 0, hacking: 3600 })
+  const augmentation = { ok: true, candidate: { name: "X", faction: "Daedalus", repGap: 1e6, price: 1 } }
+  assert.equal(choosePlayerActivity({ player: { skills: { hacking: 3600, strength: 100, defense: 100, dexterity: 100, agility: 100 }, money: 0 }, augmentation, endgameProgram }).action, "createProgram")
+  assert.equal(choosePlayerActivity({ endgameProgram, externalOwner: "graft_controller.js" }).action, "hold")
+  assert.equal(choosePlayerActivity({ endgameProgram, config: { override: "manual" } }).action, "hold")
 })

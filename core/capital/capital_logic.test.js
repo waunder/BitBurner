@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { chooseCapitalAction, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "./capital_logic.js"
+import { chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "./capital_logic.js"
 
 test("cloud buys leave the sleeve buyer's early-phase hold; other kinds and stale holds do not", () => {
   const now = 1_000_000
@@ -181,4 +181,34 @@ test("a waiting resident that does not fit makes home RAM needed, within the lat
   assert.equal(chooseCapitalAction(input), null)
   assert.equal(chooseCapitalAction({ ...input, homeBlocked: true }).kind, "home")
   assert.equal(chooseCapitalAction({ ...input, homeBlocked: true, homeSpendLimit: 1e7 }), null)
+})
+
+test("after The Red Pill: TOR and all five port openers come first, whatever portsNeeded says (BN8, 2026-12-12)", () => {
+  const cheapHome = { ...base, homeRam: 64, homeRamTarget: 512, homeRamCost: 1e6, homeRamFloor: 128 }
+  // No TOR: TOR outranks the home RAM floor.
+  assert.equal(chooseCapitalAction({ ...cheapHome, hasTor: false, spendable: 3e8, endgame: true }).kind, "tor")
+  const programs = [
+    { name: "BruteSSH.exe", owned: true, cost: 5e5 }, { name: "FTPCrack.exe", owned: true, cost: 1.5e6 },
+    { name: "relaySMTP.exe", owned: true, cost: 5e6 }, { name: "DarkscapeNavigator.exe", owned: true, cost: 5e5 },
+    { name: "HTTPWorm.exe", owned: true, cost: 3e7 }, { name: "SQLInject.exe", owned: false, cost: 2.5e8 },
+  ]
+  // portsNeeded 0 would hold SQLInject back in a normal cycle; after the pill it is bought.
+  assert.deepEqual(chooseCapitalAction({ ...cheapHome, programs, spendable: 3e8, portsNeeded: 0, endgame: true }),
+    { kind: "program", name: "SQLInject.exe", cost: 2.5e8, reason: "World Daemon" })
+  // Short of cash: save for it rather than buy home RAM.
+  const short = chooseCapitalAction({ ...cheapHome, programs, spendable: 2e8, portsNeeded: 0, endgame: true })
+  assert.equal(short.kind, "save")
+  assert.match(short.reason, /SQLInject/)
+  // Without endgame the same inputs buy home RAM (the floor) as before.
+  assert.equal(chooseCapitalAction({ ...cheapHome, programs, spendable: 2e8, portsNeeded: 0 }).kind, "home")
+  // All five owned: back to the normal rules (DarkscapeNavigator is not an opener, so its absence does not count).
+  const all = programs.map((p) => ({ ...p, owned: p.name !== "DarkscapeNavigator.exe" }))
+  assert.equal(endgameProgramAction({ spendable: 1e9, hasTor: true, programs: all }), null)
+})
+
+test("The Red Pill counts as installed only when owned and not queued", () => {
+  assert.equal(redPillInstalled({ ok: true, owned: ["The Red Pill"], queued: [] }), true)
+  assert.equal(redPillInstalled({ ok: true, owned: ["The Red Pill"], queued: ["The Red Pill"] }), false)
+  assert.equal(redPillInstalled({ ok: true, owned: ["BitWire"], queued: [] }), false)
+  assert.equal(redPillInstalled(null), false)
 })

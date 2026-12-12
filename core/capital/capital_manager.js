@@ -14,7 +14,7 @@
 import { readStacks } from "stack_files.js"
 import { isHacknetServer } from "./host_kind.js"
 import { flagFor, grantFor, kindOf } from "valuation_logic.js"
-import { PROGRAMS, chooseCapitalAction, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "capital_logic.js"
+import { PROGRAMS, chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "capital_logic.js"
 
 const POLICY = "capital_policy.json"
 const STATUS = "capital_status.json"
@@ -26,6 +26,11 @@ const INCOME_WINDOW_SEC = 600
 // buys the largest early income per GB (BN10 run 4: ~$350-500m/h at 16 managers, level with hacking).
 const MANAGERS = ["dnet_root.js", "maintenance_steward.js", "money.js", "stack_manager.js", "faction_join.js", "hud_consolidated.js", "run_report.js", "player_activity_controller.js", "metrics_logger.js"]
 const LAST = ["xp_filler.js"]
+
+/** The Red Pill installed, read from the advisor's file (no Singularity RAM here). */
+function readEndgame(ns) {
+  try { return redPillInstalled(JSON.parse(ns.read("augmentation_readiness.json") || "null")) } catch { return false }
+}
 
 function readPolicy(ns) {
   try { return JSON.parse(ns.read(POLICY) || "{}") } catch { return {} }
@@ -187,6 +192,18 @@ export async function main(ns) {
     let spent = 0
     const policy = readPolicy(ns)
     let action = null, ok = null, cyclePhase = null, homeDemand = null, portsNeeded = null, homeBlocked = []
+    // After The Red Pill: TOR and the five port openers first, even with the policy off (BN8, 2026-12-12).
+    const endgame = readEndgame(ns)
+    if (policy.enabled === false && endgame) {
+      const seen = observe(ns, policy)
+      action = endgameProgramAction(seen)
+      if (action && action.kind !== "save") {
+        ok = buy(ns, action, seen.cloud.length)
+        if (ok) spent = action.cost
+        purchases.push({ ts: Date.now(), ok, ...action })
+        purchases.splice(0, Math.max(0, purchases.length - 50))
+      }
+    }
     if (policy.enabled !== false) {
       const hoursSinceInstall = (now - ns.getResetInfo().lastAugReset) / 3.6e6
       cyclePhase = cloudDemandFloorFor(policy, hoursSinceInstall)
@@ -196,7 +213,7 @@ export async function main(ns) {
         mcpBlocked: !ns.scriptRunning("mcp.js", "home") && ns.getServerMaxRam("home") - ns.getServerUsedRam("home") < ns.getScriptRam("mcp.js", "home"),
         // mcpStarvedCloud false (bn8, where hacking earns nothing): no cloud server for a starved MCP. In a BN8 copy
         // (2026-12-08) that path bought ten 64GB servers in a minute ($35m of trading capital) on one stale MCP status.
-        mcpStarvedRam: policy.mcpStarvedCloud === false ? 0 : readMcpStarvedRam(ns), portsNeeded: readPortsNeeded(ns) }
+        mcpStarvedRam: policy.mcpStarvedCloud === false ? 0 : readMcpStarvedRam(ns), portsNeeded: readPortsNeeded(ns), endgame }
       homeBlocked = readHomeBlocked(ns)
       input.homeBlocked = homeBlocked.length > 0
       homeDemand = input.homeDemand
@@ -210,7 +227,8 @@ export async function main(ns) {
       // allocator's grant. Shadow evidence: BN6 run 1's last cycle bought $276b of cloud RAM the
       // allocator refused (hacking earned $211b against $317b of servers); BN10 run 3 it granted all
       // $41.7t, which paid. A stale or missing grant falls back to this script's own rule.
-      const kind = action && action.kind !== "save" ? kindOf("capital", action) : null
+      // The World Daemon's port programs are the run's last gate, not an ROI bet: no allocator grant needed.
+      const kind = action && action.kind !== "save" && action.reason !== "World Daemon" ? kindOf("capital", action) : null
       if (kind && flagFor(ns.read("valuation_flags.json"), kind, ns.getResetInfo().lastNodeReset) === "valued") {
         const grants = (() => { try { return JSON.parse(ns.read("spend_grants.json") || "null") } catch { return null } })()
         const check = grantFor(grants, kind, action.cost, Date.now(), ns.getResetInfo().lastAugReset)
@@ -227,7 +245,7 @@ export async function main(ns) {
     }
     last = { at: now, cash, spent }
     const started = startWaitingManager(ns)
-    ns.write(STATUS, JSON.stringify({ ts: Date.now(), policy, cyclePhase, homeDemand, homeBlocked, portsNeeded, incomePerSec, action, ok, started, purchases }), "w")
+    ns.write(STATUS, JSON.stringify({ ts: Date.now(), policy, endgame, cyclePhase, homeDemand, homeBlocked, portsNeeded, incomePerSec, action, ok, started, purchases }), "w")
     // Keep buying while purchases succeed; otherwise wait for income.
     await ns.sleep(ok ? 200 : POLL_MS)
   }

@@ -60,6 +60,12 @@ and where it is already built in. Newest BitNode first. Started 2026-11-16 at th
    player idled, so hacking exp, BN9's real gate, got nothing. *Do:* add one check per rehearsal on the slowest gate
    (here: home RAM grows and the player works). Also probe the API on the node's new object kinds first: in BN9 the
    game throws on 14 money/level calls for a Hacknet server (docs/processes.md, host pickers).
+15. **The finish is a chain: check every link after the last install, not only the gates.** BN8 (2026-12-12) stalled
+   twice at the end: a 0.25 cash cap never donated the $0.8t for The Red Pill's rep, and once the pill was installed the
+   port programs were gone (SQLInject.exe, $250m, against $250m of post-install cash), so the World Daemon stayed
+   unrooted and destroy returned. *Do:* after the pill, buy or write all five openers before finishing. *Built in:*
+   pill donation from all cash, auto install of a queued pill, endgame program buying and createProgram, and finish
+   refusals on a missing program or rooted:false (docs/processes.md).
 
 ## BN6 (Bladeburners), run 1: 2026-11-14 17:15 to 2026-11-16 21:47 (about 52.5 hours)
 

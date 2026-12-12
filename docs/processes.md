@@ -398,6 +398,10 @@ With `countFillersTo: N` (same file; bn12 31 since 2026-11-21, Daedalus's count)
 the cheapest rep-ready augmentations outside the plan are added, value 0 included, while the whole ladder
 stays within `countFillerShare` (default 0.1) of cash (`countFillers`). Each counts toward Daedalus.
 BN8 sets the share to 1 (2026-12-10): an install resets cash, so whatever the plan leaves is otherwise lost.
+Donations (`donationPlan`) stay within 0.25 of cash, except The Red Pill's: when it is not owned and its faction
+(Daedalus) takes donations, its gift comes first and may use all cash, sized to the pill alone if the faction's whole
+target does not fit (2026-12-12: BN8 never donated a $0.8t gap and the advisor held every install for the pill).
+`withDonations` in the advisor uses the same plan, so the pill joins the batch and the advice follows.
 With `countGateInstall: true` (bn8) the install advisor says `install` (cycle at least 1h) as soon as owned + plan +
 affordable fillers reach the count (`countGateInReach`), even with nothing of value in the batch; without it the
 verdict stays `build` once only value-0 augmentations are left.
@@ -474,6 +478,12 @@ threads (2GB a thread). Config `stanek_config.json` (bn13 only). **Gift gate** (
 start, until "Stanek's Gift - Genesis" is owned or the setup recorded a refusal in this node. No config file: no change.
 
 ### `capital_manager.js`
+
+After The Red Pill is installed (`augmentation_readiness.json`: owned, not queued; status `endgame`), TOR and the five
+port openers come before everything else, whatever `portsNeeded` says and even with the policy disabled; short of
+cash it saves for the next one (`endgameProgramAction`, 2026-12-12: the pill install reset them and BN8's finish
+failed without SQLInject.exe). These buys skip the allocator grant. `player_activity_controller.js` writes
+SQLInject.exe meanwhile when cash cannot reach it soon.
 
 Cloud buying stops while MCP's own jobs in `mcp_status.json` `cloudWorkers` fill under `cloudDemandFloor` of cloud RAM (default 0.5). Set it to 0 in the policy when cash has no better use and the RAM should go to `xp_filler.js` instead. With `lateCloudDemandFloor` set, `cloudDemandFloor` applies only for the first `earlyCycleHours` (default 1.5) after an install and `lateCloudDemandFloor` after that (`cloudDemandFloorFor`; an install deletes cloud servers, and in BN10 run 2 cycle 7 MCP income stopped growing with RAM after about 1.3h). BN10 live policy since 2026-11-10: floor 0, late floor 0.5, 1.5h. `restart_capital.js` restarts the manager and restores work focus.
 
@@ -1706,6 +1716,11 @@ and never changes player work.
 
 ### `player_activity_controller.js`
 
+After The Red Pill is installed and while SQLInject.exe is not on home, the player creates it (`createProgram`,
+hacking 750+) when the cash still short of TOR and the missing port openers is more than `capital_status.json`
+`incomePerSec` earns in `endgameProgramWaitSec` (default 1800). Outranks all other work; a graft or a manual
+override still holds (`endgameProgramWork`, 2026-12-12).
+
 `charismaTarget` in `player_activity_config.json` puts Leadership ahead of hacking
 gates in auto mode, travelling to `charismaCity` for `charismaUniversity` (default
 ZB Institute of Technology, twice Rothman's rate).
@@ -2862,7 +2877,8 @@ watchdog; Ken's decision 2026-11-19: the advisor's verdict is the trigger). When
 pre-install-auto-<YYYYMMDD-HHMM>`) and runs `home; run aug_install.js --install`
 through `game_terminal.py`. Success is a new `resetAt` within 10 minutes.
 **Never installs:** while `tools/autoinstall.pause` exists; once The Red Pill is
-owned (the endgame stays with a person); in a cycle under 1 hour old; when the
+installed (the next step is the finish; a bought, queued pill is installed like any batch since 2026-12-12,
+reading `queued` in the readiness file); in a cycle under 1 hour old; when the
 backup fails; for 2 hours after a failed install. While a fresh
 `runtime/graft_status.json` has `ownsPlayer`, it waits without buying (2026-11-21); if
 `aug_install.js` still refuses for a graft, it holds 10 minutes and retries. **Writes:**
@@ -3754,16 +3770,18 @@ Run from the watchdog loop every 30 s; no service of its own.
 Finish this BitNode and enter the next (2026-11-22; docs/finish-procedure.md). Run by hand in a hands-on session,
 never by a scheduled check-in.
 
-- **Preflight (no `--go`):** route, Red Pill, hacking, no graft, a profile that builds and passes its tests, the
+- **Preflight (no `--go`):** route, Red Pill, hacking, all five port programs on home in the save (World Daemon
+  path; refuses and names any missing, 2026-12-12), no graft, a profile that builds and passes its tests, the
   procedure READY, real ports. Prints the plan and changes nothing.
 - **`--go`:** watchdog pause, decoded backup `saves/pre-finish-*`, push `finish_node.js` (in no manifest), run it,
   read the result from the save, remove it, profile switch and startup if needed, install approval for the new run,
   unpause, residents check. Never restores.
-- **`finish_node.js`:** refuses a stale run stamp, no pill, low hacking, a graft, a missing callback; status in
-  `finish_node.json`. Every game call named.
+- **`finish_node.js`:** refuses a stale run stamp, no pill, low hacking, a graft, a missing callback, a missing port
+  program (`missingPrograms`), and `rooted:false` after the openers and nuke, before calling destroy (2026-12-12: BN8's
+  finish reached destroy unrooted and it returned); status in `finish_node.json`. Every game call named.
 - **Copy:** `--copy --cdp-port --control-port` from a cloned tree with its own daemon (evidence/finish-tool-2026-11-22).
 - **Writes:** `runtime/finish_node.log`, `tools/install_approvals.json`.
-- **Tests:** `tools/tests/test_finish_node.py`.
+- **Tests:** `tools/tests/test_finish_node.py` (it also runs `tools/finish_node.test.js`, the game script with a mock ns).
 
 ### `tools/notify.py`
 

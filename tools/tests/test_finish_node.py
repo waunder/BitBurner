@@ -1,5 +1,7 @@
 """Preflight refusals and result reading of tools/finish_node.py (docs/finish-procedure.md, box 2)."""
 import json
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -12,7 +14,8 @@ PROFILES = {"bn12": {12}, "bn10": {10}, "bn6": {6, 7}, "bn15": {15}}
 
 def state(**over):
     s = {"node": 12, "nodeResetAt": 1000, "sfLevel": 2, "redPill": True, "skills": {"hacking": 3200},
-         "worldDaemon": {"required": 3122, "rooted": False}, "work": "Homicide", "scripts": []}
+         "worldDaemon": {"required": 3122, "rooted": False}, "work": "Homicide", "scripts": [],
+         "programs": ["NUKE.exe", *F.PORT_PROGRAMS]}
     s.update(over)
     return s
 
@@ -44,6 +47,20 @@ class Preflight(unittest.TestCase):
     def test_hacking(self):
         self.assertIn("below", " ".join(check(state=state(skills={"hacking": 3121}))[0]))
         self.assertIn("below", " ".join(check(state=state(worldDaemon=None))[0]))
+
+    def test_missing_port_program_refuses_with_its_name(self):
+        # BN8 2026-12-12: SQLInject.exe was missing after the pill install; rooted:false, destroy returned.
+        text = " ".join(check(state=state(programs=["NUKE.exe", "BruteSSH.exe", "FTPCrack.exe", "relaySMTP.exe", "HTTPWorm.exe"]))[0])
+        self.assertIn("port programs missing on home: SQLInject.exe", text)
+        text = " ".join(check(state=state(programs=["NUKE.exe"]))[0])
+        self.assertIn("BruteSSH.exe, FTPCrack.exe, relaySMTP.exe, HTTPWorm.exe, SQLInject.exe", text)
+
+    def test_unknown_programs_refuse(self):
+        self.assertIn("does not list home's programs", " ".join(check(state=state(programs=None))[0]))
+
+    def test_bladeburner_path_needs_no_port_programs(self):
+        bb = state(node=7, redPill=False, skills={"hacking": 900}, worldDaemon={"required": 6000}, blackOps=21, programs=[])
+        self.assertEqual(check(state=bb, nxt=7, active="bn6")[0], [])
 
     def test_graft(self):
         self.assertIn("graft", " ".join(check(state=state(work="Grafting nickofolas Congruity Implant"))[0]))
@@ -130,6 +147,22 @@ class Result(unittest.TestCase):
         entry = F.approval_entry(11, 1, 123, "2026-11-23")
         self.assertIn("its in your hands", entry["ken"])
         self.assertEqual((entry["node"], entry["run"], entry["nodeResetAt"]), (11, 1, 123))
+
+
+class GameScript(unittest.TestCase):
+    """tools/finish_node.test.js: the in-game refusals (missing port programs, rooted:false) with a mock ns."""
+
+    def test_finish_node_js(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        tools = Path(__file__).resolve().parents[1]
+        done = subprocess.run([node, "--test", str(tools / "finish_node.test.js")], capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stdout[-2000:] + done.stderr[-2000:])
+
+    def test_both_lists_name_the_same_programs(self):
+        text = (Path(__file__).resolve().parents[1] / "finish_node.js").read_text(encoding="utf-8")
+        self.assertIn("PORT_PROGRAMS = " + json.dumps(list(F.PORT_PROGRAMS)).replace('", "', '", "'), text)
 
 
 if __name__ == "__main__":

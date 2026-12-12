@@ -14,7 +14,8 @@ Guards (any one stops it):
 - the verdict must read "install" continuously for CONFIRM_S (one flicker of the
   advisor is not enough).
 - Ken has not approved installs for this BitNode run (run_approval.py; fails closed).
-- The Red Pill is owned: the endgame (World Daemon) stays with a person.
+- The Red Pill is installed: the next step is the finish (finish_node.py), not an install.
+  A queued (bought, not yet installed) Red Pill is installed like any batch (2026-12-12).
 - the cycle is younger than MIN_CYCLE_S (anti-loop floor).
 - the save backup fails: no backup, no install.
 - a fresh graft_status.json says a graft is running: wait, before buying anything.
@@ -86,8 +87,11 @@ def decide(status, readiness, now_s, state, paused, graft=None, approval=(True, 
     if not approval[0]:
         state.pop("install_seen_s", None)
         return "hold", f"verdict install, but {approval[1]}", state
-    if ENDGAME_AUG in (readiness.get("owned") or []):
-        return "hold", f"verdict install, but {ENDGAME_AUG} is owned: endgame installs stay with a person", state
+    # `owned` counts queued augmentations too. A queued (bought, not installed) Red Pill is installed like any
+    # batch, with the usual backup (2026-12-12: BN8 held here with the pill bought; completing the game is the
+    # agent's, AGENTS.md 2026-11-22). Once it is installed, the next step is the finish, not another install.
+    if ENDGAME_AUG in (readiness.get("owned") or []) and ENDGAME_AUG not in (readiness.get("queued") or []):
+        return "hold", f"verdict install, but {ENDGAME_AUG} is installed: the next step is the finish (tools/finish_node.py)", state
     if now_s < state.get("hold_until_s", 0):
         return "hold", f"verdict install, holding until {time.strftime('%H:%M', time.localtime(state['hold_until_s']))}", state
     cycle_s = now_s - float(readiness.get("resetAt") or 0) / 1000

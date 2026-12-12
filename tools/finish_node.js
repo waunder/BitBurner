@@ -5,11 +5,13 @@
  *
  *  It refuses (and says why in finish_node.json) unless the run is the one the driver checked, nothing is grafting,
  *  the callback exists, and the path is ready: worldDaemon (default) needs The Red Pill and hacking at the World
- *  Daemon, and roots it; bladeburner needs every black operation won (Operation Daedalus last), which the game's
+ *  Daemon, all five port programs on home, and roots it (refusing on rooted:false before destroy); bladeburner needs every black operation won (Operation Daedalus last), which the game's
  *  destroyW0r1dD43m0n accepts without rooting (Bitburner 3.0.1). Every game call is named
  *  one by one: a computed call escapes the RAM count and the game kills the script between rooting and finishing.
  *  Success is never reported here (the script dies with the BitNode); the driver reads it from the save.
  *  @param {NS} ns */
+export const PORT_PROGRAMS = ["BruteSSH.exe", "FTPCrack.exe", "relaySMTP.exe", "HTTPWorm.exe", "SQLInject.exe"]
+
 export async function main(ns) {
   const [next, callback = "none", expectedReset = 0, path = "worldDaemon"] = ns.args
   const wd = "w0r1d_d43m0n"
@@ -41,10 +43,18 @@ export async function main(ns) {
   if (work?.type === "GRAFTING") return put({ step: "refused", why: "a graft is running" })
   if (callback !== "none" && !ns.fileExists(callback, "home")) return put({ step: "refused", why: `no callback ${callback}` })
   if (path === "worldDaemon") {
+    // 2026-12-12 (BN8): installing The Red Pill reset the port programs, SQLInject.exe was missing, rooting
+    // failed quietly and destroy returned without finishing. Name the missing ones, and never destroy unrooted.
+    const missing = PORT_PROGRAMS.filter((program) => !ns.fileExists(program, "home"))
+    put({ missingPrograms: missing })
+    if (missing.length) return put({ step: "refused", why: `port programs missing on home: ${missing.join(", ")}` })
     try {
       ns.brutessh(wd); ns.ftpcrack(wd); ns.relaysmtp(wd); ns.httpworm(wd); ns.sqlinject(wd)
       ns.nuke(wd)
     } catch (error) { return put({ step: "root failed", why: String(error).slice(0, 300) }) }
+    const rooted = ns.hasRootAccess(wd)
+    put({ rooted })
+    if (!rooted) return put({ step: "refused", why: `rooted:false: ${wd} is not rooted after the port programs and nuke` })
   }
   put({ step: "calling destroy", path, rooted: path === "worldDaemon" && ns.hasRootAccess(wd) })
   try {

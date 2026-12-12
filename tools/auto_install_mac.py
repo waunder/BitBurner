@@ -3,7 +3,7 @@
 daemon_supervisor.py (Windows-only); this is the same check on its own loop, run by the LaunchAgent
 tools/com.bitburner.auto-install.plist. Every pass asks the Remote API daemon for its status and hands
 it to AutoInstall.check, which holds unless the advisor has said "install" for 5 minutes, the cycle is
-at least an hour old, The Red Pill is not owned and the save backup succeeds (see auto_install.py).
+at least an hour old, The Red Pill is not already installed and the save backup succeeds (see auto_install.py).
 
 Pause: create tools/autoinstall.pause. Log: runtime/autoinstall_mac.log (also stdout).
 

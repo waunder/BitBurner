@@ -98,6 +98,17 @@ test("the advisor never waits on rep that cash buys", () => {
   assert.equal(only.next, null)
 })
 
+test("BN8 2026-12-12: The Red Pill's gap is donated from all cash, joins the plan, and the advisor says install", () => {
+  const pill = { name: "The Red Pill", faction: "Daedalus", rep: 1.7e6, repRequired: 2.5e6, repGap: 8e5, price: 0, prerequisites: [], value: 0 }
+  const { candidates, gifts, left } = withDonations([pill], { money: 1e12, repMult: 1, donating: ["Daedalus"] })
+  assert.deepEqual(gifts.map((gift) => gift.faction), ["Daedalus"])
+  assert.equal(candidates[0].repGap, 0)
+  const { plan } = planPurchases(candidates, [], left, 1.9, ["The Red Pill"])
+  assert.deepEqual(plan.map((item) => item.name), ["The Red Pill"])
+  const advice = installAdvice({ batch: plan.map((item) => ({ name: item.name, value: 0 })), candidates: [], cycleHours: 2, repPerHour: 1e5, pillAlone: true })
+  assert.equal(advice.verdict, "install")
+})
+
 test("live case: with Syndicate favor 152, NEMEAN joins the install batch instead of 2.2h of work", () => {
   const { candidates, left } = withDonations([nemean], { money: 3.79e14, repMult: 2, donating: ["The Syndicate"] })
   const { plan } = planPurchases(candidates, [], left)

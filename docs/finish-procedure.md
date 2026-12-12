@@ -25,6 +25,8 @@ Second rehearsal (16 of 16, docs/evidence/finish-tool-2026-11-22/), the real too
 its own Remote API daemon, so pushes, the profile switch and every file written were the real path:
 - Refusals by the tool: no Red Pill and hacking too low; a node off the route; a node on the route with no profile.
   Refusals by the game script itself: a stale run stamp; a missing callback.
+  Added 2026-12-12 (unit-tested, not rehearsed): the tool and the game script refuse when any of the five port
+  programs is missing on home, and the game script refuses on rooted:false before calling destroy.
 - BN12 to BN12 (same profile, callback): finished, SF12 +1, residents running, finish script and watchdog pause
   removed, installs approved for the new run quoting the handover.
 - BN12 to BN10 (profile switch, no callback): finished, profile bn10 pushed and active, startup run, residents up,

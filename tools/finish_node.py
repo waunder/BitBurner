@@ -50,6 +50,10 @@ RESIDENT_WAIT_S = 180
 # Pure decisions (tools/tests/test_finish_node.py)
 # ---------------------------------------------------------------------------------------------------------------
 
+# The five port openers, in the order finish_node.js runs them (it keeps the same list).
+PORT_PROGRAMS = ("BruteSSH.exe", "FTPCrack.exe", "relaySMTP.exe", "HTTPWorm.exe", "SQLInject.exe")
+
+
 def route_nodes(text):
     """BitNodes in the route table of docs/route.md, in order."""
     return [int(m.group(1)) for m in re.finditer(r"^\| *\d+ *\| *(\d+) *\|", text, re.M)]
@@ -106,6 +110,16 @@ def preflight(*, state, nxt, route, ready, copy, ports, profiles, active, script
         world = state.get("worldDaemon") or {}
         if world.get("required") is None or state["skills"]["hacking"] < world["required"]:
             refusals.append(f"hacking {state['skills']['hacking']} is below the World Daemon's {world.get('required')}")
+    if path == "worldDaemon":
+        # 2026-12-12 (BN8): installing The Red Pill reset the port programs; without SQLInject.exe the World Daemon
+        # was never rooted and destroy returned. finish_node.js checks again in the game.
+        programs = state.get("programs")
+        if programs is None:
+            refusals.append("the save does not list home's programs: cannot check the five port programs")
+        else:
+            missing = [name for name in PORT_PROGRAMS if name not in programs]
+            if missing:
+                refusals.append(f"port programs missing on home: {', '.join(missing)} (the World Daemon cannot be rooted)")
     if str(state.get("work", "")).startswith("Grafting"):
         refusals.append("a graft is running")
     profile = profile_for(nxt, profiles, active)

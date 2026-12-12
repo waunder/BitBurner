@@ -37,7 +37,10 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 - 2026-12-12 16:09 (build session, scheduled-check-in request; continues the 10:30 session, which stopped mid-rehearsal):
   HOLD: a build session is working on BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any
-  stanek_* file alone until this line goes.
+  stanek_* file alone until this line goes. Where it stands (16:31): clone commit 8f48004 (Stanek code + gift gate from 10:30,
+  merged with main; new: capital_policy `bootstrapScripts`, bn13 crime_start.js, because a fresh BN13 copy idled at $200k
+  with nothing earning on 32GB). Rehearsal 4 (build/bn13-rehearsal/run-4.log) started 16:30, then a resume run 5 on the same
+  BN13 save. Nothing merged to main; bn13 bitnodes still empty.
 
 - 2026-12-11 03:13 (check-in): BN13 build request filed: IT/runner/requests/2026-12-11-bitburner-bn13-stanek-build.sh
   (awaits the runner's review and Ken's go/no-go). Next finish stays BitNode 9.

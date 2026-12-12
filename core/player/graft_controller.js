@@ -1,5 +1,6 @@
 import { planGraft, graftInputs, decisionKey, liveGraftStep, graftEnded, DEFAULT_GRAFT_CONFIG, GRAFT_CITY } from "./graft_logic.js"
 import { trimLog } from "./metrics_logic.js"
+import { readGiftHold } from "./stanek_logic.js"
 
 const STATUS = "graft_status.json"
 const LOG = "graft_log.txt"
@@ -71,7 +72,10 @@ export async function main(ns) {
 
     const step = liveGraftStep({ config, plan, workType, city: player.city, previous, now })
     let note = step.mode === "live" ? step.reason : null
-    if (step.act === "start") {
+    // BN13: a graft is an augmentation, and the Church refuses Stanek's Gift to anyone with one (stanek_logic.js).
+    const giftHold = step.act === "start" ? readGiftHold(ns, files.readiness?.owned || [], files.readiness?.nodeResetAt ?? null) : null
+    if (giftHold) note = `held: ${giftHold}`
+    else if (step.act === "start") {
       // Claim the player first so player_activity_controller holds before the work changes.
       ns.write(STATUS, JSON.stringify({ ...(previous || {}), ts: now, ok: true, mode: "live", ownsPlayer: true }), "w")
       const travelled = step.needTrip ? ns.singularity.travelToCity(GRAFT_CITY) : true

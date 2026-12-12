@@ -1,6 +1,7 @@
 import { NEUROFLUX, countFillers, donationFor, donationPlan, donationRate, fluxSeller, nextHomeUpgrade, planPurchases, runRules } from "./aug_install_logic.js"
 import { installBlocked } from "./graft_logic.js"
 import { sharesBlockInstall } from "./stock_engine_logic.js"
+import { readGiftHold } from "./stanek_logic.js"
 
 /** Buys what rep and cash allow, then installs on --install. See docs/processes.md. @param {NS} ns */
 export async function main(ns) {
@@ -19,6 +20,14 @@ export async function main(ns) {
   const s = ns.singularity
   const player = ns.getPlayer()
   const owned = s.getOwnedAugmentations(true)
+  // BN13 (stanek_config.json requireGiftBeforeAugs): the Church refuses Stanek's Gift to anyone who has bought an
+  // augmentation, so nothing is bought until the gift is owned. No config file elsewhere: no change.
+  const giftHold = readGiftHold(ns, owned, ns.getResetInfo().lastNodeReset)
+  if (giftHold && !flags.dry) {
+    ns.write("aug_install_status.json", JSON.stringify({ ts: Date.now(), installRefused: giftHold, bought: [], installed: false }), "w")
+    ns.tprint(`aug_install: refused: ${giftHold}`)
+    return
+  }
   const offers = player.factions.flatMap((faction) => s.getAugmentationsFromFaction(faction).map((name) => ({
     name, faction, rep: s.getFactionRep(faction), repRequired: s.getAugmentationRepReq(name),
     price: s.getAugmentationPrice(name), prerequisites: s.getAugmentationPrereq(name),

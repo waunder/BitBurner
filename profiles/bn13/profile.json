@@ -1,0 +1,32 @@
+{
+  "name": "bn13",
+  "description": "BitNode 13 (They're lunatics): bn3's stack (core, bn15 darknet, sleeves, grafts) plus Stanek's Gift (stanek_manager.js first: accept, place, charge).",
+  "extends": [
+    "core",
+    "bn15",
+    "sleeves"
+  ],
+  "bitnodes": [],
+  "files": {
+    "graft_scan.js": "core/player/graft_scan.js",
+    "graft_scan_meta.js": "core/player/graft_scan_meta.js",
+    "graft_controller.js": "core/player/graft_controller.js",
+    "stanek_manager.js": "profiles/bn13/stanek_manager.js",
+    "stanek_setup.js": "profiles/bn13/stanek_setup.js",
+    "stanek_charge.js": "profiles/bn13/stanek_charge.js"
+  },
+  "config": {
+    "player_activity_config.json": "profiles/bn3/config/player_activity_config.json",
+    "run_target.json": "profiles/bn13/config/run_target.json",
+    "gang_capital_policy.json": "profiles/bn3/config/gang_capital_policy.json",
+    "graft_config.json": "profiles/bn3/config/graft_config.json",
+    "capital_policy.json": "profiles/bn13/config/capital_policy.json",
+    "stanek_config.json": "profiles/bn13/config/stanek_config.json"
+  },
+  "startup": [
+    "allocator.js",
+    "graft_controller.js",
+    "ipvgo_player.js"
+  ],
+  "notes": "Built 2026-12-12 by the BN13 build session (request 2026-12-11-bitburner-bn13-stanek-build; brief docs/bn13-stanek-build-brief.md). bitnodes stays EMPTY until a fresh-BN13 copy rehearsal passes. Facts from the game bundle (3.0.2): ns.stanek.acceptGift() needs BN13/SF13 and no augmentation other than NeuroFlux, and does not check the city, so no travel is needed; it installs 'Stanek's Gift - Genesis' (all stats x0.9). Gift in BN13: 6 wide, 5 high (base 9 + 1). Fragment power 1 + ln(highestCharge+1)/60 * ((numCharge+1)/5)^0.07 * power * boosters * 2. stanek_manager.js (resident) runs stanek_setup.js (accept, place by priorityTypes, report stanek_status.json) and keeps stanek_charge.js on home at chargeShare of home's max RAM. The core gate (core/player/stanek_logic.js, read by aug_install.js, augmentation_readiness.js and graft_controller.js) holds augmentation buying only where stanek_config.json sets requireGiftBeforeAugs."
+}

@@ -1,0 +1,3 @@
+{"reserve":0,"homeRamTarget":262144,"homeRamFloor":512,"homeDemandFloor":0.5,"cloudDemandFloor":0,"lateCloudDemandFloor":0.5,"earlyCycleHours":1.5,
+ "firstScripts":["stanek_manager.js"],
+ "whyFirst":"BN13 build 2026-12-12: the Gift must be accepted before anything buys an augmentation; stanek_manager.js (about 5GB) runs stanek_setup.js at once. Other values are the core default."}

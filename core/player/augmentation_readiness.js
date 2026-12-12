@@ -14,6 +14,7 @@
 import { countGateInReach, donationRate, planPurchases, readyGates, runRules } from "./aug_install_logic.js"
 import { spendableShares } from "./stock_engine_logic.js"
 import { applyEndgame, endgamePlan } from "./endgame_logic.js"
+import { readGiftHold } from "./stanek_logic.js"
 import { DEFAULT_WEIGHTS, augValue, batchMark, bestRepRate, factionRepRates, favorGate, floorState, gangRepPerHour, installAdvice, multFactorNeeded, withDonations } from "./install_advisor_logic.js"
 
 const STATUS = "augmentation_readiness.json"
@@ -241,6 +242,9 @@ function assess(ns, previous = null) {
         advice = { ...advice, endgame: { error: String(error?.message || error) } }
       }
     }
+    // BN13: no augmentation before Stanek's Gift (stanek_logic.js); `hold` is never an install for auto install.
+    const giftHold = advice.verdict !== "error" ? readGiftHold(ns, includingQueued, resetInfo.lastNodeReset) : null
+    if (giftHold) advice = { ...advice, verdict: "hold", reason: giftHold, giftHold: true }
     // After advise(), which sets each one's value. Donatable ones stay listed, marked, so the
     // player controller can see them and skip them.
     const workCandidates = donated.candidates.filter((item) => item.canWorkForRep)

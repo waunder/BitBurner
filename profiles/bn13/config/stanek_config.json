@@ -1,0 +1,8 @@
+{
+  "requireGiftBeforeAugs": true,
+  "chargeShare": 0.25,
+  "minThreads": 4,
+  "reportMinutes": 10,
+  "priorityTypes": [6, 14, 3, 4, 5],
+  "why": "BN13 build 2026-12-12. requireGiftBeforeAugs: the Church refuses the Gift to anyone who bought an augmentation (bundle), so aug_install.js, the advisor (verdict hold) and graft_controller.js wait until 'Stanek's Gift - Genesis' is owned. priorityTypes (bundle enum): 6 Hacking (hacking exp and level: the 9000 World Daemon is the long pole), 14 Rep, 3 HackingSpeed, 4 HackingMoney, 5 HackingGrow. chargeShare: a quarter of home's max RAM for the charger (2GB a thread), within what is free; power grows with ln(threads), so the share is a first value to be measured against MCP's use of the same RAM."
+}

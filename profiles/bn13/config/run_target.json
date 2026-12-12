@@ -1,0 +1,66 @@
+{
+  "goal": "BN13 run 1 (They're lunatics), SF13.1. Stanek's Gift first (before any augmentation), then charge it. Hacking level x0.25, other stats x0.7, hack exp x0.1, class/gym, company, crime and faction-work exp x0.5, faction rep x0.6, script hack money x0.2, server max money x0.3375, Hacknet x0.4, crime/company money x0.4, gang softcap 0.3, darknet money x0.1, 4S x10, Stanek power x2, extra size +1, World Daemon x3 (hacking 9000). Start money $200k. Stop at the World Daemon: finishing follows docs/finish-procedure.md.",
+  "updated": "2026-12-12",
+  "gangFaction": "Slum Snakes",
+  "steps": [
+    {
+      "label": "Stanek's Gift accepted, fragments placed and charging (stanek_manager.js)"
+    },
+    {
+      "label": "Gang: Slum Snakes (karma -54k; gang softcap 0.3, crime money x0.4)",
+      "metric": {
+        "kind": "karma",
+        "target": -54000
+      }
+    },
+    {
+      "label": "Early installs for multipliers",
+      "install": true,
+      "metric": {
+        "kind": "installed",
+        "target": 3
+      }
+    },
+    {
+      "label": "Daedalus: 30 augs installed, $100b, hacking 2500",
+      "metrics": [
+        {
+          "kind": "installed",
+          "target": 30
+        },
+        {
+          "kind": "money",
+          "target": 100000000000.0
+        },
+        {
+          "kind": "hacking",
+          "target": 2500
+        }
+      ]
+    },
+    {
+      "label": "The Red Pill from Daedalus, then hacking 9000 (level x0.25, exp x0.1: the long pole; the Gift's Hacking fragment is the lever)"
+    },
+    {
+      "label": "World Daemon: stop for the finish procedure (backup first)"
+    }
+  ],
+  "augWeightsWhy": "BN13 2026-12-12, unmeasured: bn9's weights with hacking_exp raised (0.1 -> 0.3), since hacking 9000 at exp x0.1 is the long pole. Review after the first cycle (docs/number-review.md).",
+  "augWeights": {
+    "hacking": 1,
+    "strength": 0.05,
+    "defense": 0.05,
+    "dexterity": 0.05,
+    "agility": 0.05,
+    "hacking_exp": 0.3,
+    "strength_exp": 0.01,
+    "defense_exp": 0.01,
+    "dexterity_exp": 0.01,
+    "agility_exp": 0.01,
+    "faction_rep": 0.8,
+    "hacking_money": 0.4,
+    "hacking_grow": 0.2,
+    "hacking_chance": 0.2,
+    "hacking_speed": 0.3
+  }
+}

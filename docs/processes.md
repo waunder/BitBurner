@@ -459,6 +459,20 @@ in BN9 the game throws "The server must not be a hacknet server" on 14 such call
 `hacknet_manager.js` (profile bn9): sells hashes, buys the server or upgrade with the soonest payback
 (`hacknet_config.json`, status `hacknet_status.json`); 8.7GB.
 
+### Stanek's Gift (`stanek_manager.js`, profile bn13, 2026-12-12)
+
+`stanek_manager.js` (resident; capital_policy `firstScripts` in bn13) runs `stanek_setup.js` until the gift is accepted
+and laid out, then every `reportMinutes`, and keeps one `stanek_charge.js` on home sized to `chargeShare` of home's max
+RAM within what is free (relaunched only when the target grows 1.5x; `minThreads`). Writes `stanek_manager_status.json`;
+exits if the gift was refused. `stanek_setup.js` (one shot): `ns.stanek.acceptGift()` (no travel: the game checks only
+BN13/SF13 and that no augmentation other than NeuroFlux was bought), places fragments by `priorityTypes` with the game's
+own `canPlaceFragment` (top-left first fit, never moving placed ones), writes `stanek_status.json` (accepted/refused,
+nodeResetAt, size, fragments with charge, roots). `stanek_charge.js <x,y>...`: charges each root forever with all its
+threads (2GB a thread). Config `stanek_config.json` (bn13 only). **Gift gate** (`core/player/stanek_logic.js`
+`readGiftHold`, files only, 0GB): where `stanek_config.json` sets `requireGiftBeforeAugs`, `aug_install.js` refuses
+(status `installRefused`), the advisor's verdict becomes `hold` (`advice.giftHold`), and `graft_controller.js` holds a
+start, until "Stanek's Gift - Genesis" is owned or the setup recorded a refusal in this node. No config file: no change.
+
 ### `capital_manager.js`
 
 Cloud buying stops while MCP's own jobs in `mcp_status.json` `cloudWorkers` fill under `cloudDemandFloor` of cloud RAM (default 0.5). Set it to 0 in the policy when cash has no better use and the RAM should go to `xp_filler.js` instead. With `lateCloudDemandFloor` set, `cloudDemandFloor` applies only for the first `earlyCycleHours` (default 1.5) after an install and `lateCloudDemandFloor` after that (`cloudDemandFloorFor`; an install deletes cloud servers, and in BN10 run 2 cycle 7 MCP income stopped growing with RAM after about 1.3h). BN10 live policy since 2026-11-10: floor 0, late floor 0.5, 1.5h. `restart_capital.js` restarts the manager and restores work focus.

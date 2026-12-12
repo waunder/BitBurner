@@ -35,8 +35,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 - 2026-12-12 13:12 (check-in): World Daemon ready, finish REFUSED by preflight: SQLInject.exe missing on home (the five port programs are required). Ken alerted 13:13. Earlier STOPs 10:57, 11:16 and 11:44 showed rooted:false, likely the same cause; the 11:44 one was not alerted before. Next finish stays BitNode 9.
 - 2026-12-12 11:16 (check-in): World Daemon finish into BN9 STOPPED: `finish_node.py --next 9 --go` (11:13:25) typed the destroy; after 180 s the save still reads BitNode 8. Backup pre-finish-bn8-20261212-111326.json.gz intact; nothing restored. Ken alerted priority 1. Next finish stays BitNode 9.
 
-- 2026-12-12 10:30 (build session, request 2026-12-11-bitburner-bn13-stanek-build): HOLD: a build session is working on
-  BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any stanek_* file alone until this line goes.
+- 2026-12-12 16:09 (build session, scheduled-check-in request; continues the 10:30 session, which stopped mid-rehearsal):
+  HOLD: a build session is working on BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any
+  stanek_* file alone until this line goes.
 
 - 2026-12-11 03:13 (check-in): BN13 build request filed: IT/runner/requests/2026-12-11-bitburner-bn13-stanek-build.sh
   (awaits the runner's review and Ken's go/no-go). Next finish stays BitNode 9.

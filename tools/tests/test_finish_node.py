@@ -97,6 +97,55 @@ class Preflight(unittest.TestCase):
         self.assertIn("manifest", " ".join(check(script_in_manifest=True)[0]))
 
 
+class FakeGame:
+    """Hands out one state per read, the last one repeating."""
+    def __init__(self, states):
+        self.states, self.reads = list(states), 0
+
+    def state(self):
+        s = self.states[min(self.reads, len(self.states) - 1)]
+        self.reads += 1
+        return s, {}, None
+
+
+class FreshSave(unittest.TestCase):
+    """2026-12-12 13:19 (BN8): preflight read a save from before SQLInject.exe arrived and refused for 70 minutes."""
+
+    def test_save_freshness(self):
+        self.assertTrue(F.save_is_fresh({"savedAt": 2001}, 2000))
+        self.assertFalse(F.save_is_fresh({"savedAt": 2000}, 2000))
+        self.assertFalse(F.save_is_fresh({"savedAt": None}, 2000))
+        self.assertFalse(F.save_is_fresh({}, 2000))
+
+    def test_waits_past_the_stale_save_and_preflights_the_new_one(self):
+        stale = state(savedAt=1000, programs=["NUKE.exe", *F.PORT_PROGRAMS[:4]])   # SQLInject.exe not yet in it
+        new = state(savedAt=3000)
+        game = FakeGame([stale, stale, new])
+        ok, last = F.fresh_state(game, 2000, seconds=5, every=0)
+        self.assertTrue(ok)
+        self.assertEqual(game.reads, 3)
+        refusals, _ = check(state=last[0])
+        self.assertEqual(refusals, [])
+        # The stale save alone would have refused:
+        self.assertTrue(any("SQLInject.exe" in r for r in check(state=stale)[0]))
+
+    def test_no_new_save_in_time_is_not_fresh(self):
+        game = FakeGame([state(savedAt=1000)])
+        ok, last = F.fresh_state(game, 2000, seconds=0.05, every=0.01)
+        self.assertFalse(ok)
+        self.assertEqual(last[0]["savedAt"], 1000)
+
+    def test_main_refuses_without_a_fresh_save(self):
+        game = FakeGame([state(savedAt=1000)])
+        orig = (F.Game, F.FRESH_SAVE_WAIT_S, F.fresh_state)
+        try:
+            F.Game = lambda *_a: game
+            F.fresh_state = lambda g, since, seconds=0.05, every=0.01: orig[2](g, since, 0.05, 0.01)
+            self.assertEqual(F.main(["--next", "9", "--copy", "--cdp-port", "9301", "--control-port", "12601"]), 2)
+        finally:
+            F.Game, F.FRESH_SAVE_WAIT_S, F.fresh_state = orig
+
+
 class Documents(unittest.TestCase):
     def test_route_table_reads_the_real_route(self):
         nodes = F.route_nodes(F.ROUTE.read_text(encoding="utf-8"))

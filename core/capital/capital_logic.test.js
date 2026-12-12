@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "./capital_logic.js"
+import { chooseCapitalAction, endgameProgramAction, readinessCurrent, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "./capital_logic.js"
 
 test("cloud buys leave the sleeve buyer's early-phase hold; other kinds and stale holds do not", () => {
   const now = 1_000_000
@@ -207,8 +207,28 @@ test("after The Red Pill: TOR and all five port openers come first, whatever por
 })
 
 test("The Red Pill counts as installed only when owned and not queued", () => {
-  assert.equal(redPillInstalled({ ok: true, owned: ["The Red Pill"], queued: [] }), true)
-  assert.equal(redPillInstalled({ ok: true, owned: ["The Red Pill"], queued: ["The Red Pill"] }), false)
-  assert.equal(redPillInstalled({ ok: true, owned: ["BitWire"], queued: [] }), false)
-  assert.equal(redPillInstalled(null), false)
+  const reset = { lastAugReset: 5000, lastNodeReset: 1000 }
+  const run = { resetAt: 5000, nodeResetAt: 1000 }
+  assert.equal(redPillInstalled({ ok: true, ...run, owned: ["The Red Pill"], queued: [] }, reset), true)
+  assert.equal(redPillInstalled({ ok: true, ...run, owned: ["The Red Pill"], queued: ["The Red Pill"] }, reset), false)
+  assert.equal(redPillInstalled({ ok: true, ...run, owned: ["BitWire"], queued: [] }, reset), false)
+  assert.equal(redPillInstalled(null, reset), false)
+})
+
+test("a readiness file from an earlier run or cycle does not count: BN8's Red Pill read in BN9 (2026-12-12)", () => {
+  // BN8's last file: the pill installed; BN9 entered at 14:29 reset both stamps.
+  const bn8File = { ok: true, resetAt: 1765544400000, nodeResetAt: 1765400000000, owned: ["The Red Pill", "BitWire"], queued: [] }
+  const bn9 = { lastAugReset: 1765549790000, lastNodeReset: 1765549790000 }
+  assert.equal(readinessCurrent(bn8File, bn9), false)
+  assert.equal(redPillInstalled(bn8File, bn9), false)
+  // Same cycle stamp but another node (nodeResetAt differs): stale.
+  assert.equal(redPillInstalled({ ...bn8File, resetAt: bn9.lastAugReset }, bn9), false)
+  // No stamp, or no reset info: not proven current.
+  assert.equal(redPillInstalled({ ...bn8File, resetAt: undefined }, bn9), false)
+  assert.equal(redPillInstalled(bn8File, null), false)
+  assert.equal(redPillInstalled(bn8File), false)
+  // A file without nodeResetAt still counts when its cycle stamp matches.
+  assert.equal(redPillInstalled({ ...bn8File, nodeResetAt: undefined }, { lastAugReset: bn8File.resetAt, lastNodeReset: 1 }), true)
+  // Written in this run and cycle: counts.
+  assert.equal(redPillInstalled(bn8File, { lastAugReset: bn8File.resetAt, lastNodeReset: bn8File.nodeResetAt }), true)
 })

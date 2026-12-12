@@ -61,10 +61,27 @@ export function holdsCloudFor(action, spendable, hold) {
   return spendable - (Number(action.cost) || 0) < hold
 }
 
-/** True when The Red Pill is installed (owned and not merely queued) per augmentation_readiness.json. */
-export function redPillInstalled(readiness) {
+/**
+ * True when augmentation_readiness.json was written in this run and cycle: its `resetAt` equals
+ * `reset.lastAugReset` and its `nodeResetAt` (when written) equals `reset.lastNodeReset`. A file from an earlier
+ * run or cycle proves nothing (2026-12-12: entering BN9 the file was still BN8's, The Red Pill read as installed,
+ * and capital_manager saved for SQLInject ahead of home RAM for 65 minutes). No reset info: not current.
+ * @param {object|null} readiness augmentation_readiness.json
+ * @param {{lastAugReset?:number, lastNodeReset?:number}|null} reset ns.getResetInfo()
+ */
+export function readinessCurrent(readiness, reset) {
+  if (!readiness || !reset) return false
+  const aug = Number(reset.lastAugReset)
+  if (!Number.isFinite(aug) || Number(readiness.resetAt) !== aug) return false
+  if (readiness.nodeResetAt != null && Number(readiness.nodeResetAt) !== Number(reset.lastNodeReset)) return false
+  return true
+}
+
+/** True when The Red Pill is installed (owned and not merely queued) per augmentation_readiness.json written in
+ * this run (readinessCurrent; a stale file counts as not installed). */
+export function redPillInstalled(readiness, reset) {
   const pill = "The Red Pill"
-  return Boolean(readiness?.ok !== false && (readiness?.owned || []).includes(pill) && !(readiness?.queued || []).includes(pill))
+  return Boolean(readinessCurrent(readiness, reset) && readiness.ok !== false && (readiness.owned || []).includes(pill) && !(readiness.queued || []).includes(pill))
 }
 
 /**

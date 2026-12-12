@@ -66,6 +66,11 @@ and where it is already built in. Newest BitNode first. Started 2026-11-16 at th
    unrooted and destroy returned. *Do:* after the pill, buy or write all five openers before finishing. *Built in:*
    pill donation from all cash, auto install of a queued pill, endgame program buying and createProgram, and finish
    refusals on a missing program or rooted:false (docs/processes.md).
+16. **A status file proves only the run and the save it was written in.** 2026-12-12: entering BN9, BN8's
+   augmentation_readiness.json (Red Pill owned) kept capital_manager saving for SQLInject instead of home RAM for 65 min;
+   and a finish preflight read a save from before SQLInject arrived and refused for 70 min. *Do:* check a file's run
+   stamp, and read a save written after the decision started. *Built in:* `readinessCurrent` (resetAt/nodeResetAt
+   against getResetInfo) and finish_node.py's fresh-save wait (docs/processes.md).
 
 ## BN6 (Bladeburners), run 1: 2026-11-14 17:15 to 2026-11-16 21:47 (about 52.5 hours)
 

@@ -44,6 +44,10 @@ HANDOVER = ("I have almost completely following your guidance for our path throu
 BLACK_OPS = 21   # Object.keys(BladeburnerBlackOpName).length, Bitburner 3.0.1
 ENTRY_WAIT_S = 180
 RESIDENT_WAIT_S = 180
+# Preflight reads a save written after this command started, waiting this long for the next autosave (the game's
+# default is every 60s). 2026-12-12 13:19 (BN8): preflight read a save from before SQLInject.exe arrived, refused
+# "SQLInject missing", and nothing retried for 70 minutes.
+FRESH_SAVE_WAIT_S = 150
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -261,6 +265,19 @@ def wait_for(game, test, seconds, every=5):
     return False, last
 
 
+def save_is_fresh(state, since_ms):
+    """True when the save was written after `since_ms` (its player lastSave, run_page_data savedAt)."""
+    try:
+        return float(state.get("savedAt") or 0) > float(since_ms)
+    except (TypeError, ValueError):
+        return False
+
+
+def fresh_state(game, since_ms, seconds=FRESH_SAVE_WAIT_S, every=5):
+    """(ok, (state, sf, save) or None): the first save written after `since_ms`, waiting up to `seconds`."""
+    return wait_for(game, lambda s, _sf, _save: save_is_fresh(s, since_ms), seconds, every)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--next", type=int, required=True, dest="nxt")
@@ -274,7 +291,15 @@ def main(argv=None):
         ap.error("--skip-tests is for a copy only")
 
     game = Game(args.cdp_port, args.control_port)
-    state, sf_before, _ = game.state()
+    began_ms = time.time() * 1000
+    fresh, last = fresh_state(game, began_ms)
+    if not fresh:
+        saved = last[0].get("savedAt") if last else None
+        log(f"REFUSED: no save written since this command started (waited {FRESH_SAVE_WAIT_S}s; last save at {saved}): "
+            "preflight would judge an old save; is the game autosaving?")
+        return 2
+    state, sf_before, _ = last
+    log(f"save written {(state['savedAt'] - began_ms) / 1000:.0f}s after start: preflight reads it")
     active = manifest().get("profile")
     refusals, plan = preflight(
         state=state, nxt=args.nxt, route=route_nodes(ROUTE.read_text(encoding="utf-8")),

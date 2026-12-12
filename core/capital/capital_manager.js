@@ -27,9 +27,10 @@ const INCOME_WINDOW_SEC = 600
 const MANAGERS = ["dnet_root.js", "maintenance_steward.js", "money.js", "stack_manager.js", "faction_join.js", "hud_consolidated.js", "run_report.js", "player_activity_controller.js", "metrics_logger.js"]
 const LAST = ["xp_filler.js"]
 
-/** The Red Pill installed, read from the advisor's file (no Singularity RAM here). */
+/** The Red Pill installed, read from the advisor's file (no Singularity RAM here); only a file stamped with this
+ * run and cycle counts (readinessCurrent: BN9 entry 2026-12-12 read BN8's file). */
 function readEndgame(ns) {
-  try { return redPillInstalled(JSON.parse(ns.read("augmentation_readiness.json") || "null")) } catch { return false }
+  try { return redPillInstalled(JSON.parse(ns.read("augmentation_readiness.json") || "null"), ns.getResetInfo()) } catch { return false }
 }
 
 function readPolicy(ns) {

@@ -27,6 +27,8 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-12 11:16 (check-in): World Daemon finish into BN9 STOPPED: `finish_node.py --next 9 --go` (11:13:25) typed the destroy; after 180 s the save still reads BitNode 8. Backup pre-finish-bn8-20261212-111326.json.gz intact; nothing restored. Ken alerted priority 1. Next finish stays BitNode 9.
+
 - 2026-12-12 10:30 (build session, request 2026-12-11-bitburner-bn13-stanek-build): HOLD: a build session is working on
   BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any stanek_* file alone until this line goes.
 

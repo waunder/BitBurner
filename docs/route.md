@@ -27,6 +27,9 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-12 10:30 (build session, request 2026-12-11-bitburner-bn13-stanek-build): HOLD: a build session is working on
+  BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any stanek_* file alone until this line goes.
+
 - 2026-12-11 03:13 (check-in): BN13 build request filed: IT/runner/requests/2026-12-11-bitburner-bn13-stanek-build.sh
   (awaits the runner's review and Ken's go/no-go). Next finish stays BitNode 9.
 

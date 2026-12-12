@@ -215,3 +215,6 @@ Never delete evidence during cleanup: copy it to a dated archive first.
 Revalidate old unchecked to-dos before carrying them forward. Do not treat
 historical saved chats or generated automation notes as a substitute for the
 project's current source of truth.
+
+## Model ladder (Ken, 2026-12-11)
+Ken: push BitBurner down a model; "If the bb scripts it writes don't get the job done, then climb the ladder." Card answer: "Haiku checks, Sonnet builds". Check-ins run on Haiku. Build sessions start on Sonnet (runner jobs use `--model sonnet`). A build that fails its rehearsal or leaves its goal undone is retried once on Opus, and the check-in or build report says which model did the work. A check-in that meets something it cannot fix files a build request; it does not climb the ladder itself.

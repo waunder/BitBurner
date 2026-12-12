@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.bitburner.checkin</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>/Volumes/ExternalData/observatory-repos/BitBurner/tools/checkin_launch.sh</string></array>
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Hour</key><integer>1</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>12</integer></dict>
+    <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>12</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/kth/Library/Logs/bitburner-checkin.out.log</string>
+  <key>StandardErrorPath</key><string>/Users/kth/Library/Logs/bitburner-checkin.err.log</string>
+</dict></plist>

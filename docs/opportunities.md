@@ -4,6 +4,36 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-13 01:20 build session: BN9, study vs gang-first (Ken's question); decision: keep gang-first
+
+**Question (Ken, 2026-12-13):** hacking went 1 -> 76 in 7h with the player on Homicide; BN9 cuts script hack exp to
+x0.05 but not class exp. Is hacking faster with (a) the player studying, (b) studying plus hashes on Improve Studying,
+than (c) gang-first, and which reaches the World Daemon (hacking 6000) sooner?
+
+**Measured** (three disposable copies of the 00:13 live save running side by side, 0.73h each; docs/evidence/bn9-study-2026-12-13/):
+
+| plan | hack exp/h | karma/h | cash/h |
+|---|---|---|---|
+| c gang-first (as live) | 8.7k | -8,537 | +$1,020m |
+| a ZB Institute Algorithms | 104k | -5,469 | +$987m |
+| b ZB + study hashes (level 12, x3.4 after 50 min) | 255k | -5,641 | -$37m (hash sales nearly all to study) |
+
+**Modelled** (computed, model.py): from karma -30.7k, the gang (-54k) comes in 2.7h (c), 4.3h (a) or 4.1h (b), so
+study delays it about 1.5h. Hacking after 8 more hours: c 128, a 187, b 209, all of which is wiped at the next install. Hacking 6000 needs a
+hacking multiplier of about 29-35 (today 1.56) whatever the exp source; below about 25 it takes thousands of hours. The
+World Daemon is therefore decided by augmentations and NeuroFlux, i.e. money and reputation, which in BN9 come mainly from the gang.
+Hash sales are about $1.4b/h, crime is cut, and hacking money is about 1/1000; BN10 run 3's gang made $5-10b/h a few cycles in.
+
+**Decision:** neither study plan is faster to the World Daemon (the bar was at least 15% shorter). Both are slower by
+the gang delay, and (b) also gives up about $1.1b of hash sales per 50 min. Nothing changed live.
+
+**For later (the endgame lever):** in the final hacking-gate cycle, ZB plus 20 study levels needs about 17% less
+multiplier than Rothman, the profile's study venue (M28.8 vs M34.5 for hacking 6000 in 24h; about 18 NeuroFlux levels), and Rothman gives about
+1/6 the exp per hour. The hash-to-study code is built and tested on branch `bn9-study-hashes` (hacknet_config `studyHashes`,
+default off). **Measure to decide:** once the gang exists and the open gate is hacking (Daedalus 2500, then 6000), turn it
+on with player_activity_config `university` "ZB Institute of Technology" / `universityCity` "Volhaven" and compare
+exp/h against faction work.
+
 ## 2026-12-12 21:18 check-in: tactics review, BN9 run 1 cycle 1 (first after the 21:14:58 install)
 
 **Is the tactic working?** Too early to judge by the numbers: one reading after the reset (7 augmentations; cash -$162k at 21:16 and falling; no net-worth rate yet). What is measured: the install itself bought six augmentations for about $4.9b, and the advisor's next verdict is not re-read since the reset. The earlier problem was a refusal from a stale stock file, not the tactic.

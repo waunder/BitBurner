@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-13 07:12 (check-in): BN9 run 1 healthy, installed 10, no install due (advisor wait 1.5h for Power Recirculation Core). World Daemon not ready (hacking 139 of 6000). Next finish stays BitNode 13.
 - 2026-12-13 05:12 (check-in): gang created (Slum Snakes, karma -54.3k passed). World Daemon not ready (hacking 123 of 6000). Study branch `bn9-study-hashes` held: the player is on Tetrads rep for Power Recirculation Core. Next finish stays BitNode 13.
 - 2026-12-13 03:12 (check-in): BN9 run 1 install 7 -> 10 by the auto install at 00:50 (approval in tools/install_approvals.json; backup pre-install-auto-20261213-0049). World Daemon not ready (hacking 86 of 6000). Next finish stays BitNode 13.
 

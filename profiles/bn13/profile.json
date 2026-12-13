@@ -6,7 +6,7 @@
     "bn15",
     "sleeves"
   ],
-  "bitnodes": [],
+  "bitnodes": [13],
   "files": {
     "graft_scan.js": "core/player/graft_scan.js",
     "graft_scan_meta.js": "core/player/graft_scan_meta.js",
@@ -29,5 +29,5 @@
     "graft_controller.js",
     "ipvgo_player.js"
   ],
-  "notes": "Built 2026-12-12 by the BN13 build session (request 2026-12-11-bitburner-bn13-stanek-build; brief docs/bn13-stanek-build-brief.md). bitnodes stays EMPTY until a fresh-BN13 copy rehearsal passes. Facts from the game bundle (3.0.2): ns.stanek.acceptGift() needs BN13/SF13 and no augmentation other than NeuroFlux, and does not check the city, so no travel is needed; it installs 'Stanek's Gift - Genesis' (all stats x0.9). Gift in BN13: 6 wide, 5 high (base 9 + 1). Fragment power 1 + ln(highestCharge+1)/60 * ((numCharge+1)/5)^0.07 * power * boosters * 2. stanek_manager.js (resident) runs stanek_setup.js (accept, place by priorityTypes, report stanek_status.json) and keeps stanek_charge.js on home at chargeShare of home's max RAM. The core gate (core/player/stanek_logic.js, read by aug_install.js, augmentation_readiness.js and graft_controller.js) holds augmentation buying only where stanek_config.json sets requireGiftBeforeAugs."
+  "notes": "Built 2026-12-12 by the BN13 build sessions (request 2026-12-11-bitburner-bn13-stanek-build; brief docs/bn13-stanek-build-brief.md). bitnodes lists 13 since 2026-12-12 21:xx: a fresh-BN13 copy entered with the real finish_node.py passed 6 of 6 (runs 5+6, check b re-judged; docs/evidence/bn13-rehearsal-2026-12-12/). Fresh start: capital_bootstrap starts crime_start.js (policy bootstrapScripts; 32GB home has no room for early_crime or mcp), 64GB at ~41 min, 128GB at ~2.5h, then the Gift (home hold for stanek_manager via policy homeHoldFiles). Open: player_activity_controller (41.95GB) not yet running at 256GB, so the player stays on crime; the 0.25 charger share is unmeasured; no BN13 install rehearsed. Facts from the game bundle (3.0.2): ns.stanek.acceptGift() needs BN13/SF13 and no augmentation other than NeuroFlux, and does not check the city, so no travel is needed; it installs 'Stanek's Gift - Genesis' (all stats x0.9). Gift in BN13: 6 wide, 5 high (base 9 + 1). Fragment power 1 + ln(highestCharge+1)/60 * ((numCharge+1)/5)^0.07 * power * boosters * 2. stanek_manager.js (resident) runs stanek_setup.js (accept, place by priorityTypes, report stanek_status.json) and keeps stanek_charge.js on home at chargeShare of home's max RAM. The core gate (core/player/stanek_logic.js, read by aug_install.js, augmentation_readiness.js and graft_controller.js) holds augmentation buying only where stanek_config.json sets requireGiftBeforeAugs."
 }

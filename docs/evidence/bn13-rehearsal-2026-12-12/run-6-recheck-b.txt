@@ -1,0 +1,3 @@
+Check b re-judged 2026-12-12 21:0x from end6.save (rehearse.py parser fixed: 3.0.2 faction save has no data wrapper; membership is player.factions)
+node 13 factions ['Church of the Machine God'] church {'playerReputation': 8457.579323341537, 'discovery': 'known'}
+augs ['NeuroFlux Governor', "Stanek's Gift - Genesis"] queued [] city Sector-12

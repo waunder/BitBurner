@@ -476,6 +476,10 @@ threads (2GB a thread). Config `stanek_config.json` (bn13 only). **Gift gate** (
 `readGiftHold`, files only, 0GB): where `stanek_config.json` sets `requireGiftBeforeAugs`, `aug_install.js` refuses
 (status `installRefused`), the advisor's verdict becomes `hold` (`advice.giftHold`), and `graft_controller.js` holds a
 start, until "Stanek's Gift - Genesis" is owned or the setup recorded a refusal in this node. No config file: no change.
+**Home hold:** the manager's status carries `homeHoldGb` (`homeHoldGb` in stanek_logic: the setup's RAM while the gift
+is not laid out, plus what the charger lacks of its `chargeShare`); capital_policy `homeHoldFiles` (bn13:
+`stanek_manager_status.json`) makes `capital_manager.js` subtract it from the RAM residents may take (`homeHoldFrom`,
+statuses older than 3 min hold nothing). Without it, at 64GB residents filled home and the setup waited (copy 2026-12-12).
 
 ### `capital_manager.js`
 

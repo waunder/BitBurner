@@ -41,6 +41,23 @@ cash; anything that spends first (TOR, programs, home RAM) delays it until cash 
 5. Rehearse as BN9 was: finish a doctored-ready BN9 copy into BN13 with the real finish_node.py, observe the Gift
    accepted with no manual step, fragments placed and charging, and hacking exp/h with the Gift against without.
 
+## Observed in fresh-BN13 copies (2026-12-12 build session, docs/evidence/bn13-rehearsal-2026-12-12/)
+
+- Entry by the real finish_node.py from a doctored-ready BN9 copy: BitNode 13, profile bn13, $200k, home 32GB, city
+  Sector-12, World Daemon hacking 9000 (matches the bundle).
+- **No travel is needed**: acceptGift worked from Sector-12 (bundle: it checks only BN13/SF13 and augmentations). Item 3
+  of "Wanted" (travel first) is therefore dropped.
+- **The fresh start earned nothing** until fixed: the five core residents used 23.95GB of 32GB, so early_crime.js and
+  mcp.js never started and there are no hashes; the player idled at $200k. Fix: capital_policy `bootstrapScripts`
+  (bn13: crime_start.js, 7.2GB). Then Shoplift paid about $6m/h at first; 64GB at 41 min, 128GB at about 2h33m.
+- **The Gift setup could not find RAM** at 64GB (residents 61.7GB). Fix: capital_policy `homeHoldFiles`; stanek_manager.js
+  publishes `homeHoldGb`. At 128GB the Gift was accepted, 6 fragments placed (ids 0, 1 Hacking; 25 Rep; 5 HackingSpeed;
+  6 HackingMoney; 7 HackingGrow) on the 6x5 grid, and a 16-thread charger started, all with no manual step.
+- Power formula checked: entry hacking-exp mult 1.4564, Gift x0.9 = 1.3108, two Hacking fragments at charge 16 give
+  1.0956 each (formula above, x2 node), computed 1.5735, observed 1.5736.
+- Script RAM (game's count): stanek_manager 8.45, stanek_setup 15.9, stanek_charge 2/thread, crime_start 7.2,
+  capital_manager 18.95, mcp 16.95, player_activity_controller 41.95, augmentation_readiness 35.35, aug_install 54.65.
+
 ## Limits for the build session
 
 Same as BN9's: work in a clone under `build/`, rehearse on a disposable copy on its own ports, never touch the real

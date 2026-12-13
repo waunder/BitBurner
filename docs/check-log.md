@@ -1,3 +1,13 @@
+**2026-12-12 17:12 Mac (scheduled check-in, Haiku): BN9 run 1 live and healthy; controller and graft now running; nothing ready to finish (next finish stays BitNode 13).**
+
+- Stood aside: no (clean tree, last commit 16:30 BN13 build note, no other session writing). Remote API connected (ctl-pull 17:12). Game on the Mac.
+- Live (`ps` via game_terminal 17:12): player_activity_controller (PID 756) and graft_controller (PID 760) now running; the 15:15 gap is closed. Readiness and activity files stamped 17:10 in BN9: install advisor verdict `build` (nothing to install; best next Wired Reflexes in 7.6h, computed). Installed 1 (NeuroFlux Governor). Red Pill not owned. Cash $119.3m (was $11.0m at 15:12). Hacking 30. Graft "no pick". MCP on n00dles, harvest phase. Entropy 0.
+- Auto install: no `autoinstall.pause`, no `watchdog.pause`; last `autoinstall:` line still 12-12 10:42 HOLD (the BN8 Red Pill rule). Nothing installed in BN9; verdict build, so nothing should fire.
+- Pace (`tools/pace.py --record`): count 1/30; hacking 30 against the World Daemon 6000 (bn9 profile note, not re-verified). Its two ALERT lines (count 26 to 1; hacking multiplier 5.88 to None) compare against BN8 history across the reset: reset artifacts, not a BN9 signal. Sent to Ken with the explanation.
+- Tactics review: not written (no install in BN9 yet; review waits for one, once per cycle). Number review skipped.
+- Run page (127.0.0.1:8790) and DevTools curl refused by the sandbox approval again; alarms not read this check-in.
+- Finish: not ready. Next finish stays BitNode 13 (no profile; HOLD and build request unchanged; rehearsal 4 writing at 17:08).
+
 **2026-12-12 15:15 Mac (scheduled check-in, Haiku): BN8 finished into BN9 at 14:29:50 (finish found done, not recorded; now recorded), BN9 run 1 live.**
 
 - Finish: `tools/finish_node.py --next 9 --go` ran at 14:29 (log runtime/finish-8-to-9-20261212-1113.log is the 11:13 STOP; the 14:29 run is in runtime/finish_node.log): backup pre-finish-bn8-20261212-142936.json.gz decoded as BitNode 8; typed 14:29:41; DONE 14:29:50, Source-File 8.1, run stamp 1797110977710; profile switch to bn9 (172 files, 7 deleted, exit 0); startup.js typed 14:29:56; installs approved for BN9 run 1 (install_approvals.json row added by the tool); residents seen 14:30:57: capital_bootstrap, crawler, mcp_supervisor, money, run_report.

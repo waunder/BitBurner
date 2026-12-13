@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-12 17:12 (check-in): BN9 run 1 live: player_activity_controller and graft_controller running; advisor verdict build (nothing to install; Wired Reflexes next). World Daemon not ready (hacking 30 of 6000). Next finish stays BitNode 13 (no profile).
 - 2026-12-12 15:15 (check-in): BN8 run 1 finished into BitNode 9 by tools/finish_node.py at 14:29:50 MST (backup
   pre-finish-bn8-20261212-142936.json.gz; Source-File 8.1; run stamp 1797110977710). Profile bn9 switched in and startup.js run;
   residents seen running at 14:30:57. Installs approved for BN9 run 1 by the tool (install_approvals.json). This check-in

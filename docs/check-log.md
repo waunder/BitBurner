@@ -1,3 +1,15 @@
+**2026-12-12 19:14 Mac (scheduled check-in, Haiku): BN9 run 1 live and healthy; the approved BN9 install was REFUSED (shares held, nothing in BN9 sells them); nothing installed, no finish.**
+
+- Stood aside: no (clean tree, last commit 17:13). Remote API connected (ctl-status and ctl-pull 19:12; last sync pushed 0, none failed). DevTools and run-page curls refused by the sandbox approval; game_terminal worked.
+- Live (`ps` via game_terminal, 19:2x): all residents from 17:12 running, including graft_controller. capital_manager restarted (PID 7556) and player_activity_controller restarted by it (PID 7557), so the endgame2 fix (run-stamped Red Pill check) is live. xp_filler PID 7547 (one duplicate, PID 7550, started and killed).
+- Values at 19:12: cash $3.88b, hacking 58 (exp 5768), karma -5806, installed 1, Red Pill not owned, entropy 0, home 256GB (204.35 used), graft "no pick", MCP harvesting n00dles (129 $/s projected).
+- Install: advisor verdict `install`. Auto install fired 18:54 and failed (aug_install needs 54.65GB free; home had about 51.6). It held 2h after the failure (19:04 to 21:04), which counts as stuck: killed xp_filler (8.9GB), backup `saves/pre-install-bn9-1-20261212.json.gz` (node 9, validated by save_export), ran `aug_install.js --install` by hand. Refused before any change: "shares held (CTYS); stock_engine sells them first". BN9's profile starts no stock engine, so nothing sells CTYS. Not fixed in this check-in (a live-profile and stock-trading decision). Next: decide the BN9 sell path; auto install retries after 21:04 and will refuse until CTYS is sold.
+- Pace (`tools/pace.py --record`): count 1/30 (+0); hacking 58 vs the BN8 gate 2500 (not BN9's World Daemon 6000; no ETA computed); net worth $3.78b vs the BN8 $100b gate (not used). Two ALERTs ("hacking multiplier no higher after 6h", "augmentation count no progress in 6h (37 -> 1)") are BN8-history artifacts of the reset; sent to Ken 19:14 with the install blocker.
+- BN9 gates by hand: Wired Reflexes next (Slum Snakes rep 406/1250, $2.5m); World Daemon hacking 6000 (58 now, 30 at 17:12, far off).
+- Tactics review: not written (no install yet in BN9). Number review: skipped.
+- BN13 HOLD and build request unchanged. Next finish stays BitNode 13. Run report pushed (ts 1797128083000).
+
+
 **2026-12-12 17:12 Mac (scheduled check-in, Haiku): BN9 run 1 live and healthy; controller and graft now running; nothing ready to finish (next finish stays BitNode 13).**
 
 - Stood aside: no (clean tree, last commit 16:30 BN13 build note, no other session writing). Remote API connected (ctl-pull 17:12). Game on the Mac.

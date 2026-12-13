@@ -490,7 +490,7 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the entry at the top of this file (2026-12-13 05:12).
+**2026-12-13 13:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 4, installed 16 (no install since 08:46); healthy; karma gate passed; advisor `wait` (45m to the gang minimum); nothing ready to finish (World Daemon hacking 176 of 6000); next finish stays BitNode 13.**
 
 ## Daedalus ready (2026-11-16 21:35)
 

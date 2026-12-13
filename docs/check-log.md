@@ -1,3 +1,13 @@
+**2026-12-13 13:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 4, installed 16 (no install since 08:46); healthy; karma gate passed; advisor `wait` (45m to the gang minimum); nothing ready to finish (World Daemon hacking 176 of 6000); next finish stays BitNode 13.**
+
+- Did not stand aside: clean tree; last commit 11:13 (2h before). Remote API connected (ctl-status; ctl-pull 13:12, none failed or missing). DevTools (json/version) up; run page (127.0.0.1:8790) savedAt 13:11:45, alerts []; both read with python urllib. No pause files; no `runtime/game_closes.log`; no `relaunch:` lines in watchdog_mac.log. Autoinstall last line 08:46:06 INSTALLED; no new line.
+- Save and readiness 13:11: node 9, installed 16, The Red Pill not owned, queue empty, hacking 176, karma -57.8k (gate -54k passed), money $3.61b, entropy 0. Sleeves on hacking work and Mug, shock about 1.6 (down from about 6.4 at 11:11). Player on CyberSec hacking work.
+- Cash correction: the 11:12 entry's rate (about $24m/h) came from two reads. The run-page samples show in-cycle growth of about $1b/h (10.8m at 09:47, 82m at 10:53, 1.15b at 11:59, 3.45b at 13:05; computed, not a forecast).
+- Gang: Slum Snakes, 9 members, territory 0.14, respect 72.4k in the run page. The 11:12 read of 22.3k vs 6.4k at 09:12 is still unresolved (open).
+- Advisor (`runtime/augmentation_readiness.json`, 13:12): verdict `wait`, 45m for the gang minimum; next candidate Augmented Targeting I (price 15m, value 0.0048). Auto install fires on its own `install` verdict.
+- **Pace** (`tools/pace.py --record`; no endgame block, so the Gate line is the gate): count 16/30 (+0). Gate (World Daemon hacking 6000): hacking multiplier now 1.98 (hacking_exp 2.07) of ~34.5 needed (~28.8 with study), +0.174 per install (x1.11) over 3 installs at 6.1h each; linear +0.174: 188 installs, 1144h, ETA 01-30 05:11; compounding x1.11: 29 installs, 176.5h, ETA 12-20 21:38 (computed). No ALERT lines.
+- Tactics review: not due (written at 09:12 for this cycle; no install since). Number review skipped. No install, no finish, no profile or tool changed. Model: Haiku.
+
 **2026-12-13 11:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 4, installed 16 (no install since 08:46); healthy; karma gate passed; advisor `wait` (1.6h to the gang minimum); nothing ready to finish (World Daemon hacking 147 of 6000); next finish stays BitNode 13.**
 
 - Did not stand aside: clean tree; last commit 09:21 (1h50m before). Remote API connected (ctl-status; ctl-pull 11:12, 31 files, none failed or missing). DevTools up; run page savedAt 11:11:45, alerts []. No pause files; no `runtime/game_closes.log`; no `relaunch:` lines. Autoinstall last line 08:46:06 INSTALLED.

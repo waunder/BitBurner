@@ -1,3 +1,13 @@
+**2026-12-12 23:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 2, installed 7; healthy; nothing ready to finish (World Daemon hacking 59 of 6000); next finish stays BitNode 13.**
+
+- Did not stand aside: clean tree, last commit 21:27 (more than 15 min). Remote API connected (ctl-status; ctl-pull 23:12, 31 files, none failed or missing). DevTools and the run page read with python urllib: alerts []. Game connected; residents running.
+- Save 23:11: money $16.18m (recovered from the 21:16 dip to -$162k), hacking 59, karma -16.6k (Slum Snakes gate -54k), entropy 0, Red Pill not owned, installed 7, home 512GB (307 used), sleeves on Homicide, no gang, graft "no pick" (prereqs missing, price cap).
+- Advisor: verdict `build`, nothing to install; best next LuminCloaking-V1 Skin Implant in 8.3h (computed). Auto install: last line 21:16 INSTALLED; no pause file.
+- Game closes: `runtime/game_closes.log` absent or empty, no `relaunch:` lines in `runtime/watchdog_mac.log`. Nothing to report.
+- Pace (`tools/pace.py --record`): count 7/30; hacking 58 -> 59 since 21:18, about 2.5k exp/h since the 21:15 reset (computed; no ETA). Net worth $17.2m/$100b, no rate yet. ALERT "hacking multiplier no higher after 6h (None -> None)" sent to Ken 23:12: a reading gap (no BN9 multiplier), not a stall.
+- Open: the 21:18 entry recorded hacking 76 at 21:16; run-page samples show 57-59 from 22:59 on. Not reproduced; check next run.
+- Tactics review: written this cycle (21:18). Number review skipped. Run report pushed (ts 23:12). No tool or profile changed.
+
 **2026-12-12 21:26 Mac (build session, Opus, check-in request): BN13 enterable; profiles/bn13 lists bitnode 13.**
 
 - Continued the 10:30 BN13 session (its rehearsal stopped 3 min after entering BN13). Clone build/bn13-work; copies on their own ports (9098/9636/13028/13029 and 9099/9637/13030/13031); live game and ports untouched.

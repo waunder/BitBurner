@@ -4,6 +4,14 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-13 09:12 check-in: tactics review, BN9 run 1 cycle 4 (first check-in after the 08:45 install)
+
+**Is the tactic working?** The karma leg is: the gang passed -54k (-54.9k at 09:10), so gang-first has finished its first gate. Cash is not yet measurable: the reset took money to $0.85m at 08:55, and the rebuild to $2.11m at 09:10 is about $5m/h over 15 minutes, too short to compare with cycle 3's $0.9b/h. The World Daemon is no closer: hacking restarted at 22 after the reset, of 6000 needed, so cycle 4 starts from the same place as cycle 2 did. One thing does not fit: gang respect fell from 10.07k (07:10) to 6.41k (09:10) with one more member, which the gang's own growth should not do. It may be a reading (the run page's field) or a real loss; treat it as unexplained until the next check.
+
+**What else could be tried:** (1) Read the gang's respect and income from the game directly (game_terminal, gang page) to settle whether the 36% drop is real. (2) Check whether the cash drop was the pre-install augmentation purchases: compare the spend log with the augmentation queue at 07:10 (the spend log records no augmentation purchases, so this needs the game's own record). (3) The advisor's next install is 3.6h away (gang cycle minimum), so the cash rebuild is the next thing to measure, not a new tactic.
+
+**Measured to decide:** (a) the gang's respect at the next check-in (a drop again means a fault, not a reading); (b) the cash rate over this cycle, measured at each check-in from the metrics log (the first cycle-4 rate); (c) hacking per hour at base level, compared with cycle 3's 8 levels/h, when it has two samples.
+
 ## 2026-12-13 03:12 check-in: tactics review, BN9 run 1 cycle 2 (first check-in after the 00:50 install)
 
 **Is the tactic working?** On the measured gates, yes; the World Daemon, no, and it is not close. The 00:50 install took installed 7 -> 10 (three augmentations, about $0.1b). Karma went -16.6k (23:12) -> -46.2k (03:10): -7.5k/h measured, which sits between the study test's gang-first rate (-8.5k/h) and the study rates (-5.5k/h), so gang-first is running as tested. The Slum Snakes gate (-54k) is about 1h away (computed). Net worth $17.2m -> $35.1m in 4h, in-cycle (no finished cycle, no rate to compare yet). Hacking went 59 -> 86 (about 6.8 levels/h, computed); at that rate hacking 6000 is hundreds of hours away, which agrees with the 01:20 study: the World Daemon depends on augmentations and NeuroFlux, which the gang funds.

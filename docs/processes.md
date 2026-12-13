@@ -1570,6 +1570,22 @@ everything (`shouldLiquidate`, readiness under 10 min old) so cash meets the inv
 No hold in the first hour of a cycle (exp rate not measured). `metrics_log.txt` lines carry `netWorth` and an `endgame`
 summary; `tools/pace.py` turns the newest line into the check-in's pace line and alerts.
 
+**Pace without an endgame block (`tools/pace.py`, 2026-12-13).** When the newest metrics line has no `endgame` (BN9,
+and any node whose advisor has none), pace reads the player's `mults.hacking` and `mults.hacking_exp` from the newest
+autosave (read-only, via `run_page_data.py`; skipped when the save is of another cycle than the metrics line), and
+one multiplier per cycle of this run from `saves/pre-install-*.json.gz` (files newer than the run's start with the
+same `lastNodeReset`; values cached in `runtime/pace_backup_mults.json`) plus `runtime/pace_history.jsonl` rows
+(which now carry `nodeResetAt`, `hackMult`, `hackExpMult`, `multGate`). It prints a second line, `Gate (...): hacking
+multiplier now X of ~Y needed (~low with study), +Z per install (xR) over N installs at Hh each; at +Z: n installs,
+h hours, ETA; compounding xR: n installs, h hours, ETA (computed)`. Z is (last cycle - first cycle)/installs, R the
+per-install ratio, hours per install the mean cycle length since the run began. Y comes from
+`profiles/<active profile>/pace.json` `hackingMult` (repo-only; not in profile.json, so never synced); without one
+the line says "no target". bn9: needed 34.5 (Rothman, the profile today), low 28.8 (ZB + 20 study levels), from
+docs/evidence/bn9-study-2026-12-13/. Alerts: rows from another run (another `nodeResetAt`, or reset before this run
+began) are not compared, and "hacking multiplier no higher" needs both multipliers read (it was "None -> None" every
+BN9 check-in before). Options: `--save <backup.json.gz>|none`, `--saves`, `--backup-cache`, `--profile`.
+Tests: `tools/tests/test_pace.py`.
+
 **BN8 sleeves on faction work (`profiles/bn8/sleeve_faction_work.js` + `sleeve_faction_logic.js`, added 2026-12-10).**
 In bn8's startup. Every 5 minutes puts one sleeve on hacking work at each joined faction (the game allows one sleeve
 per faction; the player may share one): Daedalus first once joined, then the player's current faction, then the

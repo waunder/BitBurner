@@ -1,0 +1,11 @@
+{
+  "_comment": "Repo-only config for tools/pace.py (not in profile.json, so never synced to the game). Read when the advisor has no endgame block: pace.py then reports the player's hacking multiplier (from the autosave) against hackingMult.needed. See docs/processes.md, Pace.",
+  "hackingMult": {
+    "gate": "World Daemon hacking 6000",
+    "needed": 34.5,
+    "low": 28.8,
+    "lowWhen": "ZB Algorithms + 20 study levels (branch bn9-study-hashes, not merged)",
+    "why": "docs/evidence/bn9-study-2026-12-13/ (model.py, modelled not measured): the hacking multiplier M (hacking_exp mult taken equal) that reaches hacking 6000 at BN9 level x0.5 in a 24h final cycle. Rothman Algorithms (the profile default today) M34.5; ZB M32.6; ZB + 10 study levels M29.9; ZB + 20 levels M28.8; faction hacking work M39.0. Below about M25 hacking 6000 takes thousands of hours from any source. Revisit when the final cycle's exp source changes.",
+    "updated": "2026-12-13"
+  }
+}

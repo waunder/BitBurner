@@ -85,7 +85,9 @@ Each run:
    after the ctl-pull, run `.venv/bin/python3 tools/pace.py --record`. Put its `Pace` line in the STATE.md entry
    (each gate: current, target, rate, ETA, change since the last check-in; mark computed ETAs as computed). Send each
    `ALERT:` line it prints to Ken with tools/notify.py (one message, all alerts in it). A pace line without an
-   `endgame` block still lists what it can; in a node without an end-game rule, write the node's own gates by hand.
+   `endgame` block still lists what it can, plus a `Gate` line (hacking multiplier now, needed, per install, ETA
+   in installs and hours, from the save; target in profiles/<profile>/pace.json); put that line in the entry too, and
+   write any other gate of the node by hand.
    On the first check-in after an install (once per cycle), write a short tactics review at the top of
    docs/opportunities.md: is the current tactic working by the numbers (compare pace with the previous cycle), what
    else could be tried, and what will be measured to decide. In BN8 also compare the configured

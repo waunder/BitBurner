@@ -72,6 +72,12 @@ and where it is already built in. Newest BitNode first. Started 2026-11-16 at th
    stamp, and read a save written after the decision started. *Built in:* `readinessCurrent` (resetAt/nodeResetAt
    against getResetInfo) and finish_node.py's fresh-save wait (docs/processes.md).
 
+17. **A fresh node with no free income starts with nothing earning.** BN13 (2026-12-12 copies): the five core residents
+   filled 23.95 of 32GB, so neither early_crime.js nor mcp.js started; BN9 had hashes and BN3 had early_crime fitting, BN13
+   had neither, and the player idled at $200k. *Do:* in each rehearsal, check that money rises in the first 10 minutes.
+   Also check that a node's own engine gets RAM once residents start (the Gift setup waited behind them at 64GB).
+   *Built in:* capital_policy `bootstrapScripts` and `homeHoldFiles` (docs/processes.md).
+
 ## BN6 (Bladeburners), run 1: 2026-11-14 17:15 to 2026-11-16 21:47 (about 52.5 hours)
 
 Code that stays ready: `profiles/bn6/` (bladeburner.js, bladeburner_logic.js, bb_probe.js, gang policy).

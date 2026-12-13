@@ -15,8 +15,8 @@ Owned 2026-11-22: SF 1.2, 2.1, 4.3, 5.3, 6.1, 10.3, 12.1, 15.1. Never finished: 
 | 7 | 9 | 1 | no cloud servers, hacking income 10%, exp 5% | Hacknet servers |
 | 8 | 13 | 1 | hardest: hacking level 25%, exp 10%, gang softcap 0.3 | Stanek's Gift |
 
-**Next finish: BitNode 13** (BN9 run 1 is live, its only run; then BitNode 13, which has no profile yet: Stanek's Gift,
-see the BN13 HOLD in Progress). Check-ins read this line when the World Daemon is ready and update it after each finish.
+**Next finish: BitNode 13** (BN9 run 1 is live, its only run; then BitNode 13: profiles/bn13 lists it since 2026-12-12
+21:26, so `finish_node.py --next 13` may finish BN9 into it when BN9's World Daemon is ready). Check-ins read this line when the World Daemon is ready and update it after each finish.
 
 10 runs from here, counting the current one. Revisit after each; give Ken the reason with any change.
 
@@ -26,6 +26,14 @@ A new game from BitNode 1, scripted as soon as possible, the agent hands-on only
 separate game. It never replaces, deletes or overwrites this save (the handover does not cover that).
 
 ## Progress
+
+- 2026-12-12 21:26 (build session, Opus): **profiles/bn13 lists bitnode 13.** A fresh-BN13 copy entered with the real
+  finish_node.py passed 6 of 6 (runs 5+6 on one game; check b re-judged from the end save after a parser fix;
+  docs/evidence/bn13-rehearsal-2026-12-12/): Gift accepted at 153 min with no manual step and nothing bought before it,
+  6 fragments charging, hacking-exp mult x1.21 against no Gift. Core (no change without the new policy keys):
+  `bootstrapScripts` (bn13 crime_start.js: the 32GB start earned nothing) and `homeHoldFiles` (room for the Gift setup and
+  charger). Hold of 16:09 removed. Open in BN13: the player controller had not started by 256GB, so hacking exp comes from
+  crime only early; charger share unmeasured; no BN13 install rehearsed.
 
 - 2026-12-12 21:18 (check-in): BN9 run 1 install 1 -> 7 by hand under the approval (reset 21:14:58; backup
   pre-install-bn9-1-20261212-2115). The 19:14 refusal was a stale BN8 `stock_engine_status.json` (6.75M CTYS listed); the
@@ -40,12 +48,6 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 - 2026-12-12 13:12 (check-in): World Daemon ready, finish REFUSED by preflight: SQLInject.exe missing on home (the five port programs are required). Ken alerted 13:13. Earlier STOPs 10:57, 11:16 and 11:44 showed rooted:false, likely the same cause; the 11:44 one was not alerted before. Next finish stays BitNode 9.
 - 2026-12-12 11:16 (check-in): World Daemon finish into BN9 STOPPED: `finish_node.py --next 9 --go` (11:13:25) typed the destroy; after 180 s the save still reads BitNode 8. Backup pre-finish-bn8-20261212-111326.json.gz intact; nothing restored. Ken alerted priority 1. Next finish stays BitNode 9.
 
-- 2026-12-12 16:09 (build session, scheduled-check-in request; continues the 10:30 session, which stopped mid-rehearsal):
-  HOLD: a build session is working on BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any
-  stanek_* file alone until this line goes. Where it stands (16:31): clone commit 8f48004 (Stanek code + gift gate from 10:30,
-  merged with main; new: capital_policy `bootstrapScripts`, bn13 crime_start.js, because a fresh BN13 copy idled at $200k
-  with nothing earning on 32GB). Rehearsal 4 (build/bn13-rehearsal/run-4.log) started 16:30, then a resume run 5 on the same
-  BN13 save. Nothing merged to main; bn13 bitnodes still empty.
 
 - 2026-12-11 03:13 (check-in): BN13 build request filed: IT/runner/requests/2026-12-11-bitburner-bn13-stanek-build.sh
   (awaits the runner's review and Ken's go/no-go). Next finish stays BitNode 9.

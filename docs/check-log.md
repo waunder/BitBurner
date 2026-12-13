@@ -1,3 +1,12 @@
+**2026-12-12 21:26 Mac (build session, Opus, check-in request): BN13 enterable; profiles/bn13 lists bitnode 13.**
+
+- Continued the 10:30 BN13 session (its rehearsal stopped 3 min after entering BN13). Clone build/bn13-work; copies on their own ports (9098/9636/13028/13029 and 9099/9637/13030/13031); live game and ports untouched.
+- Run 3 (diagnostic): entry passes; 23.95GB of 32GB used by mcp_supervisor, crawler, capital_bootstrap, money, run_report; early_crime.js and mcp.js never start; $200k flat, player idle. crime_start.js by hand: Shoplift, ~$100k/min.
+- Run 4 (bootstrapScripts): crime started with no manual step; 64GB at 40 min; stanek_setup waited (61.7GB used at 64GB); 3 of 6.
+- Run 5 (homeHoldFiles): same path, hold 31.9GB published, still 64GB at 1.85h; end save kept.
+- Run 6 (resume of run 5's game): 128GB at 153 min, Gift accepted, 6 fragments placed and charging, 256GB later with a 32-thread charger. 5 of 6; b failed on the script's own parser (3.0.2 faction save has no `data` wrapper); re-judged from end6.save: Church member, NeuroFlux + Genesis only, nothing queued: PASS. Result 6 of 6.
+- Merged to main 21:26 (after the window). Tests: staged bn13 756, bn9 768, tools 169. Offline: finish_node resolves BitNode 13 to bn13. Live preflight not run (this session may not address the live ports).
+
 **2026-12-12 21:18 Mac (scheduled check-in, Haiku): BN9 run 1 INSTALLED by hand under the approval (1 -> 7 augmentations, reset 21:14:58). The 19:14 refusal was a stale stock file, not shares. Cash went NEGATIVE after the install (-$162k at 21:16, gym training); watch it. Nothing finished.**
 
 - Stood aside: no (clean tree; last commit 19:15; no other session). Remote API connected (ctl-status). DevTools and the run page read with python urllib (curl needed approval). Game connected; residents running.

@@ -27,6 +27,8 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-13 03:12 (check-in): BN9 run 1 install 7 -> 10 by the auto install at 00:50 (approval in tools/install_approvals.json; backup pre-install-auto-20261213-0049). World Daemon not ready (hacking 86 of 6000). Next finish stays BitNode 13.
+
 - 2026-12-12 21:26 (build session, Opus): **profiles/bn13 lists bitnode 13.** A fresh-BN13 copy entered with the real
   finish_node.py passed 6 of 6 (runs 5+6 on one game; check b re-judged from the end save after a parser fix;
   docs/evidence/bn13-rehearsal-2026-12-12/): Gift accepted at 153 min with no manual step and nothing bought before it,

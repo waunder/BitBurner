@@ -1,3 +1,12 @@
+**2026-12-13 03:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 2, installed 10 (auto install 00:50); healthy; nothing ready to finish (World Daemon hacking 86 of 6000); next finish stays BitNode 13.**
+
+- Did not stand aside: clean tree, last commit 01:10 (2h earlier). Remote API connected (ctl-status; ctl-pull 03:12, 31 files, none failed or missing). Game connected on the Mac, residents running (ps via game_terminal, 03:13). Run page and DevTools curl refused by the sandbox approval: run-page alarms not read this run.
+- Install: auto install 00:50 (verdict install after the 300 s hold; backup saves/pre-install-auto-20261213-0049.json.gz ok; confirmed 00:52): 7 -> 10, BitWire, Neurotrainer I, Synaptic Enhancement Implant. No pause file. Advisor now `build`: best next Cranial Signal Processors - Gen I (70m) in 65.6h (computed).
+- Save 03:10-03:12: hacking 86 (exp 11.6k), karma -46.2k (Slum Snakes gate -54k; about 1h at -7.5k/h, computed), money $27.4m-$37.4m, net worth $35.1m, entropy 0, Red Pill not owned, sleeves on Homicide, no gang yet (gang_create running), graft "no pick".
+- Game closes: none logged. No relaunch lines.
+- Pace (`tools/pace.py --record`): count 10/30 (+3); hacking 59 -> 86 in 4h (about 6.8 levels/h, computed); net worth $17.2m -> $35.1m (in-cycle). ALERT "hacking multiplier no higher after 6h (None -> None)": reading gap, not a stall; sent to Ken.
+- Tactics review: written at the top of docs/opportunities.md (first check-in after this install). Number review skipped. Run report pushed (ts 03:12). No tool or profile changed.
+
 **2026-12-12 23:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 2, installed 7; healthy; nothing ready to finish (World Daemon hacking 59 of 6000); next finish stays BitNode 13.**
 
 - Did not stand aside: clean tree, last commit 21:27 (more than 15 min). Remote API connected (ctl-status; ctl-pull 23:12, 31 files, none failed or missing). DevTools and the run page read with python urllib: alerts []. Game connected; residents running.

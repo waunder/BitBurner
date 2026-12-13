@@ -4,6 +4,14 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-13 03:12 check-in: tactics review, BN9 run 1 cycle 2 (first check-in after the 00:50 install)
+
+**Is the tactic working?** On the measured gates, yes; the World Daemon, no, and it is not close. The 00:50 install took installed 7 -> 10 (three augmentations, about $0.1b). Karma went -16.6k (23:12) -> -46.2k (03:10): -7.5k/h measured, which sits between the study test's gang-first rate (-8.5k/h) and the study rates (-5.5k/h), so gang-first is running as tested. The Slum Snakes gate (-54k) is about 1h away (computed). Net worth $17.2m -> $35.1m in 4h, in-cycle (no finished cycle, no rate to compare yet). Hacking went 59 -> 86 (about 6.8 levels/h, computed); at that rate hacking 6000 is hundreds of hours away, which agrees with the 01:20 study: the World Daemon depends on augmentations and NeuroFlux, which the gang funds.
+
+**What else could be tried:** (1) nothing new until the gang exists: its income per hour is the first measure of BN9 money that we do not yet have. (2) The hashes-to-study branch (`bn9-study-hashes`) stays off; it is an endgame lever for the final hacking gate only. (3) Installs: the advisor's next batch is Cranial Signal Processors - Gen I (70m, value 0.05); cash, not the tactic, sets when it comes (computed 65.6h at the advisor's rate).
+
+**Measured to decide:** (a) the karma crossing of -54k and the gang's first income per hour (next check-in); (b) the hacking multiplier, which the run page or pace cannot read in BN9 yet (the pace ALERT is that gap), so the World Daemon's distance stays a level-rate estimate; (c) net worth ln rate once a cycle finishes (next install).
+
 ## 2026-12-13 01:20 build session: BN9, study vs gang-first (Ken's question); decision: keep gang-first
 
 **Question (Ken, 2026-12-13):** hacking went 1 -> 76 in 7h with the player on Homicide; BN9 cuts script hack exp to

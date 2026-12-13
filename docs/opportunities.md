@@ -4,6 +4,14 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-12 21:18 check-in: tactics review, BN9 run 1 cycle 1 (first after the 21:14:58 install)
+
+**Is the tactic working?** Too early to judge by the numbers: one reading after the reset (7 augmentations; cash -$162k at 21:16 and falling; no net-worth rate yet). What is measured: the install itself bought six augmentations for about $4.9b, and the advisor's next verdict is not re-read since the reset. The earlier problem was a refusal from a stale stock file, not the tactic.
+
+**The open problem:** the gym run (defense 3 -> 30 for the Slum Snakes route) is the likely cash drain (`class` spend +$250k in 5 min). Income now comes from crime and hacking, which the controller has paused for the gym. Whether the gym pays for itself is not measured.
+
+**What else could be tried:** (1) hold the gym until cash is positive, then train; (2) do the Slum Snakes defense training at a cheaper gym or on crime while it earns. Decide by measurement: cash trend and net-worth rate over the next two check-ins (21:18 to about 23:30). If cash stays negative after the gym's target is reached, the gym rule is the cause. Not built here: the gym rule lives in the live profile (profiles/bn9), which a check-in does not change.
+
 ## 2026-12-12 13:12 check-in: tactics review, cycle 16 (first after the 12-11 12:41 install)
 
 **Is the tactic working?** The gates for count (37/30) and hacking (4238/2500) are met; the open gate is cash (net worth $2.26b of $100b). The endgame tactic (hold installs, pill, then finish) is in place, but the finish is blocked by SQLInject.exe (the only missing port program). Measured: net worth ln 0.9/h in this cycle since the install (pace, computed, in-cycle, not a finished cycle). At 0.9/h the target is about 4h away; at the configured 0.3 it is about 12.8h away. Config `cashGrowthPerHour` 0.3 unchanged: the rule compares finished cycles only.

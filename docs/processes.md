@@ -3605,8 +3605,12 @@ current path. Nothing below is called by `mcp.js`.
 
 `hacknet_manager.js` (`core/capital/`, decisions in `hacknet_logic.js`): sells every 4 hashes for $1m, then buys the server or
 level/RAM/core upgrade that pays back soonest within `maxPaybackHours`. Argument `--dry` spends nothing. Input
-`hacknet_config.json` (optional); output `hacknet_status.json`. Exits where there are no hacknet servers. Buys no cache.
-In no manifest and not yet run in the game.
+`hacknet_config.json` (optional); output `hacknet_status.json`. Exits where there are no hacknet servers.
+Study hashes (2026-12-13, branch `bn9-study-hashes`, off by default): with config `studyHashes: true`, and while a fresh
+`player_activity_status.json` shows the player on Algorithms, it keeps the next "Improve Studying" level's hashes
+unsold (50 x (level + 1)), buys levels up to `studyMaxLevel`, and buys the cheapest cache upgrade within
+`studyCacheCashFraction` of cash when the next level exceeds the hash capacity. Status gains `study`. Only then does it buy cache.
+Copy-measured: level 12 (x3.4) in 50 min, about $1.1b of hash sales (docs/evidence/bn9-study-2026-12-13/).
 
 ## Generated files
 

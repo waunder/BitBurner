@@ -25,6 +25,51 @@ export const DEFAULT_HACKNET_CONFIG = {
   // rehearsal 5 the short-payback buys doubled it in 30 min. While holding, anything that pays back within this
   // many hours is still bought from all cash: it returns its price before the save is due.
   paybackWhileHolding: 1,
+  // 2026-12-13 BN9 study build: hashes on "Improve Studying" (+20% class exp per level) while the player studies.
+  // Off by default; profiles/bn9 turns it on. Up to studyMaxLevel; cache bought when the next level does not fit.
+  studyHashes: false,
+  studyMaxLevel: 0,
+  studyCacheCashFraction: 0.25, // most of the spendable cash one cache upgrade may take
+  playerStatusMaxAgeMs: 120000,
+}
+
+export const STUDY_UPGRADE = "Improve Studying"
+export const STUDY_COST_PER_LEVEL = 50
+
+/** Hashes for the next "Improve Studying" level (game: costPerLevel x (level + 1)). */
+export function studyLevelCost(level) {
+  return STUDY_COST_PER_LEVEL * (Math.max(0, Math.floor(Number(level) || 0)) + 1)
+}
+
+/** True when player_activity_status.json (fresh) says the player is on a university course. */
+export function playerStudying(status, now, config = DEFAULT_HACKNET_CONFIG) {
+  if (!status) return false
+  const age = now - Number(status.ts)
+  if (!(age >= 0 && age <= config.playerStatusMaxAgeMs)) return false
+  return status.decision?.action === "algorithms"
+}
+
+/**
+ * What to do with hashes for studying this poll. reserve: hashes to keep unsold (saving for the next level);
+ * buy: spend now; needCache: the next level costs more than the hash capacity, so buy cache.
+ */
+export function studyHashPlan({ level, hashes, capacity, studying }, config = DEFAULT_HACKNET_CONFIG) {
+  const cost = studyLevelCost(level)
+  const off = { reserve: 0, buy: false, needCache: false, cost }
+  if (!config.studyHashes || !studying || !(Number(level) < Number(config.studyMaxLevel))) return off
+  if (cost > capacity) return { ...off, needCache: true }
+  return { reserve: cost, buy: hashes >= cost, needCache: false, cost }
+}
+
+/** Cheapest cache upgrade within the cash limit, or null. caches: [{index, cost}] */
+export function chooseCache(caches, money, config = DEFAULT_HACKNET_CONFIG) {
+  const limit = (money - config.reserve) * config.studyCacheCashFraction
+  let best = null
+  for (const item of caches) {
+    if (!(item.cost > 0) || !Number.isFinite(item.cost) || item.cost > limit) continue
+    if (!best || item.cost < best.cost) best = { kind: "cache", index: item.index, cost: item.cost }
+  }
+  return best
 }
 
 /** The purchase to make now, given capital_manager's home save `held` (dollars). */
@@ -45,8 +90,9 @@ export function homeSaveReserve(capitalStatus, now, config = DEFAULT_HACKNET_CON
   return Number.isFinite(cost) && cost > 0 ? cost : 0
 }
 
-export function sellCount(hashes) {
-  return Number.isFinite(hashes) && hashes > 0 ? Math.floor(hashes / SELL_HASHES) : 0
+export function sellCount(hashes, keep = 0) {
+  const free = hashes - (Number(keep) > 0 ? Number(keep) : 0)
+  return Number.isFinite(free) && free > 0 ? Math.floor(free / SELL_HASHES) : 0
 }
 
 function shapeOf(server) {

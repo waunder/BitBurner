@@ -14,7 +14,7 @@
 import { readStacks } from "stack_files.js"
 import { isHacknetServer } from "./host_kind.js"
 import { flagFor, grantFor, kindOf } from "valuation_logic.js"
-import { PROGRAMS, chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "capital_logic.js"
+import { PROGRAMS, chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom, homeHoldFrom } from "capital_logic.js"
 
 const POLICY = "capital_policy.json"
 const STATUS = "capital_status.json"
@@ -93,11 +93,21 @@ function startWaitingManager(ns) {
   return name && ns.run(name) ? name : null
 }
 
-/** Free home RAM for residents: what is free minus mcp.js's hold and the install advisor's hold. */
+/** Free home RAM for residents: what is free minus mcp.js's hold, the install advisor's hold and policy hold files. */
 function residentFreeRam(ns) {
   const home = "home"
   const mcpHold = ns.scriptRunning("mcp.js", home) ? readMcpWait(ns).need : ns.getScriptRam("mcp.js", home)
-  return ns.getServerMaxRam(home) - ns.getServerUsedRam(home) - mcpHold - readAdvisorHold(ns)
+  return ns.getServerMaxRam(home) - ns.getServerUsedRam(home) - mcpHold - readAdvisorHold(ns) - readPolicyHomeHold(ns)
+}
+
+/** capital_policy `homeHoldFiles` (homeHoldFrom; bn13: stanek_manager_status.json). ns.read only: 0GB. */
+function readPolicyHomeHold(ns) {
+  const policy = readPolicy(ns)
+  const statuses = {}
+  for (const file of Array.isArray(policy.homeHoldFiles) ? policy.homeHoldFiles : []) {
+    try { statuses[file] = JSON.parse(ns.read(String(file)) || "null") } catch { statuses[file] = null }
+  }
+  return homeHoldFrom(policy, statuses, Date.now())
 }
 
 /** Residents waiting that do not fit in free home RAM (see blockedResidents). */

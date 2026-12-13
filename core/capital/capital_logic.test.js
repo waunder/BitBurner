@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom } from "./capital_logic.js"
+import { chooseCapitalAction, endgameProgramAction, redPillInstalled, portsUseful, cloudDemandFloorFor, lateCycleLimit, nextScriptToStart, blockedResidents, mcpNeedsDirectStart, holdsCloudFor, sleeveAugHoldFrom, homeHoldFrom } from "./capital_logic.js"
 
 test("cloud buys leave the sleeve buyer's early-phase hold; other kinds and stale holds do not", () => {
   const now = 1_000_000
@@ -211,4 +211,14 @@ test("The Red Pill counts as installed only when owned and not queued", () => {
   assert.equal(redPillInstalled({ ok: true, owned: ["The Red Pill"], queued: ["The Red Pill"] }), false)
   assert.equal(redPillInstalled({ ok: true, owned: ["BitWire"], queued: [] }), false)
   assert.equal(redPillInstalled(null), false)
+})
+
+test("homeHoldFiles: fresh statuses hold their homeHoldGb; stale, missing or unlisted hold nothing", () => {
+  const now = 1_000_000
+  const policy = { homeHoldFiles: ["stanek_manager_status.json"] }
+  assert.equal(homeHoldFrom(policy, { "stanek_manager_status.json": { ts: now - 1000, homeHoldGb: 47.9 } }, now), 47.9)
+  assert.equal(homeHoldFrom(policy, { "stanek_manager_status.json": { ts: now - 600_000, homeHoldGb: 47.9 } }, now), 0)
+  assert.equal(homeHoldFrom(policy, { "stanek_manager_status.json": null }, now), 0)
+  assert.equal(homeHoldFrom({}, { "stanek_manager_status.json": { ts: now, homeHoldGb: 9 } }, now), 0)
+  assert.equal(homeHoldFrom(policy, { "stanek_manager_status.json": { ts: now, homeHoldGb: -3 } }, now), 0)
 })

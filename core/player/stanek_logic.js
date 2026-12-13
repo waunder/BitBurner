@@ -63,6 +63,14 @@ export function chargeThreads({ maxRam, freeRam, share = 0.25, ramPerThread = 2,
   return threads >= minThreads ? threads : 0
 }
 
+/** GB of home RAM stanek_manager.js asks residents to leave free (capital_policy homeHoldFiles): the setup script while
+ * the gift still needs it, plus what the charger lacks of its share of home's max RAM. */
+export function homeHoldGb({ needSetup = false, setupRam = 0, maxRam = 0, share = 0.25, ramPerThread = 2, minThreads = 1, runningThreads = 0 }) {
+  const want = Math.floor((Number(maxRam) || 0) * share / ramPerThread)
+  const charger = want >= minThreads ? Math.max(0, want - (Number(runningThreads) || 0)) * ramPerThread : 0
+  return (needSetup ? Number(setupRam) || 0 : 0) + charger
+}
+
 /** Relaunch the charger when the target has grown by `grow` times what runs (log gain: only big steps are worth a restart). */
 export function shouldRelaunch(running, target, grow = 1.5) {
   if (!(target > 0)) return false

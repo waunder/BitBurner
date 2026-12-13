@@ -1,4 +1,4 @@
-import { CONFIG, STATUS, chargeThreads, shouldRelaunch } from "./stanek_logic.js"
+import { CONFIG, STATUS, chargeThreads, shouldRelaunch, homeHoldGb } from "./stanek_logic.js"
 
 const SETUP = "stanek_setup.js"
 const CHARGER = "stanek_charge.js"
@@ -39,10 +39,12 @@ export async function main(ns) {
       return
     }
     const roots = status?.accepted && status.nodeResetAt === nodeResetAt ? status.roots || [] : []
+    const per = ns.getScriptRam(CHARGER)
+    const running = ns.ps("home").filter((p) => p.filename === CHARGER)
+    const threads = running.reduce((sum, p) => sum + p.threads, 0)
+    out.homeHoldGb = homeHoldGb({ needSetup: !roots.length, setupRam: ns.getScriptRam(SETUP), maxRam: ns.getServerMaxRam("home"),
+      share, ramPerThread: per, minThreads, runningThreads: threads })
     if (roots.length) {
-      const running = ns.ps("home").filter((p) => p.filename === CHARGER)
-      const threads = running.reduce((sum, p) => sum + p.threads, 0)
-      const per = ns.getScriptRam(CHARGER)
       const maxRam = ns.getServerMaxRam("home")
       const freeRam = maxRam - ns.getServerUsedRam("home") + threads * per
       const target = chargeThreads({ maxRam, freeRam, share, ramPerThread: per, minThreads })

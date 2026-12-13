@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { GIFT, TYPES, chargeThreads, fragmentPower, giftHoldReason, layoutOrder, positions, readGiftHold, shouldRelaunch } from "./stanek_logic.js"
+import { GIFT, TYPES, chargeThreads, fragmentPower, giftHoldReason, layoutOrder, positions, readGiftHold, shouldRelaunch, homeHoldGb } from "./stanek_logic.js"
 
 const BN13 = { requireGiftBeforeAugs: true }
 
@@ -65,4 +65,11 @@ test("fragmentPower follows the game's formula (BN13 x2)", () => {
   assert.equal(fragmentPower({}), 1)
   const p = fragmentPower({ highestCharge: 1000, numCharge: 100, power: 1 })
   assert.ok(p > 1.28 && p < 1.29, String(p))
+})
+
+test("homeHoldGb: setup while needed plus the charger's missing share", () => {
+  assert.equal(homeHoldGb({ needSetup: true, setupRam: 15.9, maxRam: 64, share: 0.25, ramPerThread: 2, minThreads: 4 }), 15.9 + 16)
+  assert.equal(homeHoldGb({ needSetup: false, setupRam: 15.9, maxRam: 128, share: 0.25, ramPerThread: 2, minThreads: 4, runningThreads: 16 }), 0)
+  assert.equal(homeHoldGb({ needSetup: false, maxRam: 128, share: 0.25, ramPerThread: 2, minThreads: 4, runningThreads: 8 }), 16)
+  assert.equal(homeHoldGb({ needSetup: false, maxRam: 16, share: 0.25, ramPerThread: 2, minThreads: 4 }), 0)
 })

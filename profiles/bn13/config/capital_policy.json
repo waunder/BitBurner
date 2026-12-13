@@ -1,5 +1,7 @@
 {"reserve":0,"homeRamTarget":262144,"homeRamFloor":512,"homeDemandFloor":0.5,"cloudDemandFloor":0,"lateCloudDemandFloor":0.5,"earlyCycleHours":1.5,
  "firstScripts":["stanek_manager.js"],
  "bootstrapScripts":["crime_start.js"],
+ "homeHoldFiles":["stanek_manager_status.json"],
+ "whyHold":"BN13 build 2026-12-12: at 64GB residents filled home (61.7GB used) and stanek_setup.js (15.9GB) waited; stanek_manager.js publishes homeHoldGb (setup while needed, plus the charger's missing share) and capital_manager keeps it free of residents.",
  "whyFirst":"BN13 build 2026-12-12: the Gift must be accepted before anything buys an augmentation; stanek_manager.js (about 8.5GB) runs stanek_setup.js at once. Other values are the core default.",
  "whyBootstrap":"BN13 build 2026-12-12: a fresh BN13 copy sat idle at $200k on 32GB home (core residents 23.95GB, no hashes, early_crime.js and mcp.js did not fit); capital_bootstrap.js starts crime_start.js (7.2GB) to earn the 64GB upgrade."}

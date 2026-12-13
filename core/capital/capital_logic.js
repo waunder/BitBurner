@@ -55,6 +55,20 @@ export function sleeveAugHoldFrom(status, now, maxAgeMs = 120_000) {
   return Math.max(0, Number(status.augHold) || 0)
 }
 
+/** GB of home RAM that residents must leave free for the files named in capital_policy `homeHoldFiles` (BN13,
+ * 2026-12-12: stanek_manager.js publishes `homeHoldGb` for its 15.9GB setup and the charger's share; in a fresh-BN13 copy
+ * the setup waited at 64GB because residents had filled home). `statuses` maps file name to its parsed JSON; a status
+ * older than maxAgeMs holds nothing. No key: 0. */
+export function homeHoldFrom(policy, statuses, now, maxAgeMs = 180_000) {
+  const files = Array.isArray(policy?.homeHoldFiles) ? policy.homeHoldFiles : []
+  let hold = 0
+  for (const file of files) {
+    const s = statuses?.[file]
+    if (s && now - Number(s.ts) < maxAgeMs) hold += Math.max(0, Number(s.homeHoldGb) || 0)
+  }
+  return hold
+}
+
 /** True when a cloud server or upgrade would leave cash under `hold` (sleeveAugHoldFrom). */
 export function holdsCloudFor(action, spendable, hold) {
   if (!(hold > 0) || !action || (action.kind !== "cloud" && action.kind !== "upgrade")) return false

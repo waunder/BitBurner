@@ -10,6 +10,7 @@
  */
 import { DARKWEB, actionKey, choosePlayerActivity, endgameProgramWork, externalPlayerOwner, gymFinished, pickCrime, shouldFocus, shouldSwitch } from "./player_activity_logic.js"
 import { isHacknetServer } from "./host_kind.js"
+import { redPillInstalled } from "capital_logic.js"
 
 const CONFIG = "player_activity_config.json"
 const STATUS = "player_activity_status.json"
@@ -170,8 +171,9 @@ export async function main(ns) {
       graft: readJson(ns, "graft_status.json", null),
       blade: readJson(ns, "bladeburner_status.json", null),
     })
-    // After The Red Pill: write SQLInject.exe when cash cannot buy it soon (BN8, 2026-12-12). Installed = owned, not queued.
-    const pillInstalled = Boolean(augmentation?.ok && (augmentation.owned || []).includes("The Red Pill") && !(augmentation.queued || []).includes("The Red Pill"))
+    // After The Red Pill: write SQLInject.exe when cash cannot buy it soon (BN8, 2026-12-12). Installed = owned, not queued,
+    // in a readiness file stamped with this run and cycle (a previous BitNode's file does not count).
+    const pillInstalled = Boolean(augmentation?.ok) && redPillInstalled(augmentation, ns.getResetInfo())
     const endgameProgram = pillInstalled ? endgameProgramWork({
       pillInstalled, hasTor: ns.hasTorRouter(), money: player.money, hacking: player.skills?.hacking,
       programs: Object.keys(DARKWEB).filter((name) => name !== "tor" && ns.fileExists(name, "home")),

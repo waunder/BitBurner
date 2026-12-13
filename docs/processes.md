@@ -483,7 +483,9 @@ statuses older than 3 min hold nothing). Without it, at 64GB residents filled ho
 
 ### `capital_manager.js`
 
-After The Red Pill is installed (`augmentation_readiness.json`: owned, not queued; status `endgame`), TOR and the five
+After The Red Pill is installed (`augmentation_readiness.json`: owned, not queued, and stamped with this run and cycle:
+`readinessCurrent` matches its `resetAt`/`nodeResetAt` to `ns.getResetInfo()`, so a previous BitNode's file counts as
+not installed, 2026-12-12 BN9 entry; `player_activity_controller.js` applies the same check; status `endgame`), TOR and the five
 port openers come before everything else, whatever `portsNeeded` says and even with the policy disabled; short of
 cash it saves for the next one (`endgameProgramAction`, 2026-12-12: the pill install reset them and BN8's finish
 failed without SQLInject.exe). These buys skip the allocator grant. `player_activity_controller.js` writes
@@ -3778,6 +3780,9 @@ Run from the watchdog loop every 30 s; no service of its own.
 Finish this BitNode and enter the next (2026-11-22; docs/finish-procedure.md). Run by hand in a hands-on session,
 never by a scheduled check-in.
 
+- **Fresh save first:** it waits up to `FRESH_SAVE_WAIT_S` (150s) for a save whose `lastSave` is after the command
+  started and preflights that one; none in time refuses ("no save written since this command started"). 2026-12-12
+  13:19: a save from before SQLInject.exe arrived refused the finish for 70 minutes.
 - **Preflight (no `--go`):** route, Red Pill, hacking, all five port programs on home in the save (World Daemon
   path; refuses and names any missing, 2026-12-12), no graft, a profile that builds and passes its tests, the
   procedure READY, real ports. Prints the plan and changes nothing.

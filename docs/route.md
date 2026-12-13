@@ -27,6 +27,11 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-12 21:18 (check-in): BN9 run 1 install 1 -> 7 by hand under the approval (reset 21:14:58; backup
+  pre-install-bn9-1-20261212-2115). The 19:14 refusal was a stale BN8 `stock_engine_status.json` (6.75M CTYS listed); the
+  real 716 shares were sold by a one-off script. Cash went negative after the install (gym training); watched. Next finish stays BitNode 13.
+
+- 2026-12-12 17:12 (check-in): BN9 run 1 live: player_activity_controller and graft_controller running; advisor verdict build (nothing to install; Wired Reflexes next). World Daemon not ready (hacking 30 of 6000). Next finish stays BitNode 13 (no profile).
 - 2026-12-12 15:15 (check-in): BN8 run 1 finished into BitNode 9 by tools/finish_node.py at 14:29:50 MST (backup
   pre-finish-bn8-20261212-142936.json.gz; Source-File 8.1; run stamp 1797110977710). Profile bn9 switched in and startup.js run;
   residents seen running at 14:30:57. Installs approved for BN9 run 1 by the tool (install_approvals.json). This check-in
@@ -35,8 +40,12 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 - 2026-12-12 13:12 (check-in): World Daemon ready, finish REFUSED by preflight: SQLInject.exe missing on home (the five port programs are required). Ken alerted 13:13. Earlier STOPs 10:57, 11:16 and 11:44 showed rooted:false, likely the same cause; the 11:44 one was not alerted before. Next finish stays BitNode 9.
 - 2026-12-12 11:16 (check-in): World Daemon finish into BN9 STOPPED: `finish_node.py --next 9 --go` (11:13:25) typed the destroy; after 180 s the save still reads BitNode 8. Backup pre-finish-bn8-20261212-111326.json.gz intact; nothing restored. Ken alerted priority 1. Next finish stays BitNode 9.
 
-- 2026-12-12 10:30 (build session, request 2026-12-11-bitburner-bn13-stanek-build): HOLD: a build session is working on
-  BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any stanek_* file alone until this line goes.
+- 2026-12-12 16:09 (build session, scheduled-check-in request; continues the 10:30 session, which stopped mid-rehearsal):
+  HOLD: a build session is working on BN13 (Stanek's Gift) in build/bn13-work; check-ins leave profiles/bn13 and any
+  stanek_* file alone until this line goes. Where it stands (16:31): clone commit 8f48004 (Stanek code + gift gate from 10:30,
+  merged with main; new: capital_policy `bootstrapScripts`, bn13 crime_start.js, because a fresh BN13 copy idled at $200k
+  with nothing earning on 32GB). Rehearsal 4 (build/bn13-rehearsal/run-4.log) started 16:30, then a resume run 5 on the same
+  BN13 save. Nothing merged to main; bn13 bitnodes still empty.
 
 - 2026-12-11 03:13 (check-in): BN13 build request filed: IT/runner/requests/2026-12-11-bitburner-bn13-stanek-build.sh
   (awaits the runner's review and Ken's go/no-go). Next finish stays BitNode 9.

@@ -1,3 +1,13 @@
+**2026-12-13 21:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 6 (install 28 at 18:34, no install since); healthy; no alarms; advisor `wait` (1.4h to the 4h gang minimum); nothing ready to finish (World Daemon hacking 245 of 6000); next finish stays BitNode 13.**
+
+- Did not stand aside: clean tree; last commit 19:14 (2h before). Remote API connected (ctl-status; ctl-pull 21:12, 31 files, none failed or missing). DevTools up; run page savedAt 21:11:45, alarms none; both read with python urllib. No pause files; no `runtime/game_closes.log`; no `relaunch:` lines; autoinstall last line 18:34:53 INSTALLED.
+- Save 21:11: node 9, installed 28, queue empty, Red Pill not owned, hacking 245, karma -70.82k (gate passed), money $1.08b (post-reset; $2.48b at 18:25), entropy 0, cloud 0. Graft "no pick". Sleeves 6 on Mug, 2 on hacking work, shock 0. Player on NiteSec hacking work.
+- Cash (metrics_log): $0.59b (20:57), $0.99b (21:10), about $1.8b/h over 13 min (computed; short window).
+- Gang: Slum Snakes, 12 members (Terrorism 9, Mug People 3), territory 0.14, respect 3.40m (run page), up from 0.72m at 19:11. Field mismatch with the advisor's Slum Snakes rep (524.8k) not resolved.
+- Advisor: `wait`, 1.4h more for the 4h gang minimum; next CRTX42-AA Gene Modification (NiteSec rep gap 11.0k, value 0.091, cash ready); batch value 0.153.
+- Pace: count 28/30 (+0). Gate: hacking multiplier 2.54 of ~34.5 needed (~28.8 with study); +0.217 per install (x1.12); linear 148 installs, 830.8h, ETA 01-17 11:59; compounding 24 installs, 134.7h, ETA 12-19 11:53 (computed). Hacking 149 (19:11) to 245 (21:11), about 48 levels/h (computed). No ALERT lines.
+- Tactics review not due (19:12 review covers cycle 6). Number review skipped. No finish, no profile or tool changed. Model: Haiku.
+
 **2026-12-13 19:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 6 (after the 18:34 install), installed 28; healthy; no alarms; advisor `wait` (3.4h to the 4h gang minimum); nothing ready to finish (World Daemon hacking 149 of 6000, after the reset); next finish stays BitNode 13.**
 
 - Did not stand aside: clean tree; last commit 17:13 (2h before). Remote API connected (ctl-status; ctl-pull 19:12, 31 files, none failed or missing). DevTools (json/version) up; run page (127.0.0.1:8790) savedAt 19:11:45, alarms none; both read with python urllib. No pause file; `runtime/game_closes.log` absent; no `relaunch:` lines in watchdog_mac.log. Autoinstall: 18:34:53 INSTALLED (below).

@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-14 03:12 (check-in): BN9 run 1 healthy, installed 37 (auto install 02:48, 32 -> 37, confirmed 02:49). World Daemon not ready (hacking 135 of 6000, after the reset). The Red Pill path still has two gates: Daedalus hacking 2500 and $100b cash (no BN9 cash hold yet; tactics review). Next finish stays BitNode 13.
 - 2026-12-14 01:12 (check-in): BN9 run 1 healthy, installed 32 (no install since 22:43), advisor wait 1.5h for the gang minimum. World Daemon not ready (hacking 274 of 6000). Next finish stays BitNode 13.
 - 2026-12-13 23:12 (check-in): BN9 run 1 healthy, installed 32 (auto install 22:43, 28 -> 32; the 4h gang minimum keeps the next install no earlier than about 02:43). World Daemon not ready (hacking 98 of 6000, after the reset). Next finish stays BitNode 13.
 - 2026-12-13 21:12 (check-in): BN9 run 1 healthy, installed 28 (no install since 18:34), advisor wait 1.4h for the gang minimum. World Daemon not ready (hacking 245 of 6000). Next finish stays BitNode 13.

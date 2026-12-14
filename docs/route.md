@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-14 09:12 (check-in): BN9 run 1 healthy, installed 44 (auto install 07:58, 37 -> 44, after The Black Hand graft). World Daemon not ready (hacking 503 of 6000). Daedalus: cash $100b is now the binding gate, not hacking. Next finish stays BitNode 13.
 - 2026-12-14 05:12 (check-in): BN9 run 1 healthy, installed 37 (no install since 02:48), advisor wait 1.6h for the gang minimum. World Daemon not ready (hacking 329 of 6000). Next finish stays BitNode 13.
 - 2026-12-14 03:12 (check-in): BN9 run 1 healthy, installed 37 (auto install 02:48, 32 -> 37, confirmed 02:49). World Daemon not ready (hacking 135 of 6000, after the reset). The Red Pill path still has two gates: Daedalus hacking 2500 and $100b cash (no BN9 cash hold yet; tactics review). Next finish stays BitNode 13.
 - 2026-12-14 01:12 (check-in): BN9 run 1 healthy, installed 32 (no install since 22:43), advisor wait 1.5h for the gang minimum. World Daemon not ready (hacking 274 of 6000). Next finish stays BitNode 13.

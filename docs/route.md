@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-13 17:12 (check-in): BN9 run 1 healthy, installed 24 (no install since 14:03), advisor wait 50m for the gang minimum. World Daemon not ready (hacking 216 of 6000). Next finish stays BitNode 13.
 - 2026-12-13 15:12 (check-in): BN9 run 1 installed 16 -> 24 by the auto install at 14:01 (backup ok, confirmed 14:03). Healthy, no alarms; advisor wait 2.8h for the gang minimum. World Daemon not ready (hacking 163 of 6000, after the reset). Next finish stays BitNode 13.
 - 2026-12-13 13:12 (check-in): BN9 run 1 healthy, installed 16, advisor wait 45m for the gang minimum. World Daemon not ready (hacking 176 of 6000). Next finish stays BitNode 13
 - 2026-12-13 09:12 (check-in): BN9 run 1 installed 10 -> 16 by the auto install at 08:44 (backup ok, confirmed 08:46). World Daemon not ready (hacking 22 after the reset). Next finish stays BitNode 13.

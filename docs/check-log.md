@@ -570,6 +570,17 @@ Row 2 detail (13:11-13:12 samples, stack_status_*): phantasy $116m/s over 1617s 
 
 # BitBurner check log
 
+**2026-12-14 13:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 10 (installed 44, install 07:58, no install since); healthy; no alarms; advisor `wait` (48m to Neural Accelerator; gang minimum passed); nothing ready to finish (World Daemon hacking 667 of 6000); next finish stays BitNode 13.**
+
+- Did not stand aside: clean tree; last commit 11:13 (2h before). Remote API connected (ctl-status; ctl-pull 13:12, 31 files, none failed or missing). DevTools up (json/version, Chrome/156); run page savedAt 13:11:45, alarms none, alerts []; read with python urllib (curl needed approval). No pause files (`tools/autoinstall.pause`, `tools/watchdog.pause` absent); no `runtime/game_closes.log`; no `relaunch:` lines in watchdog_mac.log. Autoinstall: last line 11:59:25 "WAIT verdict install, confirming" (the verdict did not hold for 300s; no install); last INSTALLED 07:58:34.
+- Save 13:11: node 9, installed 44, queue empty, The Red Pill not owned, entropy 1, hacking 667 (620 at 11:11), karma -100.08k (gate -54k passed), money $24.55b (10.67b at 11:11). Work: BitRunners (hacking work). Sleeves: shock 0, sync 100 on the first four read. Gang Slum Snakes: 12 members, territory 0.14, Human Trafficking 7 and Territory Warfare 5; respect 26.12m on the run page, gangRep 3.71m in the readiness file (two fields, still open).
+- Cash: $10.67b at 11:11 to $24.55b at 13:11, about $6.9b/h over 2h (computed; not a rate to plan on).
+- Advisor (`runtime/augmentation_readiness.json`, 13:10): verdict `wait`, 48m for Neural Accelerator (value 0.182; rep gap 34.7k at 43k/h, about 0.8h, computed); batch value 0.405, settling; reason "waiting to join Daedalus". Hack exp per hour 796k; covenant hacking factor 1.05.
+- **Pace** (`tools/pace.py --record`; no endgame block, so the Gate line is the gate): count 44/30 (+0), no ALERT lines. Gate (World Daemon hacking 6000): hacking multiplier 4.79 (hacking_exp 4.88; read once per cycle) of ~34.5 needed (~28.8 with study), +0.417 per install (x1.16) over 8 installs at 5.2h each; linear: 72 installs, 373h, ETA 12-30 02:20; compounding x1.16: 14 installs, 72.6h, ETA 12-17 13:43 (computed). The compounding ETA moved from 11:43 at 11:12: no install since, and the level rate fell.
+- **Hacking rate fell.** 503 (09:11) to 620 (11:11): 58/h; 620 to 667 (13:11): 23.5/h (computed from two 2h reads). The player is on BitRunners work (hacking work) for rep, which the advisor reads as Neural Accelerator's gap. The cause is inferred, not measured; the next check reads the rate again before any change.
+- **Daedalus gates:** installed 30 (44, met); hacking 2500 (667): 1833 levels short, about 78h at 23.5/h (computed; about 32h at 58/h); cash $100b (24.55b): about 75.5b short, about 11h at $6.9b/h (computed; installs spend cash). Hacking is now the binding Daedalus gate, not cash (at 09:12 it was cash, with hacking at 503).
+- Tactics review: not due (written at the top of `docs/opportunities.md` for this cycle at 09:12; no install since 07:58). Number review skipped. No install, no finish, no profile or tool changed. Run report pushed (ts 1797279183564). Model: Haiku.
+
 Detailed entries from the 2-hourly task and from Ken sessions, newest first. `STATE.md` holds only
 the current handoff; this file is the running record behind it. Read it when you need a past
 measurement or decision, not at every session start.

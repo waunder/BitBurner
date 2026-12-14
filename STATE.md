@@ -494,57 +494,13 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-14 05:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 9 (installed 37, no install since 02:48); healthy; no alarms; advisor `wait` (1.6h to the 4h gang minimum, earliest about 06:48, computed); nothing ready to finish (World Daemon hacking 329 of 6000); next finish stays BitNode 13.**
+**2026-12-14 07:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 9 (installed 37, no install since 02:49); healthy; no alarms; advisor `install` is held by the graft guard (The Black Hand graft running since 06:36); nothing ready to finish (World Daemon hacking 363 of 6000); next finish stays BitNode 13.**
 
-- Did not stand aside: clean tree; last commit 03:15 (2h before). Remote API connected (ctl-status; ctl-pull 05:12, 31 files, none failed or missing). DevTools up (json/version); run page savedAt 05:11:45, alarms none, alerts []; read with python urllib (curl needed approval). No pause files; no `runtime/game_closes.log`; no `relaunch:` lines in watchdog_mac.log. Autoinstall: last line still 02:49:58 INSTALLED; no new line.
-- Save and readiness 05:11: node 9, installed 37 (reset 02:48:50, unchanged), queue empty, The Red Pill not owned, entropy 0, hacking 329, karma -85.16k (gate passed), money $3.74b (graft cash $3.75b), graft "no pick". Sleeves: 1 on hacking work, 7 on Mug (shock 0). Gang Slum Snakes: 12 members, territory 0.14, respect 14.0m, on Human Trafficking (7) and Territory Warfare (5).
-- Cash: $5.4m at 03:10 to $3.74b at 05:11, about $1.8b/h in-cycle (computed from two reads; gang and darknet income dominate the ledger; not a rate to plan on). Daedalus needs $100b, about 27h away at this rate (computed, not a forecast).
-- Advisor (`runtime/augmentation_readiness.json`, 05:11): verdict `wait`, 1.6h more for the gang cycle minimum (min 4h); reason "waiting to join Daedalus". Its plan when it fires: Cranial Signal Processors - Gen V, Neural-Retention Enhancement, Combat Rib III, Augmented Targeting III, cost $3.70b (the advisor's list, not yet an install).
-- **Pace** (`tools/pace.py --record`; no endgame block, so the Gate line): count 37/30 (+0). Gate (World Daemon hacking 6000): hacking multiplier now 3.17 (hacking_exp 3.62) of ~34.5 needed (~28.8 with study), +0.244 per install (x1.12) over 7 installs at 5.2h each; linear +0.244: 129 installs, 669h, ETA 01-11 02:29; compounding x1.12: 22 installs, 114h, ETA 12-18 23:18 (computed). Change since 11:12 on 12-13: hacking multiplier 1.98 -> 3.17 over 21 installs; the compounding ETA moved from 12-20 19:38 to 12-18 23:18 (computed). Hacking level 135 at 03:11 to 329 at 05:11, about 95 levels/h over 2h (computed; the rate falls as exp per level rises). No ALERT lines.
-- **Gates the Gate line does not show:** Daedalus needs hacking 2500 (329 now; about 2h at this rate, computed) and $100b cash (3.74b). BN9 still has no cash hold, so installs spend the cash. The open decision from the 03:12 tactics review (a cash hold for Daedalus, or none) is not decided this check-in: one more cycle of measurement first, since the cash ETA is far and the install spend is the advisor's call.
-- Tactics review: not due (written at the top of `docs/opportunities.md` for this cycle; no install since 02:48). Number review skipped. No install, no finish, no profile or tool changed. Run report pushed (ts 1797250337864). Model: Haiku.
-
-## Daedalus ready (2026-11-16 21:35)
-
-Rank 1.32m (gate 400k), 363k/h. Operation Daedalus: 100% odds, 7m16s, 1 count. NOT started (allowDaedalus false).
-Save backed up: saves/daedalus-ready-bn6-20261116-2135.json.gz. Ken notified; ending BN6 is his call.
-Bladeburner keeps working Assassination meanwhile.
-
-## Next
-
-1. **BN6 day one (17:20):** home 32GB, 7 sleeves, SF 1.2 2.1 4.3 5.3 10.3 15.1. Running: mcp_supervisor, crawler, capital_bootstrap,
-   early_spread loops on joesguns; sleeves 0-6 Shoplift; player Shoplift (`crime_now.js`, dev). mcp.js was killed for RAM;
-   capital_bootstrap/manager restart the residents as home RAM grows. BN6 multipliers (non-1): HackingLevel 0.35, HackExpGain 0.25,
-   ServerMaxMoney 0.2, ScriptHackMoney 0.75, ServerStartingMoney 0.5, CrimeMoney 0.75, CompanyWorkMoney 0.5, GangSoftcap 0.7,
-   GangUniqueAugs 0.2, DaedalusAugsRequirement 35, WorldDaemonDifficulty 2. No Bladeburner multiplier below 1, so hacking is the weak
-   leg here and Bladeburner plus gang carry the run.
-2. **Bladeburner controller live 2026-11-16 00:10** (`bladeburner.js`, commit 081ed2a, docs/processes.md "Bladeburner"). It owns the
-   player (player_activity_controller holds); moved to Aevum; Field Analysis first. Never starts Operation Daedalus
-   (`allowDaedalus` false): stop, back up and notify Ken when `bladeburner_status.json` `daedalusReady` is true.
-   Sleeves on Bladeburner since 2026-11-16 ~00:30 (commits a92d623, d16148d): spare sleeves take contracts (start at 0.8 odds,
-   keep down to 0.7), one infiltrates while the lowest count is under 300; the rest commit Homicide. Rank ~81 at 00:50, ~390/h.
-   HUD: `hb` toggles the Bladeburner section; header "Node finish" line (white) is the Daedalus ETA at the current rate.
-   Next: track rank/h trend; tune `minChance` and stamina thresholds; consider sleeve Training/Field Analysis instead of
-   money crime; add rank to `metrics_logger` and the 2-hourly check; growth-based node ETA.
-   **Sleeve augs (Ken 2026-11-16):** buyer now runs outside BN10 (f4d8ecd) but only for exp<1000 sleeves, a window
-   that closes before cash exists (cash ~$65m at 1h, ~$200m at 2h after install). Build before next install:
-   early-cycle window (~2h), combat augs + Neurotrainer I only (~$100m/sleeve), cheap group first across sleeves.
-   Ken's framing: balance exp lost to each purchase against capability gained; maximize growth rate, don't
-   under-buy. Measure it: sleeve contract odds and rank/h per cycle with vs without augs.
-3. Rewrite this file for BN6 (objective, standing settings, run-1 install table). The scheduled task prompt is updated for BN6.
-4. **Install timing (Ken and Claude, 2026-11-16 09:15):** hold the next install for a few hours of clean data on
-   today's fixes (city hop, black ops at 0.6, sleeve teams, gang gear): rank/h rose from ~5k to 7.9k. In BN6 an
-   install resets combat stats, so it costs Bladeburner rank/h for hours (unmeasured) while the batch is small
-   (~4 augs for ~$13.5b; price x1.9 per aug). Install when rank/h growth flattens or the affordable batch clearly
-   outweighs the dip; then measure the dip, the recovery and the first sleeve aug batches.
-   **Done 11:05** (Ken approved after the gang cap, ed99b83: gang gear spends only cash above the install plan).
-   Now measure: rank/h dip and recovery vs 9.8k/h; first sleeve aug batches (buyer in its early phase); gang spend.
-5. **For the next-BitNode decision (Ken 2026-11-16):** we own 7 of 8 sleeves (3 from SF10.3, 4 Covenant). The 8th
-   and sleeve memory upgrades are bought from The Covenant only in BN10; the 5th Covenant sleeve costs ~$100q
-   (10^4 x $10t). Weigh a BN10 return for these against other BitNodes.
-6. Still open: what destroyed run 2's daemon (crawler roots everything; now guarded). `metrics.py pull` over the 1MB limit.
-
-## Open questions
-
-- The 01:18 question (install as soon as The Red Pill is rep-ready) lapsed: the wait ran out and install 5 went through.
-  Raise it again only for the next run's endgame.
+- Did not stand aside: clean tree; last commit 05:13 (2h before). Remote API connected (ctl-status; ctl-pull 07:12, 31 files, none failed or missing). DevTools up (json/version); run page savedAt 07:11:45, alarms none, alerts []; read with python urllib. No pause files; `runtime/game_closes.log` absent; no `relaunch:` lines in watchdog_mac.log. Autoinstall: last line 06:49:50 "WAIT verdict install, confirming"; no later line (see the install bullet).
+- Save 07:11:45: node 9, installed 37, queue empty, The Red Pill not owned, entropy 0, money $13.52b, hacking 363 (exp 677k), karma -88.37k (gate -54k passed). Sleeves: 2 on hacking work (Tian Di Hui, The Black Hand), 6 on Mug, shock 0. Gang Slum Snakes: 12 members, territory 0.14, on Human Trafficking (7) and Territory Warfare (5); the run page reads respect 18.97m while the readiness file reads faction rep 2.67m. Still two fields, not resolved; open from 05:12.
+- **Install (not stuck):** the advisor's verdict reads `install` (reason "install now: best next The Black Hand adds +0.6%/h, under the cycle's +17.9%/h"). Auto install holds it because `runtime/graft_status.json` shows the player owned by a fresh graft: The Black Hand, price $1.65b, started 06:36 (`hours` 1.35 in the graft file; the finish time is not in the file). The game refuses an install during a graft (`already grafting`), so the hold is right. No hand install. Next check: an `autoinstall:` line should follow the graft's end, with a backup first.
+- Cash: $3.74b at 05:11, $11.69b when the graft began at 06:36, $13.52b at 07:11: about $5.5b/h in-cycle (computed from reads; gang and darknet income in it; not a rate to plan on). The $100b Daedalus gate is about 16h away at that rate (computed, not a forecast).
+- **Pace** (`tools/pace.py --record`; no endgame block, so the Gate line is the gate): count 37/30 (+0), no ALERT lines. Gate (World Daemon hacking 6000): hacking multiplier now 3.17 (hacking_exp 3.62) of ~34.5 needed (~28.8 with study), +0.244 per install (x1.12) over 7 installs at 5.2h each; linear +0.244: 129 installs, 669h, ETA 01-11 04:29; compounding x1.12: 22 installs, 114h, ETA 12-19 01:18 (computed).
+- **Gates the Gate line does not show:** Daedalus needs installed 30 (37, met), $100b (13.52b) and hacking 2500 (363). Hacking is now the binding one: 329 at 05:12 to 363 at 07:12 is +34 in 2h, about 17 levels/h (computed), against 97/h between 03:12 and 05:12. At 17/h, 2500 is about 125h away (computed; the rate spans a graft and is not a forecast). The 05:12 note that hacking was about 2h away was wrong: it used the one-cycle rate.
+- Tactics review: not due (written at the top of `docs/opportunities.md` for this cycle at 03:12; no install since 02:49). Measure at the next check: does hacking climb back toward the earlier rate once the graft ends? If not, the player's time (grafts, sleeve work) is the thing to test next, not cash. The open question from 03:12 (a cash hold for Daedalus) stays open.
+- Number review skipped. No install, no finish, no profile or tool changed. Run report pushed (ts 1797257609767). Model: Haiku. Attribution line used: Haiku 5.5 (the check-in doc names Opus 5.5; see the commit).

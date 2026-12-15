@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-14 23:12 (check-in): BN9 run 1 healthy, installed 58 (no install since 21:08), advisor wait (next candidate Graphene BrachiBlades, about 0.29h of rep). World Daemon not ready (hacking 1139 of 6000, about 500/h over 2h, computed). Daedalus: cash $7.06b of $100b is the binding gate. Next finish stays BitNode 13.
 - 2026-12-14 21:12 (check-in): BN9 run 1 healthy, installed 58 (auto install 21:07, 52 -> 58, after the 18:50 attempt was lost to a game close; backup ok, confirmed 21:08:44). World Daemon not ready (hacking 125 of 6000 after the reset). Daedalus: hacking 125 of 2500 is the far gate. Advisor wait 3.9h for the gang minimum. Next finish stays BitNode 13.
 - 2026-12-14 19:12 (check-in): BN9 run 1 healthy, installed 52 (the 18:50 install did not complete: game closed 18:51, relaunched 18:53; auto install holds to 21:01). World Daemon not ready (hacking 916 of 6000, about 83/h, computed). Daedalus: hacking 916 of 2500 is the far gate. Next finish stays BitNode 13.
 - 2026-12-14 17:12 (check-in): BN9 run 1 healthy, installed 51 (no install since 14:06), advisor wait 58m for the gang minimum. World Daemon not ready (hacking 749 of 6000; about 62/h from 15:10, computed). Daedalus: hacking 748 of 2500 is the far gate. Next finish stays BitNode 13.

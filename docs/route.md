@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-14 19:12 (check-in): BN9 run 1 healthy, installed 52 (the 18:50 install did not complete: game closed 18:51, relaunched 18:53; auto install holds to 21:01). World Daemon not ready (hacking 916 of 6000, about 83/h, computed). Daedalus: hacking 916 of 2500 is the far gate. Next finish stays BitNode 13.
 - 2026-12-14 17:12 (check-in): BN9 run 1 healthy, installed 51 (no install since 14:06), advisor wait 58m for the gang minimum. World Daemon not ready (hacking 749 of 6000; about 62/h from 15:10, computed). Daedalus: hacking 748 of 2500 is the far gate. Next finish stays BitNode 13.
 - 2026-12-14 15:12 (check-in): BN9 run 1 healthy, installed 51 (auto install 14:05, 44 -> 51; backup ok, confirmed 14:06:57). World Daemon not ready (hacking 624 of 6000; about 22/h at cycle 10's rate). Daedalus: hacking 2500 is the far gate (627); the install spent the cash ($7m after it). Next finish stays BitNode 13.
 - 2026-12-14 13:12 (check-in): BN9 run 1 healthy, installed 44 (no install since 07:58), advisor wait 48m for Neural Accelerator. World Daemon not ready (hacking 667 of 6000; 23/h over 2h, down from 58/h). Daedalus: hacking 2500 now binding (667). Next finish stays BitNode 13.

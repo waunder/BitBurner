@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-15 09:12 (check-in): BN9 run 1 healthy, installed 71 (auto install 07:29, 64 -> 71; backup ok, confirmed 07:30:35). World Daemon not ready (hacking 2506 of 6000). Daedalus: hacking 2500 met (about 09:08); cash $22.2b of $100b is the binding gate. Advisor wait 2.3h for the gang minimum. Next finish stays BitNode 13.
 - 2026-12-15 05:12 (check-in): BN9 run 1 healthy, installed 63 (no install since 02:11); advisor wait 1.0h for the gang minimum; OmniTek InfoLoad graft running (ends about 05:42, computed). World Daemon not ready (hacking 1471 of 6000, about 125/h over 2h, computed). Daedalus: cash $37.9b of $100b binding. Next finish stays BitNode 13.
 - 2026-12-15 01:13 (check-in): BN9 run 1 healthy, installed 58 (no install since 21:08); advisor verdict `install` at 01:11, auto install waits for the SmartJaw graft (about 02:10, computed) and then installs with its backup. World Daemon not ready (hacking 1264 of 6000, about 62/h over 2h). Daedalus: cash $32.4b of $100b is the binding gate. Next finish stays BitNode 13.
 - 2026-12-14 23:12 (check-in): BN9 run 1 healthy, installed 58 (no install since 21:08), advisor wait (next candidate Graphene BrachiBlades, about 0.29h of rep). World Daemon not ready (hacking 1139 of 6000, about 500/h over 2h, computed). Daedalus: cash $7.06b of $100b is the binding gate. Next finish stays BitNode 13.

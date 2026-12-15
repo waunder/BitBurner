@@ -4,6 +4,16 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-15 03:12 check-in: tactics review, BN9 run 1 cycle 13 (first check-in after the 02:11 install)
+
+**Is the tactic working?** The install ran at 02:11:26 (58 -> 63, backup ok, confirmed 02:12:26). The verdict came at 01:11, so the install waited about an hour. The SmartJaw graft (about $8.25b, 1.35h) held it to 02:10, and the 300 s confirmation ran after that. The verdict's named gain was tiny (Graphene Bionic Arms +0.2%/h), so the hour bought little. This is the second graft hold this week with a small gain (the Black Hand graft held 06:49 to 07:57 on 14 Dec, +0.6%/h). Cycle 12 lasted 5h03m (21:08 to 02:11, computed). The gang floor was not the binding gate this time. Cash: $12.7b/h in-cycle over 23:11 to 01:11 (computed; includes the graft's $8.25b), then the install took it to $0.9b.
+
+The hacking side is the open number. The level was 1139 at 23:11 and 1264 at 01:11 (about 62/h, computed), then 1216 (save) / 1221 (run page) after the install. A fall of about 45 across an install was not expected and is not explained. Until it is, do not read the post-install level as a rate.
+
+**What else could be tried:** (1) Graft guard against small-gain installs: a graft in progress delayed the install by about an hour for a +0.2%/h candidate. Test: log, per install, the graft hold minutes and the verdict's candidate gain; if the gain stays under about 0.5%/h while the hold runs past 30 min, the guard could skip the wait. This is an auto_install rule change, so it is a proposal for Ken, not a change made here. (2) Hacking work versus BitRunners work between installs (open since the 14 Dec review; no measured test yet). (3) Cash for Daedalus is binding ($100b at $0.9b now), but hacking is still far from 2500 (1221), so no hold is due.
+
+**Measured to decide:** (a) cycle 13's level rate: reads at 03:12, 05:12 and 07:12 (the first read is inside the post-reset burst; compare the rate from the second read on); (b) the level drop across the install (save before and after, next install); (c) the cash rate at the next two check-ins against $12.7b/h; (d) the gang respect field (run page 44.9M, readiness file separate); (e) for the graft guard, the hold minutes and the candidate gain at each install.
+
 ## 2026-12-14 21:12 check-in: tactics review, BN9 run 1 cycle 12 (first check-in after the 21:07 install)
 
 **Is the tactic working?** The install came when the verdict allowed it: the hold from 18:50 (lost to the game close at 18:51) ended at 21:01, the verdict `install` returned, and the 300 s confirmation ended at 21:07:34 to 21:08:44 (installed 52 -> 58, backup ok). The gang minimum (4h) set the length of the cycle, not the rep gate: the floor passed at about 18:05 but the install was held by the lost attempt. Cycle 11 lasted 7h02m (14:06 to 21:08), so the lost attempt cost about an hour of cycle time (computed). Cash was about $9.4b/h over 20:45 to 21:05 (computed, metrics log), the best cash rate so far (cycle 10 about $7b/h). The install took the cash to $3.1m.

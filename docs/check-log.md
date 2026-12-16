@@ -764,6 +764,16 @@ Row 2 detail (13:11-13:12 samples, stack_status_*): phantasy $116m/s over 1617s 
 
 # BitBurner check log
 
+**2026-12-16 01:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 15 (installed 79: auto install 00:58 took The Red Pill, 78 -> 79, confirmed 00:59); healthy; no alarms; The Red Pill now owned; World Daemon not ready (hacking 3051 of 6000, the only open gate); next finish stays BitNode 13.**
+
+- Did not stand aside: clean tree; last commit 23:13; no other session. Remote API connected (`ctl-status`; `ctl-pull` 31 files, none failed or missing). Run page savedAt 01:11, alarms none, alerts []. DevTools up. No pause files. `runtime/game_closes.log` last close 14 Dec 18:50; no close since.
+- Install 00:58:50 (auto, verdict `install`: "The Red Pill, and nothing else of value in reach"). Backup `saves/pre-install-auto-20261216-0058.json.gz` ok; exit 0 at 00:58:59; confirmed 00:59:59 (resetAt 1797392875986 -> 1797407931349). 78 -> 79. Install table row 14 in STATE.md.
+- Save 01:10-01:11: node 9, installed 79, hacking 3106 (run page) / 3051 (pace), World Daemon not rooted, needs 6000. Money $180m (run page; metrics $85m at 01:10, recovering from the install spend), karma -349.1k, entropy 6, graft none (entropy cap, price cap), home 4096GB. Gang Slum Snakes 12 members, respect 60.2M (38.0M at 23:12). Sleeves 7 on Heist, 1 on Tian Di Hui security work, shock 0.
+- Hacking after the install: 3798 at 00:55, 1054 at 01:00 (reset 00:58), 2828 at 01:05, 3051 at 01:10 (metrics_log). The dip is unexplained; the recovery is far faster than any rate here, so not used as a rate.
+- Advisor 01:11: verdict `build`, nothing to install (no valued augmentation in joined factions); candidate Magnetism Amplifier (The Dark Army, rep 8.1k of 15k, $250m, not cash-ready).
+- Pace (`tools/pace.py --record`; no ALERT lines): count 79/30 (+1). Gate (World Daemon hacking 6000): multiplier 22.5 (hacking_exp 19.6) of ~34.5 needed, up from 21.4 at 23:12 (x1.05 for the pill-only install). Linear +1.5 per install: 9 installs, 53.0h, ETA 12-18 06:11; compounding x1.22: 3 installs, 17.7h, ETA 12-16 18:50 (computed, not forecasts). Hacking 3051 of 6000 (2949 to go).
+- Tactics review: top of `docs/opportunities.md`. Number review skipped. No finish, no install by hand, no profile or tool changed. No ALERT, so no notification. Run report pushed. Model: Haiku.
+
 **2026-12-14 13:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 10 (installed 44, install 07:58, no install since); healthy; no alarms; advisor `wait` (48m to Neural Accelerator; gang minimum passed); nothing ready to finish (World Daemon hacking 667 of 6000); next finish stays BitNode 13.**
 
 - Did not stand aside: clean tree; last commit 11:13 (2h before). Remote API connected (ctl-status; ctl-pull 13:12, 31 files, none failed or missing). DevTools up (json/version, Chrome/156); run page savedAt 13:11:45, alarms none, alerts []; read with python urllib (curl needed approval). No pause files (`tools/autoinstall.pause`, `tools/watchdog.pause` absent); no `runtime/game_closes.log`; no `relaunch:` lines in watchdog_mac.log. Autoinstall: last line 11:59:25 "WAIT verdict install, confirming" (the verdict did not hold for 300s; no install); last INSTALLED 07:58:34.

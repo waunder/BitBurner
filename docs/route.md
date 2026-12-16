@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-16 01:12 (check-in): BN9 run 1 healthy, installed 79 (auto install 00:58: The Red Pill, 78 -> 79; backup ok, confirmed 00:59:59). The Red Pill owned, so the World Daemon's only open gate is hacking 6000 (3051 now, about 2949 to go). Next finish stays BitNode 13.
 - 2026-12-15 23:12 (check-in): BN9 run 1 healthy, installed 78 (unchanged since 20:49). Daedalus joined (gates met). World Daemon not ready: The Red Pill not owned (Daedalus rep 114k of 2.5M, cash-limited per advisor); hacking 3649 of 6000 (about 277/h since 21:15, computed). Next finish stays BitNode 13.
 - 2026-12-15 21:12 (check-in): BN9 run 1 healthy, installed 78 (auto install 20:49, 71 -> 78; backup ok, confirmed 20:49:04). World Daemon not ready (hacking 3087 of 6000, about 36/h over 2h since 19:12, computed). Daedalus NOT joined (not in the joined list): the $100b cash gate is open again (cash $265m; $953b at 19:12 went into the install batch). The route's Daedalus line still shows done; its money metric does not re-check cash. Next finish stays BitNode 13.
 - 2026-12-15 19:12 (check-in): BN9 run 1 healthy in the status files, installed 71 (unchanged). World Daemon not ready (hacking 3014 of 6000, +43 over 2h, about 21/h, computed; was 38/h). Advisor wait 1.5h for QLink (no install). Next finish stays BitNode 13.

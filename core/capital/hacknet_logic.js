@@ -26,7 +26,7 @@ export const DEFAULT_HACKNET_CONFIG = {
   // many hours is still bought from all cash: it returns its price before the save is due.
   paybackWhileHolding: 1,
   // 2026-12-13 BN9 study build: hashes on "Improve Studying" (+20% class exp per level) while the player studies.
-  // Off by default; profiles/bn9 turns it on. Up to studyMaxLevel; cache bought when the next level does not fit.
+  // Off by default; no profile turns it on (set it in hacknet_config.json). Up to studyMaxLevel; cache bought when the next level does not fit.
   studyHashes: false,
   studyMaxLevel: 0,
   studyCacheCashFraction: 0.25, // most of the spendable cash one cache upgrade may take

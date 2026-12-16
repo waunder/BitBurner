@@ -3627,6 +3627,11 @@ Study hashes (2026-12-13, branch `bn9-study-hashes`, off by default): with confi
 unsold (50 x (level + 1)), buys levels up to `studyMaxLevel`, and buys the cheapest cache upgrade within
 `studyCacheCashFraction` of cash when the next level exceeds the hash capacity. Status gains `study`. Only then does it buy cache.
 Copy-measured: level 12 (x3.4) in 50 min, about $1.1b of hash sales (docs/evidence/bn9-study-2026-12-13/).
+Merged to main 2026-12-16 with the flag OFF; to turn it on, push `{"studyHashes": true, "studyMaxLevel": 20}` to
+`hacknet_config.json` while the player studies (`player_activity_config.json` override `algorithms`, ZB Institute of Technology,
+Volhaven). Rehearsed 2026-12-16 on three copies (docs/evidence/bn9-study-rehearsal-2026-12-16/): off by default; flag on
+while not studying spends nothing; flag on while studying reached level 9 in about 25 min, hashes stayed under capacity,
+exp about 221k/h against 8k/h.
 
 ## Generated files
 

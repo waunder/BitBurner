@@ -18,6 +18,27 @@ Decision on the held study branch `bn9-study-hashes` (the 01:12 review's open it
 
 Measured this check-in: hacking 3051 (01:10) to 3894 (03:10) with no install, about 421/h (computed): the post-install dip did not repeat, so the 01:12 question is closed. Next install's multiplier is still the check on the per-install model.
 
+## 2026-12-16 build: study-hashes branch merged to main, flag OFF (rehearsal passed)
+
+Requested by the 01:12 check-in. `bn9-study-hashes` merged cleanly (no conflicts); staged bn9 copy, 775 of 775 tests pass.
+Rehearsal on three disposable copies (own ports, never the live game's; start save `saves/study-bn9-20261213.json.gz`, 30 min
+each, rates over the last ~0.4 h after a 5 min settle; data in `docs/evidence/bn9-study-rehearsal-2026-12-16/`):
+
+| copy | setup | hacking exp/h | study level | hash spend |
+|---|---|---|---|---|
+| c | default config (flag absent), player on crime | 8.1k | 0 | none |
+| d | flag on, player not studying | 8.9k | 0 | none (reserve 0, status `buy:false`) |
+| b | flag on, player studying (ZB Algorithms) | 221k (x27 vs c; 2026-12-13 copy measured x29) | 3 -> 9 (+3 cache) | bounded: hashes peaked 420 under capacity 512, reserve = next level's cost |
+
+So: off by default (c); on only while the player studies (d vs b); spend bounded by `studyMaxLevel` and the reserve rule; the exp rise
+matches the earlier measurement. Not measured: the copy's cash cost (b money 104m -> 61m over the run; c/d rose), the hacknet_manager RAM
+(the final `mem` call timed out as on 2026-12-13), and any effect after an install.
+
+**Left to the check-in (not done here):** the live switch. To use it: player_activity_config override `algorithms` at ZB Institute of
+Technology (Volhaven) and `hacknet_config.json` `{"studyHashes": true, "studyMaxLevel": 20}`, pushed to the live game, then restart
+hacknet_manager (no hot reload). Expect hash sales (about $1.4b/h in BN9) to stop while it runs; money matters little for the last gate
+but the gang/install cash does. Nothing was installed, finished, switched or pushed to the live game.
+
 ## 2026-12-16 01:12 check-in: tactics review, BN9 run 1 cycle 15 (first check-in after the 00:58 install)
 
 **Is the tactic working?** The install at 00:58:50 took 78 -> 79: The Red Pill alone (advisor: "nothing else of value in reach"). Backup ok; confirmed 00:59:59. The pill is now owned, so the World Daemon's only open gate is hacking 6000. The install's gain was small: the multiplier went 21.4 (23:12) -> 22.5 (01:10), x1.05, against the x1.23 the pace tool gives a batch install. The pace model's per-install gain holds for batches, not for a pill-only install. The advisor's choice was right on the numbers (no batch was waiting), so this is not a tactic failure. Gang: respect 38.0M -> 60.2M in 2h (in-cycle, computed); karma -349k, gate passed.

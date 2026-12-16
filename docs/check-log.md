@@ -1,3 +1,7 @@
+**2026-12-16 15:12 MST (scheduled check-in, Haiku): BN9 run 1 live again (game back since 14:12); study hashes switched ON live; installed 79, no alarms; World Daemon not ready (hacking 4503 of 6000); next finish stays BitNode 13.**
+
+Full entry: see the top entry of `STATE.md` (same time). Study switch: `hacknet_config.json` pushed with `ctl-push` (`{"studyHashes": true, "studyMaxLevel": 20}`); `hacknet_manager.js` restarted; read-back 15:14 shows `study` on, level 1 bought, sales paused. ZB switch not done (a repo profile change, and a daemon sync would revert a live push).
+
 **2026-12-16 13:12 MST (scheduled check-in, Haiku): BN9 run 1 NOT RUNNING: the game closed at 09:05 and has been closed since; relaunch limit reached 11:42, left to Ken (alerted 13:12). Installed 79, unchanged since 00:58; no install, no finish; World Daemon not ready (hacking 4287 of 6000 at the last save, 08:54); next finish stays BitNode 13.**
 
 - Did not stand aside: no session working (last commit 09:00; the two uncommitted files, `docs/evidence/bn9-study-rehearsal-2026-12-16/rehearse.py` (10:42) and `docs/acceleration-survey-2026-12-16.md` (08:41), are not fresh). No `tools/*.pause` file. Remote API `ctl-status`: disconnected since 09:05 (keepalive ping timeout); `ctl-pull` pulled nothing (`mcp_status.json` failed). DevTools not probed (no game process; Steam is running). Everything below is the last saved state, not observed now.

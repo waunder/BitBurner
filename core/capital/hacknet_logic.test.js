@@ -1,6 +1,9 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { chooseBuy, chooseBuyHolding, freshRate, homeSaveReserve, paybackHours, sellCount, upgradeGain, DEFAULT_HACKNET_CONFIG } from "./hacknet_logic.js"
+import {
+  chooseBuy, chooseBuyHolding, chooseCache, freshRate, homeSaveReserve, paybackHours, playerStudying, sellCount, studyHashPlan,
+  studyLevelCost, upgradeGain, DEFAULT_HACKNET_CONFIG,
+} from "./hacknet_logic.js"
 import { main } from "./hacknet_manager.js"
 
 test("holds capital_manager's home RAM save while it is fresh (BN9 rehearsal 5)", () => {
@@ -115,4 +118,64 @@ test("--dry spends nothing", async () => {
   await assert.rejects(main(run.ns), /stop/)
   assert.deepEqual(run.calls, { sold: 0, purchased: 0 })
   assert.equal(run.status().next.kind, "server")
+})
+
+test("Improve Studying costs 50 x (level + 1) hashes (game bundle 3.0.2)", () => {
+  assert.equal(studyLevelCost(0), 50)
+  assert.equal(studyLevelCost(5), 300)
+  assert.equal(studyLevelCost(-1), 50)
+})
+
+test("sellCount keeps the study reserve unsold", () => {
+  assert.equal(sellCount(310, 300), 2)
+  assert.equal(sellCount(250, 300), 0)
+  assert.equal(sellCount(9), 2)
+})
+
+test("playerStudying reads a fresh controller status on Algorithms only", () => {
+  const now = 1_000_000
+  const status = { ts: now - 5_000, decision: { action: "algorithms" } }
+  assert.equal(playerStudying(status, now), true)
+  assert.equal(playerStudying({ ...status, ts: now - 600_000 }, now), false, "stale")
+  assert.equal(playerStudying({ ...status, decision: { action: "crime" } }, now), false)
+  assert.equal(playerStudying(null, now), false)
+})
+
+test("studyHashPlan: off by default, saves then buys, asks for cache past capacity, stops at the cap", () => {
+  const on = { ...DEFAULT_HACKNET_CONFIG, studyHashes: true, studyMaxLevel: 10 }
+  assert.deepEqual(studyHashPlan({ level: 0, hashes: 100, capacity: 320, studying: true }), { reserve: 0, buy: false, needCache: false, cost: 50 })
+  assert.deepEqual(studyHashPlan({ level: 2, hashes: 100, capacity: 320, studying: true }, on), { reserve: 150, buy: false, needCache: false, cost: 150 })
+  assert.equal(studyHashPlan({ level: 2, hashes: 150, capacity: 320, studying: true }, on).buy, true)
+  assert.equal(studyHashPlan({ level: 2, hashes: 150, capacity: 320, studying: false }, on).reserve, 0, "not studying")
+  assert.equal(studyHashPlan({ level: 6, hashes: 320, capacity: 320, studying: true }, on).needCache, true)
+  assert.equal(studyHashPlan({ level: 10, hashes: 999, capacity: 9999, studying: true }, on).buy, false, "at the cap")
+})
+
+test("chooseCache picks the cheapest within the cash share", () => {
+  const caches = [{ index: 0, cost: 30e6 }, { index: 1, cost: 10e6 }, { index: 2, cost: Infinity }]
+  assert.deepEqual(chooseCache(caches, 100e6), { kind: "cache", index: 1, cost: 10e6 })
+  assert.equal(chooseCache(caches, 20e6), null)
+})
+
+test("the script buys a study level while the player studies and sells nothing it is saving", async () => {
+  const run = standIn()
+  let level = 2
+  const spends = []
+  run.ns.read = (file) => file === "hacknet_config.json" ? JSON.stringify({ studyHashes: true, studyMaxLevel: 10 })
+    : file === "player_activity_status.json" ? JSON.stringify({ ts: Date.now(), decision: { action: "algorithms" } }) : ""
+  Object.assign(run.ns.hacknet, {
+    numHashes: () => (level === 2 ? 200 : 50), hashCapacity: () => 320,
+    getHashUpgradeLevel: () => level,
+    spendHashes: (name, _t, count) => { spends.push([name, count]); if (name === "Improve Studying") level++; return true },
+  })
+  await assert.rejects(main(run.ns), /stop/)
+  assert.deepEqual(spends, [["Improve Studying", 1]])
+  assert.equal(run.status().study.level, 3)
+})
+
+test("study hashes off: the script never asks for the study level and sells as before", async () => {
+  const run = standIn()
+  run.ns.hacknet.getHashUpgradeLevel = () => { throw new Error("must not be called") }
+  await assert.rejects(main(run.ns), /stop/)
+  assert.deepEqual(run.calls, { sold: 2, purchased: 1 })
 })

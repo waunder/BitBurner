@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-16 05:12 (check-in): BN9 run 1 healthy, installed 79 (no install since 00:58). World Daemon not ready (hacking 4057 of 6000; 163 since 03:12, about 80/h over 2h, computed; the 421/h of the 03:12 line was a post-install catch-up window, corrected). Next finish stays BitNode 13.
 - 2026-12-16 03:12 (check-in): BN9 run 1 healthy, installed 79 (no install since 00:58). World Daemon not ready (hacking 3894 of 6000; 3051 at 01:10, so about 421/h over 2h, computed). Study branch `bn9-study-hashes`: decided yes in principle; build request filed (`IT/runner/requests/2026-12-16-bitburner-bn9-study-hashes.sh`): rehearse on a disposable copy, merge with the flag off; live switch later. Next finish stays BitNode 13.
 - 2026-12-16 01:12 (check-in): BN9 run 1 healthy, installed 79 (auto install 00:58: The Red Pill, 78 -> 79; backup ok, confirmed 00:59:59). The Red Pill owned, so the World Daemon's only open gate is hacking 6000 (3051 now, about 2949 to go). Next finish stays BitNode 13.
 - 2026-12-15 23:12 (check-in): BN9 run 1 healthy, installed 78 (unchanged since 20:49). Daedalus joined (gates met). World Daemon not ready: The Red Pill not owned (Daedalus rep 114k of 2.5M, cash-limited per advisor); hacking 3649 of 6000 (about 277/h since 21:15, computed). Next finish stays BitNode 13.

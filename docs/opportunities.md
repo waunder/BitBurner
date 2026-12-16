@@ -4,6 +4,14 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-16 05:12 check-in: hacking-rate correction, BN9 run 1 cycle 15
+
+Finding: the 03:12 rate (421/h) was a window that started at the post-install catch-up (01:10), so it overstated the steady rate. Measured from `runtime/metrics_log.txt`: about 150/h (02:50-03:10), 84/h (03:10-04:10), 79/h (04:10-05:10), all computed. The rate is falling as the level cost rises, so hacking is now the long pole for the World Daemon (the only open gate; Red Pill owned). The "about 08:10" ETA from 03:12 is withdrawn. At 79/h the 1943 levels still needed are about 25h (about 12-17 05:45 if the rate held; later as it falls).
+
+Opportunity: the held study branch (`bn9-study-hashes`, 2.4x exp on the copy measurement; decision and build request at 03:12) is the lever that matters most at this rate. No change here; its rehearsal is the next step. Also unchanged: the player is on the university hacking course (since about 01:20), and no other hacking-exp source was compared this check-in.
+
+Measure at the next check-in: levels per hour from `metrics_log` against 79/h. If the rate keeps falling, record it and check the study branch's timing against it. Status: open.
+
 ## 2026-12-16 03:12 check-in: study-branch decision, BN9 run 1 cycle 15
 
 Decision on the held study branch `bn9-study-hashes` (the 01:12 review's open item). Both of its conditions hold (gang exists; hacking is the only open gate). Decided yes in principle: the 2.4x exp rate it gave on the copy measurement is the only lever on the last gate that is not an install. Not merged here: the branch changes `core/capital/hacknet_manager.js` and `hacknet_logic.js` (every node runs them), and its rehearsal on a disposable copy is longer than a check-in. Build request filed: `IT/runner/requests/2026-12-16-bitburner-bn9-study-hashes.sh` (merge with the flag off, after a rehearsal). The live switch waits for that.

@@ -1,3 +1,7 @@
+**2026-12-16 05:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 15 (installed 79, unchanged since 00:58); healthy; no alarms; World Daemon not ready (hacking 4057 of 6000, the only open gate); correction: the 03:12 rate of 421/h was wrong, the last 2h ran about 80/h (computed); next finish stays BitNode 13.**
+
+- Full entry is the top of STATE.md's latest entries (05:12). Summary: did not stand aside (clean tree; last commit 03:13); Remote API `ctl-pull` 31 files OK; run page savedAt 05:12, alarms none; no install, no finish. Hacking 4057 at 05:10 (metrics), 84/h over 03:10-04:10 and 79/h over 04:10-05:10 (computed); the 03:12 "421/h" was the post-install catch-up window and the "about 08:10" ETA is withdrawn. Advisor build, nothing to install. Run report pushed (`ctl-push run_report.json`, OK). Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-16 03:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 15 (installed 79, unchanged since 00:58); healthy; no alarms; World Daemon not ready (hacking 3894 of 6000); about 421/h over 2h with no install (computed); study branch decided (build request filed); next finish stays BitNode 13.**
 
 - Full entry is the top of STATE.md's latest entries (03:12). Summary: run page 03:11, alarms none; no install, no finish; `ctl-push` run report OK; pace Gate line in STATE.md; the 01:12 post-install hacking question is answered (no dip repeat). Study branch build request: `IT/runner/requests/2026-12-16-bitburner-bn9-study-hashes.sh`. Model: Haiku. Attribution: Haiku 5.5.

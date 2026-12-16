@@ -4,6 +4,12 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+## 2026-12-16 03:12 check-in: study-branch decision, BN9 run 1 cycle 15
+
+Decision on the held study branch `bn9-study-hashes` (the 01:12 review's open item). Both of its conditions hold (gang exists; hacking is the only open gate). Decided yes in principle: the 2.4x exp rate it gave on the copy measurement is the only lever on the last gate that is not an install. Not merged here: the branch changes `core/capital/hacknet_manager.js` and `hacknet_logic.js` (every node runs them), and its rehearsal on a disposable copy is longer than a check-in. Build request filed: `IT/runner/requests/2026-12-16-bitburner-bn9-study-hashes.sh` (merge with the flag off, after a rehearsal). The live switch waits for that.
+
+Measured this check-in: hacking 3051 (01:10) to 3894 (03:10) with no install, about 421/h (computed): the post-install dip did not repeat, so the 01:12 question is closed. Next install's multiplier is still the check on the per-install model.
+
 ## 2026-12-16 01:12 check-in: tactics review, BN9 run 1 cycle 15 (first check-in after the 00:58 install)
 
 **Is the tactic working?** The install at 00:58:50 took 78 -> 79: The Red Pill alone (advisor: "nothing else of value in reach"). Backup ok; confirmed 00:59:59. The pill is now owned, so the World Daemon's only open gate is hacking 6000. The install's gain was small: the multiplier went 21.4 (23:12) -> 22.5 (01:10), x1.05, against the x1.23 the pace tool gives a batch install. The pace model's per-install gain holds for batches, not for a pill-only install. The advisor's choice was right on the numbers (no batch was waiting), so this is not a tactic failure. Gang: respect 38.0M -> 60.2M in 2h (in-cycle, computed); karma -349k, gate passed.

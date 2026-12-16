@@ -27,6 +27,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-15 21:12 (check-in): BN9 run 1 healthy, installed 78 (auto install 20:49, 71 -> 78; backup ok, confirmed 20:49:04). World Daemon not ready (hacking 3087 of 6000, about 36/h over 2h since 19:12, computed). Daedalus NOT joined (not in the joined list): the $100b cash gate is open again (cash $265m; $953b at 19:12 went into the install batch). The route's Daedalus line still shows done; its money metric does not re-check cash. Next finish stays BitNode 13.
 - 2026-12-15 19:12 (check-in): BN9 run 1 healthy in the status files, installed 71 (unchanged). World Daemon not ready (hacking 3014 of 6000, +43 over 2h, about 21/h, computed; was 38/h). Advisor wait 1.5h for QLink (no install). Next finish stays BitNode 13.
 - 2026-12-15 17:12 (check-in): BN9 run 1 healthy in the status files, installed 71 (unchanged). World Daemon not ready (hacking 2971 of 6000, +76 over 2h, computed). Advisor wait 3.5h for QLink (no install). Next finish stays BitNode 13.
 - 2026-12-15 15:12 (check-in): BN9 run 1 healthy in the status files, installed 71 (unchanged). World Daemon not ready (hacking 2895 of 6000, +79 over 2h, computed). Advisor wait 5.7h for QLink (no install). Next finish stays BitNode 13.

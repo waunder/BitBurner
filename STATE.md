@@ -1,3 +1,13 @@
+**2026-12-17 05:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 10.8h); watchdog hold "left to Ken" (21:09) unchanged; Ken alerted at 03:12, not re-alerted this check-in. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 03:12 (2h before); the two uncommitted files are old (10:42, 08:41) and not this run's; no other session; no `tools/*.pause`.
+- Game: DevTools `127.0.0.1:9222` refused. Remote API `ctl-status` (05:12): `game_disconnected`, `connected: false`, daemon uptime 29103s, no connection this session. No `ctl-pull` or `ctl-push`. Run page not re-read this check (its last reading, 18:25 `savedAt`, was unchanged at 03:12).
+- Close log (`runtime/game_closes.log`): last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog (`runtime/watchdog_mac.log`): last `relaunch:` line 21:09:17 `HOLD left to Ken (relaunch limit reached)`; nothing since, about 8h. Cause unchanged: `gave_up` in `tools/game_relaunch.py` persists within the closed episode (see the 01:12 entry). Not changed here: the relaunch rule is Ken's decision.
+- Not done: no launch, reload or quit of the game (left to Ken). No pace line (no save since 18:25; recording one would add a non-observation). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 INSTALLED; no pause file). No finish (World Daemon not ready: no live state).
+- Alert: not re-sent. The 03:12 alert ("left to Ken") stands and nothing has changed since. Ken needs to start the game from Steam, or decide on the relaunch hold.
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a hacking rate since 18:25 (computed). If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-17 03:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 8.5h); watchdog hold "left to Ken" (21:09) unchanged; Ken alerted again 03:12. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 01:13 (2h before); the two uncommitted files are old; no other session; no `tools/*.pause`.

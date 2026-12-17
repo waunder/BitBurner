@@ -1,4 +1,12 @@
-**2026-12-17 07:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 12.8h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; no re-alert this check (03:12 alert stands). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13. Full entry: docs/check-log.md (same time).**
+**2026-12-17 09:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 14.8h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 03:12, not re-alerted this check-in. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13. Full entry: docs/check-log.md (same time).**
+
+- Did not stand aside: last commit 07:13 (2h before); the two uncommitted files are old and not this run's; no other session; no `tools/*.pause`.
+- Game: DevTools `127.0.0.1:9222` refused (urllib, 09:12). Remote API `ctl-status` (09:12): `game_disconnected`, `connected: false`, daemon uptime 43497s. No `ctl-pull` or `ctl-push`. Run page `savedAt` 1797470732073 (18:25), unchanged.
+- Close log: last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog: last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 12h. Not changed here: relaunch and the `gave_up` hold are Ken's decision.
+- Not done: no launch, reload or quit of the game. No pace line (no save since 18:25). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 INSTALLED). No finish (no live state).
+- Alert: not re-sent; the 03:12 alert ("left to Ken") stands.
+- Next check-in: if the game is back, `ctl-pull`, check the run page and `relaunch:` lines, then record the pace and a computed hacking rate since 18:25. If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
 
 **2026-12-17 05:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 10.8h); watchdog hold "left to Ken" (21:09) unchanged; Ken alerted at 03:12, not re-alerted this check-in. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 

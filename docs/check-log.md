@@ -1,3 +1,12 @@
+**2026-12-17 15:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 21h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 13:12, not re-alerted this check-in. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 13:12 (2h before); the two uncommitted files are not this run's; no other session; no `tools/*.pause`.
+- Game: DevTools `127.0.0.1:9222` refused (15:12). Remote API `ctl-status` (15:12): `game_disconnected`, `connected: false`, daemon uptime 65101s. No `ctl-pull` or `ctl-push`. Run page `savedAt` 1797470732073 (18:25), unchanged.
+- Close log: last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog: last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 18h. Cause unchanged (`gave_up` in `tools/game_relaunch.py`; see the 01:12 entry). The relaunch rule is Ken's decision.
+- Not done: no launch, reload or quit of the game (left to Ken). No pace line (no save since 18:25). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 INSTALLED). No finish (no live state).
+- Alert: not re-sent; the 13:12 alert ("left to Ken") stands.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-17 13:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 19h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged. Ken alerted again 13:12 (`notify.py` sent). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 11:12 (2h before); the two uncommitted files (`rehearse.py` 10:42, `acceleration-survey-2026-12-16.md` 08:41) are older than 15 minutes and not this run's; no other session; no `tools/*.pause`.

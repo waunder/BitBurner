@@ -1,3 +1,7 @@
+**2026-12-16 21:12 MST (scheduled check-in, Haiku): BN9 run 1 NOT RUNNING: game closed; watchdog left the relaunch to Ken (3 relaunches today). Last save 18:25 (hacking 4592 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+Full entry: see the top entry of `STATE.md` (same time). Game closed; `notify.py` alert to Ken at 21:12; the watchdog did not run between about 18:25 and 21:06 (all LaunchAgents started 21:06:25).
+
 **2026-12-16 15:12 MST (scheduled check-in, Haiku): BN9 run 1 live again (game back since 14:12); study hashes switched ON live; installed 79, no alarms; World Daemon not ready (hacking 4503 of 6000); next finish stays BitNode 13.**
 
 Full entry: see the top entry of `STATE.md` (same time). Study switch: `hacknet_config.json` pushed with `ctl-push` (`{"studyHashes": true, "studyMaxLevel": 20}`); `hacknet_manager.js` restarted; read-back 15:14 shows `study` on, level 1 bought, sales paused. ZB switch not done (a repo profile change, and a daemon sync would revert a live push).

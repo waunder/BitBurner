@@ -1,3 +1,5 @@
+**2026-12-17 07:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 12.8h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; no re-alert this check (03:12 alert stands). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13. Full entry: docs/check-log.md (same time).**
+
 **2026-12-17 05:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 10.8h); watchdog hold "left to Ken" (21:09) unchanged; Ken alerted at 03:12, not re-alerted this check-in. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 03:12 (2h before); the two uncommitted files are old (10:42, 08:41) and not this run's; no other session; no `tools/*.pause`.
@@ -607,4 +609,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-16 05:12 MST (scheduled check-in, Haiku): BN9 run 1 live, cycle 15 (installed 79, unchanged since 00:58); healthy; no alarms; World Daemon not ready (hacking 4057 of 6000, the only open gate); correction: the 03:12 rate of 421/h was wrong, the last 2h ran about 80/h (computed); next finish stays BitNode 13.** Full entry at the top of this file, and in `docs/check-log.md`. The rate correction is at the top of `docs/opportunities.md`.
+**2026-12-17 07:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 12.8h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; no re-alert this check (03:12 alert stands). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.** Full entry at the top of this file, and in `docs/check-log.md`.

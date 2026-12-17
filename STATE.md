@@ -1,3 +1,13 @@
+**2026-12-17 03:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 8.5h); watchdog hold "left to Ken" (21:09) unchanged; Ken alerted again 03:12. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 01:13 (2h before); the two uncommitted files are old; no other session; no `tools/*.pause`.
+- Game: DevTools `127.0.0.1:9222` refused (03:12). Remote API `ctl-status`: `game_disconnected`, `connected: false`, daemon uptime 21905s. No `ctl-pull`/`ctl-push`. Run page `savedAt` 1797470732073 (18:25), unchanged.
+- Close log (`runtime/game_closes.log`): last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog (`runtime/watchdog_mac.log`): last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 6h.
+- Not done: no launch, reload or quit of the game (Ken's, per the watchdog hold). The hold cause is unchanged: `tools/game_relaunch.py` `gave_up` persists within the closed episode, so the daily allowance does not return at midnight. Not changed here: the watchdog's relaunch rule is Ken's decision. No pace line (no save since 18:25). Run report not pushed (Remote API disconnected). Number review skipped. No finish (World Daemon not ready: no live state).
+- Alert: `tools/notify.py` sent 03:12:33 (game closed, left to Ken, start it from Steam).
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a computed hacking rate since 18:25.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-17 01:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 7h, not re-observed); the watchdog's relaunch hold ("left to Ken", 21:09) did not clear at midnight; Ken alerted 01:12 with the cause. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 23:12 (2h before); the two uncommitted files are old (10:42, 08:41) and not this run's; no other session; no `tools/*.pause`. `runtime/.checkin.lock` not used.

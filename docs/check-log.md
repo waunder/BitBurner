@@ -1,3 +1,9 @@
+**2026-12-16 23:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since between 18:25 and 21:06; watchdog left the relaunch to Ken (21:09; alerted 21:12, not re-alerted). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+Full entry: see the top entry of `STATE.md` (same time). DevTools refused, Remote API `game_disconnected`, no `relaunch:` line since 21:09 (about 2h of nothing), no pause file, no pace line (no save since 18:25).
+
+---
+
 **2026-12-16 21:12 MST (scheduled check-in, Haiku): BN9 run 1 NOT RUNNING: game closed; watchdog left the relaunch to Ken (3 relaunches today). Last save 18:25 (hacking 4592 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 Full entry: see the top entry of `STATE.md` (same time). Game closed; `notify.py` alert to Ken at 21:12; the watchdog did not run between about 18:25 and 21:06 (all LaunchAgents started 21:06:25).

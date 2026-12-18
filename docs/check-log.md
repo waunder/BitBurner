@@ -1,3 +1,13 @@
+**2026-12-18 05:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 10.5h, 12-17); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 05:12 (notify.py, sent). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 03:12 on 12-18 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.
+- Game: Remote API `ctl-status` (05:12): no connection this session (`last_response_at_ms` null), daemon uptime 115495s. No game process found by `pgrep`. DevTools `127.0.0.1:9222` and the run page `127.0.0.1:8790/api/state` could not be checked: the sandbox asked for approval on each `curl` and I did not work around it. Their last readings stand (run page `savedAt` 1797470732073 = 18:25). No `ctl-pull` or `ctl-push`.
+- Close log (`runtime/game_closes.log`): last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog (`runtime/watchdog_mac.log`): last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 32h. The relaunch rule and the hold are Ken's decision; not changed here.
+- Not done: no launch, reload or quit of the game (left to Ken). No pace line (no save since 18:25). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 on 12-16 INSTALLED; no pause file). No finish (no live state).
+- Alert: `tools/notify.py` sent 05:12:22 (game closed about 10.5h, left to Ken; start it from Steam or decide on the relaunch rule).
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a computed hacking rate since 18:25. If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-18 03:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 8.5h, 12-17); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 03:12 (notify.py, sent). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 23:12 on 12-17 (4h before); the two uncommitted files (rehearse.py, acceleration-survey-2026-12-16.md) are old and not this run's; no other session; no tools/*.pause.

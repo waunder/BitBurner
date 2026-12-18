@@ -1,3 +1,13 @@
+**2026-12-17 21:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 27h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 21:12 (`notify.py`, sent). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 19:12 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.
+- Game: Remote API `ctl-status` (21:12): `game_disconnected`, `connected: false`, daemon uptime 86699s, no connection this session. DevTools `127.0.0.1:9222` and the run page `127.0.0.1:8790/api/state` were not checked: the sandbox asked for approval on those `curl` calls, so their last readings stand (run page `savedAt` 1797470732073 = 18:25, DevTools refused at 19:12). No `ctl-pull` or `ctl-push`.
+- Close log (`runtime/game_closes.log`): last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog (`runtime/watchdog_mac.log`): last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 24h. The relaunch rule and the hold are Ken's decision; not changed here.
+- Not done: no launch, reload or quit of the game (left to Ken). No pace line (no save since 18:25). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 INSTALLED; no pause file). No finish (no live state).
+- Alert: `tools/notify.py` sent 21:12:34 (game closed about 27h, left to Ken; start it from Steam or decide on the relaunch rule).
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a computed hacking rate since 18:25. If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-17 19:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 22h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken re-alerted 19:12. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Game closed, DevTools refused, Remote API `game_disconnected` at 19:12; watchdog holds for Ken since 21:09 on 12-16. Ken alerted 19:12 (start the game from Steam, or decide the relaunch rule). Full entry: docs/check-log.md (same time).
@@ -639,4 +649,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-17 07:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 12.8h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; no re-alert this check (03:12 alert stands). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.** Full entry at the top of this file, and in `docs/check-log.md`.
+**2026-12-17 21:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 27h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 21:12 (`notify.py`, sent). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.** Full entry at the top of this file, and in `docs/check-log.md`.

@@ -1,3 +1,13 @@
+**2026-12-17 19:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 22h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken re-alerted 19:12 (`notify.py`, sent). Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 15:12 (4h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are not this run's; no other session; no `tools/*.pause`.
+- Game: DevTools `127.0.0.1:9222` refused (urllib, 19:12). Remote API `ctl-status` (19:12): `game_disconnected`, `connected: false`, daemon uptime 79504s, no connection this session. No `ctl-pull` or `ctl-push`. Run page `127.0.0.1:8790/api/state` answers with `savedAt` 1797470732073 (18:25), unchanged.
+- Close log (`runtime/game_closes.log`): last entry 21:08:46 "LEFT TO KEN: relaunch limit reached". Watchdog (`runtime/watchdog_mac.log`): last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 10h. The relaunch rule and the hold are Ken's decision; not changed here.
+- Not done: no launch, reload or quit of the game (left to Ken). No pace line (no save since 18:25). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 INSTALLED; no pause file). No finish (no live state).
+- Alert: `tools/notify.py` sent 19:12:35 (game closed about 22h, left to Ken; start it from Steam or decide on the relaunch rule).
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a computed hacking rate since 18:25. If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-17 15:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since the 18:25 save (about 21h); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 13:12, not re-alerted this check-in. Last save 18:25 (hacking 4593 of 6000); installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 13:12 (2h before); the two uncommitted files are not this run's; no other session; no `tools/*.pause`.

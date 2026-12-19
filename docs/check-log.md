@@ -1,3 +1,11 @@
+**2026-12-19 01:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since 21:07 on 12-16 (about 55h); last save 18:25 on 12-16. The watchdog hold is stuck: its relaunch-limit episode from 12-16 never clears (`tools/game_relaunch.py` keeps `gave_up` until the game is seen back), so it will not relaunch after the daily count reset. Ken alerted 01:12 (notify.py sent). Installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 23:13 on 12-18; the two uncommitted files are from 12-16; no other session; no `tools/*.pause`.
+- Game: `pgrep -fl Bitburner` finds no game process. Remote API `ctl-status` (01:12): `game_disconnected`. DevTools and the run page were not queried (sandbox approval prompt). Last run-page reading stands (`savedAt` 18:25 on 12-16).
+- Close log and watchdog: last `LEFT TO KEN: relaunch limit reached` at 21:08:46 on 12-16; last `relaunch:` line 21:09:17 `HOLD left to Ken`. The limit and hold are Ken's rule; not changed here.
+- Not done: no launch, reload or quit of the game; no pace line (no save since 18:25); no run report push; no install (no pause file); no finish (no live state).
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-18 23:13 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since about 21:07 on 12-16 (about 50h); last save 18:25 on 12-16; watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alert NOT sent this run (notify.py and the remote/DevTools probes were blocked by the sandbox approval prompt, not worked around); the 21:12 alert stands. No install or finish; next finish stays BitNode 13.**
 
 Full entry: STATE.md (same time). Game closed; the watchdog holds for Ken; no pace line (no save since 18:25); no install or finish. Remote API `ctl-status`, DevTools `9222` and `notify.py` each needed sandbox approval and were not run; `pgrep` shows no game process. Watchdog and close logs re-read: nothing new since 21:09 on 12-16.

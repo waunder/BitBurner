@@ -155,6 +155,8 @@ def decide(obs, state, now_s):
     ep["confirmed"] = True
     if ep.get("relaunched_s") and now_s - ep["relaunched_s"] < WINDOW_S:
         return "wait", "relaunched; waiting for the Remote API", state
+    if ep.get("gave_up") and not same_day(ep.get("gave_up_s", 0), now_s):
+        ep.pop("gave_up", None)  # a new day: the three-per-day count starts again (2026-12-19 fix)
     if ep.get("gave_up"):
         state["quiet_until_s"] = 0
         return "hold", "left to Ken (relaunch limit reached)", state
@@ -172,6 +174,7 @@ def decide(obs, state, now_s):
     today = [t for t in state["relaunches"] if same_day(t, now_s)]
     if len(today) >= DAILY_MAX:
         ep["gave_up"] = True
+        ep["gave_up_s"] = now_s
         state["quiet_until_s"] = 0
         return "give_up", f"game {how}; {len(today)} relaunches today already, leaving it to Ken", state
     if state["relaunches"] and now_s - state["relaunches"][-1] < GAP_S:

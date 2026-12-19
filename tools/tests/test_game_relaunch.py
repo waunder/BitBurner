@@ -132,6 +132,20 @@ class Decide(unittest.TestCase):
         yesterday = {"relaunches": [NOW - 86400 - 3600 * k for k in range(3)]}
         self.assertEqual(confirmed(state=yesterday)[0], "relaunch")
 
+    def test_give_up_clears_on_a_new_day(self):
+        # Dec 16 episode: gave up, the game never came back, so the hold must lift the next day
+        state = {"relaunches": [NOW - 7200, NOW - 5400, NOW - 3600]}
+        _, _, state = confirmed(state=state)
+        self.assertEqual(run(obs(), state, NOW + 200)[0], "hold")
+        tomorrow = NOW + 86400
+        self.assertEqual(confirmed(state=state, at=tomorrow)[0], "relaunch")
+        # a legacy episode (no gave_up_s, from before this fix) also lifts
+        legacy = {"relaunches": state["relaunches"], "episode": {"first_s": NOW, "how": "closed",
+                                                                 "attempts": 3, "gave_up": True}}
+        self.assertEqual(confirmed(state=legacy, at=tomorrow)[0], "relaunch")
+        # same day: still held
+        self.assertEqual(run(obs(), state, NOW + 3000)[0], "hold")
+
     def test_close_line(self):
         line = G.close_line({"first_s": NOW, "last_ok_s": NOW - 40, "how": "closed", "attempts": 1,
                              "first_relaunch_s": NOW + 60}, "back")

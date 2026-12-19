@@ -3789,7 +3789,9 @@ Run from the watchdog loop every 30 s; no service of its own.
   Steam's launch option `--remote-debugging-port=9222` comes with it. If Steam is not running, `open -a Steam` first.
 - **Holds:** `tools/watchdog.pause`; `finish_node.py`, a `rehearse.py`/`harness.py`, or a copy (any other DevTools
   port, headless Chrome) running; an auto install in the last 15 min. At most one relaunch per 30 min and 3 per
-  day; then Ken gets one line and it is his. A copy is never relaunched, stopped or contacted.
+  day; then Ken gets one line and it is his. The give-up lasts only to the end of that day: the next day the count
+  starts again (2026-12-19 fix; before, the hold outlived midnight and the game stayed closed about 62h). A copy is
+  never relaunched, stopped or contacted.
 - **After:** back 2 min (resync done), residents on `RESTART_STALE` (maintenance_steward, stock_pre4s,
   metrics_logger, augmentation_readiness unless `--once`) whose import closure changed in the repo after the
   last good pass are restarted with their own args (`game_terminal.py --port 9222`, kill then run). Other stale

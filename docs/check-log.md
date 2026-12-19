@@ -1,3 +1,13 @@
+**2026-12-19 03:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since 21:07 on 12-16 (about 54h); last save 18:25 on 12-16. The watchdog relaunch hold is still "left to Ken" (21:09 on 12-16), unchanged. Ken alerted 03:12 (`notify.py`, sent). Installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 01:12 on 12-19 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/*.pause`.
+- Game: `pgrep -fl Bitburner` finds no game process. Remote API `ctl-status` (03:12): `game_disconnected`, `connected: false`, `connection_count` 0, daemon uptime 194699s. DevTools `127.0.0.1:9222/json/version` needs sandbox approval and was not queried; the run page was not queried either. Last run-page reading stands (`savedAt` 1797470732073 = 18:25 on 12-16). No `ctl-pull` or `ctl-push`.
+- Close log (`runtime/game_closes.log`): last entry 21:08:46 on 12-16 "LEFT TO KEN: relaunch limit reached" (closed, detected 21:07 on 12-16). Watchdog (`runtime/watchdog_mac.log`): last `relaunch:` line 21:09:17 on 12-16 `HOLD left to Ken (relaunch limit reached)`; nothing since. The relaunch limit and the hold are Ken's decision; not changed here.
+- Pace: `pace.py --record` not run (no save since 18:25 on 12-16; no fresh state). No gate line from live state.
+- Not done: no launch, reload or quit of the game (left to Ken). Run report not pushed (Remote API disconnected). Number review skipped. No install (last `autoinstall:` line 00:59 on 12-16 INSTALLED; no pause file). No finish (no live state).
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a computed hacking rate since 18:25. If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-19 01:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since 21:07 on 12-16 (about 55h); last save 18:25 on 12-16. The watchdog hold is stuck: its relaunch-limit episode from 12-16 never clears (`tools/game_relaunch.py` keeps `gave_up` until the game is seen back), so it will not relaunch after the daily count reset. Ken alerted 01:12 (notify.py sent). Installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 23:13 on 12-18; the two uncommitted files are from 12-16; no other session; no `tools/*.pause`.

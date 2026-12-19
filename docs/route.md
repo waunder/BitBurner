@@ -15,8 +15,10 @@ Owned 2026-11-22: SF 1.2, 2.1, 4.3, 5.3, 6.1, 10.3, 12.1, 15.1. Never finished: 
 | 7 | 9 | 1 | no cloud servers, hacking income 10%, exp 5% | Hacknet servers |
 | 8 | 13 | 1 | hardest: hacking level 25%, exp 10%, gang softcap 0.3 | Stanek's Gift |
 
-**Next finish: BitNode 13** (BN9 run 1 is live, its only run; then BitNode 13: profiles/bn13 lists it since 2026-12-12
-21:26, so `finish_node.py --next 13` may finish BN9 into it when BN9's World Daemon is ready). Check-ins read this line when the World Daemon is ready and update it after each finish.
+**Next finish: none yet.** BitNode 13 run 1 is live (entered 13:14 MST on 2026-12-19 by `finish_node.py --next 13`, its
+only run in the table). The table has no row after 13, so there is no next node: a check-in that reads this line
+with no node in it alerts Ken and stops (finish-procedure step 1). Ken to choose the route after BitNode 13.
+Check-ins read this line when the World Daemon is ready and update it after each finish.
 
 10 runs from here, counting the current one. Revisit after each; give Ken the reason with any change.
 
@@ -27,6 +29,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-19 13:15 (check-in, finish): BN9 run 1 finished into BitNode 13 (World Daemon; The Red Pill installed, hacking 6107 of 6000 at preflight, graft idle). Source-File 9.1 granted; entered BitNode 13 run 1 at 13:14:57, run stamp 1797711255422. Backup `saves/pre-finish-bn9-20261219-131410.json.gz` (validated) and profile switch backup `saves/pre-switch-bn13-20261219-131459.json.gz`. Install approval for node 13 run 1 added (`tools/install_approvals.json`). Residents running at 13:15:54 (`capital_bootstrap.js`, `crime_start.js`, `hacking/crawler.js`, `mcp_supervisor.js`, `money.js`, `run_report.js`). Next finish: none (see above).
 - 2026-12-16 23:12 (check-in): BN9 run 1 still closed (watchdog holds at the relaunch limit since 21:09, left to Ken, alerted 21:12); last save 18:25, hacking 4593 of 6000, installed 79. No install, no finish. Next finish stays BitNode 13.
 - 2026-12-16 21:12 (check-in): BN9 run 1 NOT RUNNING: the game closed (last save 18:25, hacking 4592 of 6000, installed 79); watchdog relaunch limit reached, left to Ken (alerted 21:12). No install, no finish. Next finish stays BitNode 13.
 - 2026-12-16 05:12 (check-in): BN9 run 1 healthy, installed 79 (no install since 00:58). World Daemon not ready (hacking 4057 of 6000; 163 since 03:12, about 80/h over 2h, computed; the 421/h of the 03:12 line was a post-install catch-up window, corrected). Next finish stays BitNode 13.

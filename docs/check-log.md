@@ -1,3 +1,13 @@
+**2026-12-19 13:15 MST (scheduled check-in, Haiku): BN9 FINISHED into BITNODE 13, RUN 1 LIVE.** Source-File 9.1 granted; entered 13:14:57 by `tools/finish_node.py --next 13 --go`. Preflight 13:13:15 passed (The Red Pill installed, hacking 6107 of 6000, no graft). Ken alerted before (13:13:22). Next finish: none (route table has no row after 13).
+
+- Did not stand aside: last commit 11:15 on 12-19 (2h before); the two uncommitted files are from 12-16 and not this run's; no other session; no `tools/*.pause`.
+- Finish: backup `saves/pre-finish-bn9-20261219-131410.json.gz` (decoded: BitNode 9, run stamp 1797110977710, ready by worldDaemon); `finish_node.js 13` typed 13:14:19; DONE 13:14:57 (Source-File 9.1, run stamp 1797711255422); profile switch to bn13 at 13:15:00 (backup `saves/pre-switch-bn13-20261219-131459.json.gz`, validated); `run startup.js` typed 13:15:04; residents running 13:15:54 (`capital_bootstrap.js`, `crime_start.js`, `hacking/crawler.js`, `mcp_supervisor.js`, `money.js`, `run_report.js`). Source: `runtime/finish-9-to-13-20261219-1313.log`, `runtime/finish_node.log`.
+- Verification gap: the run page (`127.0.0.1:8790/api/state`) and DevTools `127.0.0.1:9222` were not queried after the finish (sandbox approval prompts blocked both). `ctl-status` connected at 13:13. So "no alarms" is not verified.
+- Pace: `tools/pace.py --record` ran after `ctl-pull`: count 79/30, hacking 6107/2500, net worth $188t; no BN13 Gate line yet (no autosave of this run to read).
+- Install: none this check. `autoinstall:` 11:24 "HOLD verdict install, but The Red Pill is installed: the next step is the finish". Approval for node 13 run 1 added to `tools/install_approvals.json` by the finish tool, quoting the handover.
+- Next check-in: `ctl-pull`, the run page (node 13, alarms), the save age, and the residents; the first BN13 pace line once an autosave of this run exists.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-19 11:14 MST (scheduled check-in, Haiku): BN9 run 1 BACK: the game was closed from 21:07 on 12-16 (about 62h). Cause: the relaunch give-up never cleared at midnight, so the watchdog held "left to Ken" for days. Fixed in `tools/game_relaunch.py` (the hold clears on a new day; 21 tests pass; the watchdog restarted at 11:13:13). It relaunched the game at 11:13:43, and the game was back at 11:14:13 (watchdog log). Installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 03:12 on 12-19 (8h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/*.pause`.

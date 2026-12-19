@@ -1,3 +1,13 @@
+**2026-12-18 23:13 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since about 21:07 on 12-16 (about 50h); last save 18:25 on 12-16; watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alert NOT sent this run (sandbox approval blocked notify.py); the 21:12 alert stands. Installed 79; no install or finish; next finish stays BitNode 13.**
+
+- Did not stand aside: last commit 21:13 on 12-18 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/*.pause`.
+- Game: `pgrep` shows no Bitburner game process (watchdog, run page, auto-install, Remote API daemon only). DevTools `127.0.0.1:9222`, `bb_remote.py ctl-status`, the run page and `tools/notify.py` each asked for sandbox approval and were not run; I did not work around the prompt. Last run-page reading stands (`savedAt` 1797470732073 = 18:25 on 12-16). No `ctl-pull` or `ctl-push`.
+- Close log and watchdog (`runtime/game_closes.log`, `runtime/watchdog_mac.log`): last entry 21:08:46 on 12-16 "LEFT TO KEN: relaunch limit reached"; last `relaunch:` line 21:09:17 `HOLD left to Ken`; nothing since, about 50h. The relaunch rule and the hold are Ken's decision; not changed here.
+- Not done: no launch, reload or quit of the game (left to Ken). No pace line (no save since 18:25). Run report not pushed. Number review skipped. No install (last `autoinstall:` line 00:59 on 12-16 INSTALLED; no pause file). No finish (no live state).
+- Alert: not sent this run (approval prompt). The 21:12 alert ("left to Ken") is about 2h old and nothing has changed since. Ken needs to start the game from Steam, or decide on the relaunch hold.
+- Next check-in: if the game is back, `ctl-pull`, check the run page and the `relaunch:` lines, then record the pace and a computed hacking rate since 18:25. If still closed, report again.
+- Model: Haiku. Attribution: Haiku 5.5.
+
 **2026-12-18 21:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since about 21:07 on 12-16 (about 48h); last save 18:25 on 12-16 (about 51h ago); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 21:12 (notify.py, sent). Hour counts in the earlier 12-17 and 12-18 entries were measured from the wrong point and were about 24h short; corrected here. Installed 79; no install or finish; next finish stays BitNode 13.**
 
 - Did not stand aside: last commit 19:12 on 12-18 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/autoinstall.pause`.

@@ -1,3 +1,7 @@
+**2026-12-18 23:13 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since about 21:07 on 12-16 (about 50h); last save 18:25 on 12-16; watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alert NOT sent this run (notify.py and the remote/DevTools probes were blocked by the sandbox approval prompt, not worked around); the 21:12 alert stands. No install or finish; next finish stays BitNode 13.**
+
+Full entry: STATE.md (same time). Game closed; the watchdog holds for Ken; no pace line (no save since 18:25); no install or finish. Remote API `ctl-status`, DevTools `9222` and `notify.py` each needed sandbox approval and were not run; `pgrep` shows no game process. Watchdog and close logs re-read: nothing new since 21:09 on 12-16.
+
 **2026-12-18 21:12 MST (scheduled check-in, Haiku): BN9 run 1 STILL NOT RUNNING: game closed since about 21:07 on 12-16 (about 48h); last save 18:25 on 12-16 (about 51h ago); watchdog hold "left to Ken" (21:09 on 12-16) unchanged; Ken alerted 21:12 (notify.py, sent). Earlier entries' hour counts were about 24h short; corrected. No install or finish; next finish stays BitNode 13.**
 
 Full entry: STATE.md (same time). Game closed; the watchdog holds for Ken; no pace line (no save since 18:25); no install or finish. Remote API disconnected, no game process; DevTools and run page not queried (sandbox approval for curl).

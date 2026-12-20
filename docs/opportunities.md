@@ -4,6 +4,13 @@ Running list kept by Claude on its own initiative (Ken, 2026-11-16: "exercise in
 for flaws and opportunities"). Newest first. Each entry: finding, evidence, expected gain, status.
 The 2-hourly check reviews this once per cycle (first run after an install).
 
+
+## 2026-12-20 01:12 check-in: tactics review after the BN13 install
+
+Finding: the 00:40 auto install took the BN13 installed count 2 -> 5 and the hacking multiplier 1.9 -> 2.07 (pace.py, computed); cash fell to about $2.4M from $42.2M (run page), the price of the three augmentations.
+
+Opportunity: none new this check-in. Hacking (skill 48 of the 2500 target) is the stat that the BN13 target will be judged on; the gain per install is still one measurement. Measure next cycle: multiplier and cash after the next `install` verdict; set a target in `profiles/bn13/pace.json` once two installs are measured. Status: open.
+
 ## 2026-12-16 05:12 check-in: hacking-rate correction, BN9 run 1 cycle 15
 
 Finding: the 03:12 rate (421/h) was a window that started at the post-install catch-up (01:10), so it overstated the steady rate. Measured from `runtime/metrics_log.txt`: about 150/h (02:50-03:10), 84/h (03:10-04:10), 79/h (04:10-05:10), all computed. The rate is falling as the level cost rises, so hacking is now the long pole for the World Daemon (the only open gate; Red Pill owned). The "about 08:10" ETA from 03:12 is withdrawn. At 79/h the 1943 levels still needed are about 25h (about 12-17 05:45 if the rate held; later as it falls).

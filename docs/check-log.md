@@ -1,3 +1,15 @@
+**2026-12-20 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; no install since 00:40 (installed 5); advisor WAIT (2.0h for NutriGen Implant at 1k rep/h, its own reading, computed); no finish (none in the route).**
+
+- Remote API: `ctl-status` connected (`connection_count` 2); `ctl-pull` 07:12, 1 file, no failures. Run samples fresh: 07:10:22 and 07:12 (`runtime/run_page_samples.jsonl`).
+- Game: no close, no relaunch since 11:16 on 12-19 (`runtime/game_closes.log`, `runtime/watchdog_mac.log`). Run page `127.0.0.1:8790/api/state` and DevTools `127.0.0.1:9222` denied by the sandbox (approval needed; not worked around). Alarms and residents unverified this check.
+- Install: last `autoinstall:` 00:42:23 (INSTALLED 2 -> 5 at 00:40). Advisor `wait`; no `tools/*.pause`. Queued: The W1ngs of Icarus. Install plan (for an `install` verdict): Cranial Signal Processors - Gen I, S.N.A, ADR-V1 Pheromone Gene, LuminCloaking-V1 Skin Implant, Wired Reflexes, $229.6M.
+- Money and hacking (samples): money $503.6M at 07:12 (155.8M at 05:12); hacking 161 at 07:12 (143 at 05:12), about 9/h over 2h (computed; 13/h over 03:04-05:12). Karma about -54,978. Net worth $375M of $100B (pace).
+- Pace (`tools/pace.py --record`): count 5/30 (unchanged); hacking 160/2500 at multiplier 2.2 (hacking_exp 2.31); no target in `profiles/bn13/pace.json`, ETA unknown. Per-install gain +0.242 (x1.12) over one install at 11.4h (computed; one cycle). No ALERT lines.
+- Tactics review: not due (01:12 review; the next install starts the next cycle). Number review: skipped (time).
+- Run report pushed (`ctl-push run_report.json`; ts 1797775970183; "BN13 run 1: live, advisor wait, healthy").
+- Not done: no launch, reload or quit; no finish; no install; no code change; no alert (nothing for Ken to act on now).
+- Model: Haiku 5.5.
+
 **2026-12-20 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; no install since 00:40 (installed 5); advisor WAIT (its own reading: 2.8h for the gang aug Augmented Targeting I at 1k rep/h, computed); the advisor's candidate has moved from S.N.A to Speech Enhancement; no finish (none in the route).** Remote API connected (`ctl-status`, `connection_count` 2, `ctl-pull` at 05:12:14: 31 files, no failures). Last run-page sample 05:12:22 (`runtime/run_page_samples.jsonl`): money $155.8M, hacking skill 143, karma about -54,600, installed 5. Advisor (ts 05:11:55, `runtime/augmentation_readiness.json`): verdict `wait`; queued: The W1ngs of Icarus (bought, not installed); install plan (used when it reads `install`): S.N.A, ADR-V1 Pheromone Gene, LuminCloaking-V1 Skin Implant, Wired Reflexes, $90.3M. No `tools/*.pause`. Next finish: NONE (route.md "Next finish"; Ken chooses the route after BN13).
 
 - Did not stand aside: last commit 03:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session.

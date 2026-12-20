@@ -1,3 +1,15 @@
+**2026-12-20 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; money $1.29B (up from $155.8M at 05:12); installed 5 (no install since 00:42); advisor WAIT for the gang aug NutriGen Implant (about 4 min, computed); no finish (none in the route).**
+
+- Did not stand aside: last commit 07:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16; no other session; no `tools/*.pause` (glob found none).
+- Remote API: `ctl-status` 09:12:13 `connected: true`, `connection_count` 2, last connect 23:03 on 12-19, last disconnect 18:45 on 12-19 (code 1001). No disconnect since. `ctl-pull` pulled 31 files, no failures. `ctl-push /run_report.json` ok.
+- Game: connected, so the game is running. No relaunch in `runtime/watchdog_mac.log` since 11:16 on 12-19. The run page `127.0.0.1:8790` and DevTools `127.0.0.1:9222` were denied by the sandbox (curl approval) and not worked around, so alarms and residents are unverified this check.
+- Money and hacking from `runtime/run_page_samples.jsonl` (last sample 09:10:22): money $1.29B, hacking skill 174, karma -55,290, installed 5. Cumulative since the 00:40 install (samples): hacking earned $13.2B, darknet $1.45B; servers spent $13.3B (flat in the last hour, computed from the sample pair 09:07 and 09:10).
+- Install: last `autoinstall:` line 00:42 (INSTALLED, resetAt 1797711255422 -> 1797752412308). Advisor (`runtime/augmentation_readiness.json`, ts 09:09:50): verdict `wait`, "wait 4m for gang aug NutriGen Implant at 1k rep/h". The settling batch has been held since about 08:19 (computed). Install plan when it reads `install`: Nanofiber Weave, Cranial Signal Processors - Gen I, S.N.A, ADR-V1 Pheromone Gene, Augmented Targeting I, LuminCloaking-V1, Wired Reflexes, about $747M. No install by hand (the auto path is not down).
+- Pace (`tools/pace.py --record`): count 5/30 (unchanged since 00:42); hacking 174 of 2500 at multiplier 2.22 (hacking_exp 2.32); per-install gain +0.257 (x1.13) over one install at 11.4h each (computed); no target in `profiles/bn13/pace.json`, so ETA unknown. Net worth $1.2b of $100b, ETA unknown. ALERT printed: "augmentation count no progress in 6h (5 -> 5)"; sent to Ken with notify.py at 09:12:35.
+- Tactics review: not due (the one after the 00:42 install was written at 01:12). Open question for the next install: the advisor keeps choosing gang augs with small rep gaps and waits on them, so the install gap is the gang wait, not cash. Measure at the next install: the hours of wait before it.
+- Not done: no launch, reload or quit of the game; no finish (none in the route); no number review (time); no code change; no install.
+- Model: Haiku 5.5.
+
 **2026-12-20 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; no install since 00:40 (installed 5); advisor WAIT (2.0h for NutriGen Implant at 1k rep/h, its own reading, computed); no finish (none in the route).**
 
 - Remote API: `ctl-status` connected (`connection_count` 2); `ctl-pull` 07:12, 1 file, no failures. Run samples fresh: 07:10:22 and 07:12 (`runtime/run_page_samples.jsonl`).

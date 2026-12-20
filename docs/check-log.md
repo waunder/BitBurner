@@ -1,3 +1,5 @@
+**2026-12-20 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; the 12:17 AUTO INSTALL FAILED ON HOME RAM AGAIN (installed 5, nothing bought); advisor WAIT 2.6h for Power Recirculation Core (ends about 15:44, computed); no finish (none in the route); Ken alerted 13:12.** Remote API connected (`ctl-status` 13:12); `ctl-pull` and run report push ok. Full entry in STATE.md (13:12 entry). Model: Haiku 5.5.
+
 **2026-12-20 11:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; the 10:01 AUTO INSTALL FAILED on home RAM and nothing was installed (installed 5); advisor WAIT (gang aug HemoRecirculator, about 1.5h, computed); no finish (none in the route); Ken alerted 11:13 (pace ALERT: no augmentation progress in 6h).**
 
 - Did not stand aside: last commit 09:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16; no other session; no `tools/*.pause`.

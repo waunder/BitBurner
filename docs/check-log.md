@@ -1,3 +1,12 @@
+**2026-12-20 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; no install since 00:40 (installed 5); advisor WAIT for the gang cycle minimum (about 1.5h, computed; earliest about 04:40 MST).** Remote API connected (`ctl-status` 03:12:15, `connection_count` 2, `ctl-pull` 31 files ok). Last run-page-equivalent sample 03:10:22: money $41.4M, hacking skill 118, karma -54,331, installed 5. Advisor `wait` (ts 03:09:29): candidate Social Negotiation Assistant (S.N.A), rep 5,898 of 6,250, cash ready. Next finish: NONE (route.md "Next finish"; Ken chooses the route after BN13).
+
+- Game: running and connected; no close or relaunch since 11:16 on 12-19. Run page and DevTools `curl` need sandbox approval in this session, not run; alarms unverified. Run report pushed (ok).
+- Pace (`tools/pace.py --record`): count 5/30; hacking 118 of 2500 at multiplier 2.15 (2.07 at 01:12, computed); net worth $47.2M of $100b, ETA unknown (no target in `profiles/bn13/pace.json`). No ALERT lines.
+- Spend (computed, 02:48 to 03:10): servers +247.8M against darknet+hacking income +231M, so money is flat ($28M-$47M swings). Source of the server spend not confirmed; re-measure after the next install.
+- Stanek's Gift - Awakening rep 126,107 of 1M; Genesis owned. Tactics review not due (written 01:12).
+- Not done: no launch, reload or quit; no finish; no install (gang minimum wait); no number review; no code change; no alert.
+- Model: Haiku 5.5.
+
 **2026-12-20 01:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; AUTO INSTALL at 00:40 took installed 2 -> 5 (3 augmentations, backup ok, confirmed 00:42).** Remote API connected (`ctl-status`, `connection_count` 2, last connect 23:03). Money $2.4M (last run-page-equivalent sample 01:10 in `runtime/run_page_samples.jsonl`; $42.2M at 23:10, before the install and its spending), hacking skill 48, karma -49,571, installed 5 (BN13 count). Advisor verdict `build`, ts 01:11 (`runtime/augmentation_readiness.json`): nothing to install; next ADR-V1 Pheromone Gene in 4m (computed). Next finish: NONE (route.md "Next finish"; Ken chooses the route after BN13).
 
 - Did not stand aside: last commit 23:13 on 12-19 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/autoinstall.pause`.

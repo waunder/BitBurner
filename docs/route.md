@@ -29,6 +29,7 @@ separate game. It never replaces, deletes or overwrites this save (the handover 
 
 ## Progress
 
+- 2026-12-21 05:12 (check-in): BN13 run 1 healthy, installed 30 (hand install 03:13). Install RAM blocker (auto path fails while the charger holds home RAM): build request filed `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh`. Next finish stays none (BN13 run 1 is the only row).
 - 2026-12-19 13:15 (check-in, finish): BN9 run 1 finished into BitNode 13 (World Daemon; The Red Pill installed, hacking 6107 of 6000 at preflight, graft idle). Source-File 9.1 granted; entered BitNode 13 run 1 at 13:14:57, run stamp 1797711255422. Backup `saves/pre-finish-bn9-20261219-131410.json.gz` (validated) and profile switch backup `saves/pre-switch-bn13-20261219-131459.json.gz`. Install approval for node 13 run 1 added (`tools/install_approvals.json`). Residents running at 13:15:54 (`capital_bootstrap.js`, `crime_start.js`, `hacking/crawler.js`, `mcp_supervisor.js`, `money.js`, `run_report.js`). Next finish: none (see above).
 - 2026-12-16 23:12 (check-in): BN9 run 1 still closed (watchdog holds at the relaunch limit since 21:09, left to Ken, alerted 21:12); last save 18:25, hacking 4593 of 6000, installed 79. No install, no finish. Next finish stays BitNode 13.
 - 2026-12-16 21:12 (check-in): BN9 run 1 NOT RUNNING: the game closed (last save 18:25, hacking 4592 of 6000, installed 79); watchdog relaunch limit reached, left to Ken (alerted 21:12). No install, no finish. Next finish stays BitNode 13.

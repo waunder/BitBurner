@@ -1,3 +1,17 @@
+**2026-12-20 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 7 (a graft finished about 15:52, no install reset); advisor WAIT 2.1h for Stanek's Gift - Awakening; no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 15:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/*.pause`.
+- Game: `ctl-status` 17:12:13 `connected: true`, `connection_count` 2, last connect 23:03 on 12-19, last disconnect 18:45 on 12-19 (code 1001). `ctl-pull` ok (31 files). `ctl-push /run_report.json` ok (ts 1797811954000; the first push had a wrong cash figure, corrected by a second push). Watchdog: no close and no relaunch since 11:16 on 12-19 (`runtime/game_closes.log`, `runtime/watchdog_mac.log`). The run page `127.0.0.1:8790/api/state` and DevTools `127.0.0.1:9222` were denied by the sandbox again (approval needed; not worked around), so alarms and residents are unverified this run.
+- Install: last `autoinstall:` line 14:41:30 (WAIT verdict install, confirming, 0s of 300s); nothing since, so no install and no FAILED line. No pause file. Advisor (`runtime/augmentation_readiness.json`, ts 17:11:46): verdict `wait`, "wait 2.1h for Stanek's Gift - Awakening: +9.4%/h beats the cycle's +4.4%/h" (computed by the advisor). One queued: The W1ngs of Icarus. No install by hand.
+- Installed count 7 (run sample 17:10, `runtime/run_page_samples.jsonl`): 6 to 7 with `resetAt` unchanged at 1797752412308 (00:40 on 12-20), so a graft, not an install. The graft log (`runtime/graft_status.json`, `lastFinishedAt` about 15:52) matches The Black Hand finishing.
+- Money: readiness file $9.83B at 17:11; the run sample at 17:10 says $16.46B. The two differ by $6.6B with no reconciliation found, so I treat neither as settled. Earlier: $10.56B at 15:11 (readiness file).
+- Pace (`tools/pace.py --record`): no endgame block for BN13; count 7/30 (+1, the graft); hacking 226 of 2500 at multiplier 2.38 (hacking_exp 2.27), no target in `profiles/bn13/pace.json`, so ETA unknown; net worth $13.5b of $100b, ETA unknown. Gate: hacking multiplier 2.38, +0.424 per install (x1.22) over one install at 11.4h each (computed by pace.py; one install only). No `ALERT:` lines.
+- Tactics review: not due (written 01:12 on 12-20; no install since, so no new cycle).
+- Route: "Next finish" is still none (BN13 is the only run row; Ken chooses the route after BN13).
+- Not done: no launch, reload or quit of the game; no install (verdict WAIT); no finish; no code change; no number review (time); no alert (nothing Ken must act on); no run page or DevTools read (sandbox approval).
+- Model: Haiku 5.5.
+
+
 **2026-12-20 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 6 (a graft at 14:20, no install reset); advisor WAIT 4.0h for Stanek's Gift - Awakening; no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 13:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/autoinstall.pause` or `tools/watchdog.pause`.

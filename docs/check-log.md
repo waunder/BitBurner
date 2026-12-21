@@ -1,3 +1,18 @@
+**2026-12-20 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 8 (a graft finished 18:19, no install reset); advisor WAIT 5m for Stanek's Gift - Awakening; no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 17:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/*.pause`.
+- Game: `ctl-status` 19:12:19 `connected: true`, `connection_count` 2, last connect 23:03 on 12-19, last disconnect 18:45 on 12-19 (code 1001). `ctl-pull` ok (31 files, `failed` and `missing` empty). `ctl-push /run_report.json runtime/run_report.json` ok. Watchdog: no close and no relaunch since 11:16 on 12-19 (`runtime/game_closes.log`, `runtime/watchdog_mac.log`; last watchdog line 13:15 on 12-19, a WAIT). The run page `127.0.0.1:8790/api/state` and DevTools `127.0.0.1:9222` were denied by the sandbox again (approval needed; not worked around), so alarms and residents are unverified this run. `runtime/notify.log` shows no new alarm since "An install failed" cleared at 14:27.
+- Install: last `autoinstall:` line 14:41:30 (WAIT verdict install, confirming); auto install (pid 1618, LaunchAgent) is running. Advisor (`runtime/augmentation_readiness.json`, ts 19:12:14): verdict `wait`, "wait 5m for Stanek's Gift - Awakening" (rep 990k of 1M, computed as 5,199 rep at 58.5k/h). The install will follow when the verdict reads `install`. No pause file. No install by hand.
+- Installed count 8 (`runtime/graft_status.json`: `lastFinishedAt` 18:19, `lastStartedAt` 17:19; `runtime/run_page_samples.jsonl` 19:10 shows 8): 7 to 8 with `resetAt` unchanged at 1797752412308 (00:40 on 12-20), so a graft, not an install.
+- Money: readiness file $26.5B at 19:12; run sample at 19:10 says $24.5B. The two differ by $2.0B with no reconciliation found (same kind of gap as 17:12). Neither is treated as settled.
+- Pace (`tools/pace.py --record`): no endgame block for BN13; count 8/30 (+1, the graft); hacking 264 of 2500 at multiplier 2.69 (hacking_exp 2.45; was 2.38 at 17:12, +0.31 in 2h, which includes the graft, computed), no target in `profiles/bn13/pace.json`, so ETA unknown; net worth $27.6b of $100b (was $13.5b at 17:12), ETA unknown. Gate: hacking multiplier 2.69, +0.735 per install (x1.37) over one install at 11.4h each (computed by pace.py; one install only). No `ALERT:` lines.
+- Open risk (not changed): the 12:17 and 10:01 installs failed on home RAM (needs 54.65GB free). The next install is a batch of one (Stanek's Gift - Awakening, price 0); a RAM refusal would show as `autoinstall: FAILED` in the log. Watch at the next check-in.
+- Tactics review: not due (last install 00:42 on 12-20; no new cycle since).
+- Route: "Next finish" is still none (BN13 is the only run row; Ken chooses the route after BN13).
+- Not done: no launch, reload or quit of the game; no install (verdict WAIT); no finish; no code change; no number review (time); no alert (nothing Ken must act on); no run page or DevTools read (sandbox approval).
+- Model: Haiku 5.5.
+
+---
 **2026-12-20 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 7 (a graft finished about 15:52, no install reset); advisor WAIT 2.1h for Stanek's Gift - Awakening; no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 15:13 on 12-20 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) are from 12-16 and not this run's; no other session; no `tools/*.pause`.

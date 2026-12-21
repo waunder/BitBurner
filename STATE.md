@@ -1,3 +1,15 @@
+**2026-12-21 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 3h40m); the watchdog's relaunch limit was reached at 12:15 and the relaunch is Ken's; re-alerted 15:12; installed 33; no install, finish or launch by the agent.**
+
+- Did not stand aside: last commit 13:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no other session; no `tools/*.pause`.
+- Game: NOT RUNNING (`pgrep` shows only the watchdog, run page, Remote API daemon and auto-install processes). `ctl-status` 15:12:14 `connected: false`, `game_disconnected`, last disconnect 11:33 (code 1001); `last_full_pull_ok` 11:12 and last pull read 11:33 (both converted from the epoch fields, computed). `runtime/game_closes.log` and `watchdog_mac.log`: closed 11:32, relaunched 11:34 (closed again by 11:44), relaunched 12:04 (closed again by 12:14), "3 relaunches today already, leaving it to Ken" 12:14:38, HOLD 12:15:08. No later relaunch line. Cause of the closes not found from the logs (not investigated further this run).
+- DevTools `127.0.0.1:9222` and run page `127.0.0.1:8790`: not queried (sandbox asked for approval on the `curl` calls; not worked around). With the game closed they would show nothing new.
+- Install: `runtime/autoinstall_mac.log` last line 08:36 HOLD (expired at 09:53, no later line); no `tools/*.pause`. Verdict cannot advance while closed; no install.
+- Pace: not recorded this run (data stale since 11:31; the game is closed).
+- Route: "Next finish" still none (BN13 is the only run row). No finish.
+- Alert: sent to Ken 15:12 (`tools/notify.py`), one line, since the relaunch is his.
+- Not done: no launch, reload or quit of the game; no install; no finish; no code change; no number review; run report not pushed (ctl-push needs the game connected; the on-disk report still says "GAME CLOSED 11:32, left to Ken").
+- Model: Haiku 5.5.
+
 **2026-12-21 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 DOWN: THE GAME IS CLOSED since 11:32 and the watchdog left the relaunch to Ken (limit of 3 a day reached at 12:15; two relaunches at 11:34 and 12:04 each closed again); Ken alerted 13:12; installed 33; no install or finish possible while closed; no action by the agent.**
 
 - Did not stand aside: last commit 11:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.

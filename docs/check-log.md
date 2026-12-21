@@ -1,3 +1,9 @@
+**2026-12-21 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 DOWN: the game closed at 11:32; the watchdog relaunched it at 11:34 and 12:04 (each closed again) and left the rest to Ken at 12:15 (3 relaunches today, limit reached). Ken alerted 13:12. Installed 33; no install or finish possible while closed; no launch by the agent. Full entry in STATE.md.**
+
+- Last live reading 11:31:39 (`runtime/run_page_samples.jsonl`): money $270.5M, hacking 299, installed 33. Pace: hacking multiplier 4.13 (was 4.12 at 11:12), no endgame block, no ALERT lines.
+- Remote API disconnected (`ctl-status` 13:12, `game_disconnected`); `ctl-push` of the run report failed ("Not connected to Bitburner"); the run report on disk was updated.
+- Not done: no launch, reload or quit; no install; no finish; no code change; no number review; run page and DevTools not read (sandbox approval).
+
 **2026-12-21 11:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 33 (the 09:12 hand install holds); advisor WAIT (gang cycle minimum 2.0h more, about 13:12, computed); no finish (none in the route); run page and DevTools denied again, alarms unverified.**
 
 - Did not stand aside: last commit 09:14 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.

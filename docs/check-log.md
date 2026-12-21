@@ -1,3 +1,8 @@
+**2026-12-21 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE; INSTALLED BY HAND at 09:12:48 after the auto path failed on home RAM again (07:43 command 'requires 54.65GB', 07:53 FAILED, held to 09:53); installed 30 -> 33; no finish (none in the route); Ken notified 09:14.**
+
+- Backup `saves/pre-install-bn13-30-20261221.json.gz` (validated); post-install save `saves/post-install-bn13-check-20261221.json.gz` shows installed 33 (Bionic Spine, Combat Rib II, Augmented Targeting I). `aug_install_status.json` (ctl-get): installed true. Charger `kill 22`, respawned as PID 30 by the reset/startup. Game connected at 09:12; closes at 08:01 and 08:11 (watchdog relaunch at 08:03; 08:11 came back by itself). Run page and DevTools not read (sandbox denied curl). Tactics review at the top of `docs/opportunities.md`. Readiness file not refreshed at 09:14 (stale: installed 30).
+- Model: Haiku 5.5.
+
 **2026-12-21 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 30 (no install since the 03:13 hand install); advisor WAIT (gang cycle minimum 3m more, about 07:15, computed); no finish (none in the route); run page and DevTools not read (sandbox approval denied).**
 
 - Did not stand aside: last commit 05:13 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.

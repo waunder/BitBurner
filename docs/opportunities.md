@@ -5,6 +5,14 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-21 09:12 check-in: tactics review after the BN13 install (by hand, third time)
+
+Finding: the cycle ran 03:13 to 09:12, about 6.0h (computed). It bought three augmentations for $286.7M (the plan; cash about $508M before the call), so 30 -> 33. The auto path failed on home RAM for the fifth time since 12-20 10:01 (07:43 command, 07:53 FAILED, hold to 09:53). The install waited from the first `install` verdict (07:38 WAIT, 07:43 install) to the hand install at 09:12, about 1.5h (computed). The three augmentations are small value (the verdict said NEMEAN +0.0%/h as the "best next"), so the wait cost little here, but the pattern is the same.
+
+Judgement: the hand path still works and the save confirms it (33 installed after the reset). The block is the charger holding home RAM. The RAM blocker build request (`IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh`) has no review yet, so nothing has changed in code.
+
+What else could be tried: unchanged from the 03:13 review (free home RAM in the install path, or cap the charger during an install window). Measure: count of `autoinstall: FAILED` lines (target zero) and minutes from the first `install` verdict to a confirmed install (target under 10). The pace.py gate per install is not yet measured for this install (readiness file not refreshed at 09:14).
+
 ## 2026-12-21 03:13 check-in: tactics review after the BN13 install (by hand, second time)
 
 Finding: the cycle ran 21:13 to 03:13, about 6.0h (readiness `cycleHours` 5.99, computed). The install bought six augmentations for $1.6705B (plan cost), from cash about $1.685B. The auto path failed twice today on home RAM (01:37 needed 54.65GB; 01:47 FAILED), so the install waited 1h42m from its first `install` verdict at 01:31 to the hand install at 03:13 (computed). The pace.py gate reads +0.571 per install (x1.23) over three installs, down from +0.727 at 21:16. That is a cost to watch, not a verdict: the gate's inputs changed with the cycle mix (computed).

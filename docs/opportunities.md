@@ -5,6 +5,16 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-21 03:13 check-in: tactics review after the BN13 install (by hand, second time)
+
+Finding: the cycle ran 21:13 to 03:13, about 6.0h (readiness `cycleHours` 5.99, computed). The install bought six augmentations for $1.6705B (plan cost), from cash about $1.685B. The auto path failed twice today on home RAM (01:37 needed 54.65GB; 01:47 FAILED), so the install waited 1h42m from its first `install` verdict at 01:31 to the hand install at 03:13 (computed). The pace.py gate reads +0.571 per install (x1.23) over three installs, down from +0.727 at 21:16. That is a cost to watch, not a verdict: the gate's inputs changed with the cycle mix (computed).
+
+Judgement: the manual install path works (21:13 and 03:13, both confirmed by `resetAt`), but it costs a check-in's attention and up to 1.5h of cycle each time the auto path fails. The auto path has now failed on home RAM four times since 12-20 10:01 (12-20 10:01, 12:17, 19:28; 12-21 01:37, then FAILED at 01:47).
+
+What else could be tried: (a) free home RAM in the install path (stop the charger just before `aug_install.js --install`; the manager respawns it after the reset, seen at 21:13 and 03:13); (b) cap the charger during an install window; (c) move the charger to another host (not available here). (a) is the smallest change and is in the live install path, so it needs a staged test first (`tools/stage.py bn13`, node --test), not a change at a check-in.
+
+Measure next cycle: the count of `autoinstall: FAILED` lines (target zero); the time from the first `install` verdict to a confirmed `resetAt` move (target under 10 min); the pace.py gate per install (+0.571 now, +0.727 before; the difference may come from the cycle mix, not the tactic). Next install no earlier than about 07:13 (computed, gang minimum 4.0h).
+
 ## 2026-12-20 21:16 check-in: tactics review after the BN13 install (by hand)
 
 Finding: the install took the BN13 installed count 8 -> 24 at 21:13 (run page, readiness file). It spent about $41.35B of $41.96B on the 15-name plan (readiness `installPlan` cost; computed). The cycle before it ran 00:40 to 21:13, about 20.5h (readiness `cycleHours`, computed). Three installs in this cycle failed on home RAM (10:01, 12:17, 19:28); each cost a 2h hold, and the 19:28 one left a cycle of advisor `install` verdicts waiting unused for about 2h.

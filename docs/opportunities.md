@@ -5,6 +5,14 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-20 21:16 check-in: tactics review after the BN13 install (by hand)
+
+Finding: the install took the BN13 installed count 8 -> 24 at 21:13 (run page, readiness file). It spent about $41.35B of $41.96B on the 15-name plan (readiness `installPlan` cost; computed). The cycle before it ran 00:40 to 21:13, about 20.5h (readiness `cycleHours`, computed). Three installs in this cycle failed on home RAM (10:01, 12:17, 19:28); each cost a 2h hold, and the 19:28 one left a cycle of advisor `install` verdicts waiting unused for about 2h.
+
+Opportunity: the next auto install will hit the same RAM block while the Stanek charger holds home RAM. The fix is to free that RAM in the install path (or cap the charger during an install window). Gain: no 2h holds after an `install` verdict (about 2h of cycle per failure, measured as the FAILED lines in `runtime/autoinstall_mac.log`). Not built yet: it touches the live install path, so it needs a stage test and a dated note before any change.
+
+Measure next cycle: the hacking multiplier gain per install at the next `install` verdict (pace.py gate, currently +0.727 per install over two installs); the count of `autoinstall: FAILED` lines (target zero); and whether the install path's RAM fix is needed at all, by logging `free` before each install.
+
 ## 2026-12-20 01:12 check-in: tactics review after the BN13 install
 
 Finding: the 00:40 auto install took the BN13 installed count 2 -> 5 and the hacking multiplier 1.9 -> 2.07 (pace.py, computed); cash fell to about $2.4M from $42.2M (run page), the price of the three augmentations.

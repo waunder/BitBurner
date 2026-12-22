@@ -5,6 +5,13 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-22 13:40 check-in: tactics review after the BN13 install (auto, the first since 12-20)
+
+- Is the tactic working by the numbers? Yes for the install itself: the auto path installed at 13:32:45 with no home-RAM refusal (five refusals since 12-20 19:28), so no hand install was needed. The cost was the wait for the graft: the Gen V graft (12:20 to 13:31, $6.75B) held the verdict from 13:11 to 13:31, about 20 minutes of this cycle's +12.7%/h (computed). The cycle ran 07:12 to 13:33 (6.33h, computed; the last cycle was 6.0h). Eight augmentations were bought (plan about $29.0B, the sum of the plan's costs) against seven last cycle.
+- Per-install gain: not yet measured. Pace before the reset: hacking multiplier 6.26 (exp 8.28, 13:13). The reset puts hacking at 2, so the post-install multiplier is only readable once hacking has regrown. The pace gate says +0.716 per install (x1.21) over six installs at 11.0h each (computed by pace.py, not measured).
+- What else could be tried? (1) Graft timing: a graft that starts shortly before an install verdict delays the install by its own remaining time. Compare the graft's value (the advisor's graft row here: +1.0%/h) with the delay it causes to the install, cycle by cycle. Candidate: skip a graft that would finish after the install verdict is expected (the graft controller decides this; no change made). (2) The home-RAM blocker (request `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh`, no review yet): the refusal did not recur this cycle, so its cause is still unknown; keep it open, do not refile.
+- What will be measured to decide: (a) the hacking multiplier read at the next install, against 6.26 here (the gate's +0.716 is computed, not seen); (b) minutes from each install verdict to its install, split into graft hold, confirm and RAM refusals (the `autoinstall:` log has the timestamps); (c) whether any RAM refusal recurs with the charger running.
+
 ## 2026-12-22 07:13 check-in: tactics review after the BN13 install (by hand, fifth time)
 
 - Is the tactic working by the numbers? The hand install is the only path that has worked since 12-20: the auto command was refused on home RAM at 01:00 and 05:42 (five refusals since 12-20 19:28). The 05:41 verdict waited about 90 minutes for the auto hold to lapse and a person to act (verdict 05:41:59, hand install 07:12:52; computed). The 01:00 verdict waited 13 minutes (01:00:37 to 01:12). The install cadence is set by the RAM blocker and the hold, not by the gate.

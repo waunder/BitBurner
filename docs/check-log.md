@@ -1,3 +1,21 @@
+**2026-12-22 13:40 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 13:32:45 (verdict install from 13:11; held for the graft to end 13:31; backup ok): installed 46 -> 55, 8 augmentations bought, `installed` true; advisor WAIT 4.0h for the gang minimum (about 17:33, computed); no finish (none in the route); Ken notified.**
+
+- Did not stand aside: last commit 11:13 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no `tools/*.pause`.
+- Game: `ctl-status` 13:12:18 `connected: true` (`connection_count` 3; last disconnect 11:33 on 12-21, code 1001). `ctl-pull` ok (31 files, `failed` and `missing` empty, 13:34). `game_terminal.py "ps"` (13:34): `stanek_charge.js` respawned as PID 31 after the reset; `graft_controller.js`, `stanek_manager.js`, `mcp_supervisor.js`, `money.js` present. No close since 00:02:57 (`runtime/game_closes.log`).
+- Graft: Cranial Signal Processors - Gen V ($6.75B) ran 12:20 to 13:31 (`runtime/graft_status.json`; end computed). The auto install holds for a running graft by design (`tools/auto_install.py`), so the install waited about 20 minutes after the verdict.
+- Install (auto, not by hand): verdict install from 13:11 (readiness ts 1797970266). Confirm restarted at 13:22 (log); graft ended 13:31; 13:32:35 verdict install ("install now: best next Unstable Circadian Modulator, +1.2%/h under the cycle's +12.7%/h"); backup `saves/pre-install-auto-20261222-1332.json.gz` ok (opens as JSON); 13:32:45 command exit 0; 13:33:45 INSTALLED confirmed (`resetAt` 1797948772434 -> 1797971557115, i.e. 13:32:37, computed). `aug_install_status.json` (ctl-get): `installed` true, 8 bought (Embedded Netburner Module Direct Memory Access Upgrade, Graphene Bionic Spine Upgrade, Embedded Netburner Module Core V2 Upgrade, PC Direct-Neural Interface, Neuralstimulator, HyperSight Corneal Implant, Synfibril Muscle, FocusWire), `failed` []. Plan cost about $29.0B (sum of the plan). The auto command did not refuse on home RAM this time (the charger was running); the cause of the earlier refusals is not established.
+- Installed count: 55 (readiness ts 13:33:37; run page sample 13:33:10). It was 46 before, and the 8 bought account for most of the rise. Hacking reset to 2.
+- Advisor now: WAIT, "gang cycle minimum: 4.0h more before an install (min 4h); waiting to join Daedalus" (readiness ts 13:33:37). Next verdict not before about 17:33 (computed from `resetAt`).
+- Pace (`tools/pace.py --record`, 13:13, before the install): count 46/30; hacking 659 of 2500 at multiplier 6.26 (hacking_exp 8.28); net worth $59.2b of $100b; no endgame block (no target in `profiles/bn13/pace.json`, so ETA unknown). Gate: multiplier 6.26 before the install, +0.716 per install (x1.21) over 6 installs at 11.0h each (computed by pace.py). Not re-recorded after the install (the reset puts hacking at 2). No `ALERT:` lines.
+- Tactics review: written at the top of `docs/opportunities.md` (first check-in after this install).
+- Route: "Next finish: none yet" (`docs/route.md`; BN13 run 1 is the only row). No finish.
+- Run report: `runtime/run_report.json` pushed with `ctl-push` (ok, about 13:19).
+- Standing RAM blocker: `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh` still has no `.review.md` or `.go`; not refiled. This install did not hit the refusal, so the evidence for that request is now mixed.
+- Alarms: `runtime/notify.log` shows none open (last clear 07:52). Run page `127.0.0.1:8790` and DevTools `127.0.0.1:9222`: not read (the sandbox asked for approval on `curl`; not worked around).
+- Alert: one `tools/notify.py` line to Ken with the install result.
+- Not done: no hand install (auto path did it); no finish; no launch, reload or quit of the game; no code change; no number review (time).
+- Model: Haiku 5.5.
+
 **2026-12-22 11:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected, installed 45; advisor WAIT (gang cycle minimum 2m more, about 11:14, computed); no install, no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 09:12 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no `tools/*.pause`.

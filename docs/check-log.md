@@ -1,3 +1,19 @@
+**2026-12-22 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; the 07:12 hand install is CONFIRMED (installed 38 -> 45); advisor WAIT (gang cycle minimum 2.0h more, about 11:10 MST, computed); no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 07:15 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no `tools/*.pause`.
+- Game: connected (`ctl-status` 09:12:16, `connection_count` 3, last connect 00:00 on 12-22, no disconnect since 12-21 11:32). `ctl-pull` ok (31 files, `failed` and `missing` empty). No close since 00:02:57 (`runtime/game_closes.log`); no relaunch lines after 00:00 (`runtime/watchdog_mac.log`).
+- Install confirmed: `runtime/augmentation_readiness.json` ts 09:10 reads `installedCount` 45 with `resetAt` 1797948772434 (moved from 1797927196155; the 07:12:52 install). `runtime/run_page_samples.jsonl` 09:13 also reads installed 45. The 07:13 entry's open question (count 38 unconfirmed) is closed. Note: `runtime/aug_install_status.json` is absent; the 07:13 entry's `ctl-get` evidence stands.
+- Install (`runtime/autoinstall_mac.log`): last lines are the 06:46 HOLD (until 07:51, expired); no new install attempt, verdict `wait`. No `tools/*.pause`. No install by hand.
+- Advisor (`runtime/augmentation_readiness.json`): verdict `wait`, "gang cycle minimum: 2.0h more before an install (min 4h); waiting to join Daedalus". Cash-limited: Stanek's Gift - Serenity. `queuedCount` 0. Money $494M at 09:10.
+- Pace (`tools/pace.py --record`, 09:12): no endgame block for BN13; count 45/30 (+7 since the 07:12 check-in's 38); hacking 436 of 2500 at multiplier 5.65 (hacking_exp 7.15; was 468 read at 07:12, multiplier not read then); net worth $443m of $100b, ETA unknown (no target in `profiles/bn13/pace.json`). Gate: hacking multiplier 5.65, +0.615 per install (x1.19) over 6 installs at 11.0h each (computed by pace.py). No `ALERT:` lines.
+- Tactics review: not due (the 07:13 review at the top of `docs/opportunities.md` is for this cycle; the next is due at the next install).
+- Route: "Next finish" still none (BN13 run 1 is the only row; Ken chooses the route after BN13). No finish.
+- Standing RAM blocker: `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh` still has no `.review.md` or `.go`; not refiled. Automated RAM refusals: 12-20 19:28, 12-21 01:37, 12-21 07:43, 12-22 01:00, 12-22 05:42; the hand install at 07:12 was needed again.
+- Run page `127.0.0.1:8790/api/state`: `curl` needed sandbox approval and was not worked around. Alarms and karma unverified this run. DevTools `9222` not queried.
+- Run report: `runtime/run_report.json` pushed with `ctl-push /run_report.json` (ok, 09:12).
+- Not done: no launch, reload or quit of the game; no install (verdict wait); no finish; no code change; no number review (time); run page not read.
+- Model: Haiku 5.5.
+
 **2026-12-22 07:13 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE; INSTALLED BY HAND at 07:12:52 after the auto path stuck on home RAM again (01:00 and 05:42 commands "requires 54.65GB"; held to 07:51); `aug_install_status.json` says installed true, 7 bought, no failures; the count (38) is NOT yet confirmed (readiness file and save export still read 38 at 07:13); no finish (none in the route).**
 
 - Did not stand aside: last commit 05:13 (2h before); the two uncommitted files date from 12-16 and are not this run's; no `tools/*.pause`.

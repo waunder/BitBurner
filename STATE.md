@@ -1,3 +1,15 @@
+**2026-12-21 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 5h40m); the relaunch limit (3 a day) was reached at 12:15 and it is Ken's; re-alerted 17:12; installed 33; no install, finish or launch by the agent.**
+
+- Did not stand aside: last commit 15:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no other session; no `tools/*.pause`.
+- Game: NOT RUNNING (`pgrep` shows only the watchdog, run page, Remote API daemon, auto-install and the Remote API daemon's own process). `ctl-status` 17:12:13 `connected: false`, `game_disconnected`, last disconnect 11:33 (code 1001), `last_full_pull_ok` 11:12 and last pull read 11:33 (converted from the epoch fields, computed). `runtime/game_closes.log` and `watchdog_mac.log`: closed 11:32, relaunched 11:34 (closed again by 11:44), relaunched 12:04 (closed again by 12:14), "3 relaunches today already, leaving it to Ken" 12:14:38, HOLD 12:15:08. No later relaunch line. Cause of the closes not found from the logs (not investigated further this run).
+- DevTools `127.0.0.1:9222` and run page `127.0.0.1:8790`: not queried (with the game closed they show nothing new).
+- Install: `runtime/autoinstall_mac.log` last line 08:36 HOLD (expired at 09:53, no later line); no `tools/*.pause`. Verdict cannot advance while closed; no install.
+- Pace: not recorded this run (data stale since 11:31; the game is closed).
+- Route: "Next finish" still none (BN13 is the only run row). No finish.
+- Alert: sent to Ken 17:12 (`tools/notify.py`), one line: the relaunch is his (the watchdog left it at 12:15).
+- Not done: no launch, reload or quit of the game; no install; no finish; no code change; no number review; `ctl-push` of the run report not attempted (game disconnected); the on-disk run report was refreshed to 17:13.
+- Model: Haiku 5.5.
+
 **2026-12-21 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 3h40m); the watchdog's relaunch limit was reached at 12:15 and the relaunch is Ken's; re-alerted 15:12; installed 33; no install, finish or launch by the agent.**
 
 - Did not stand aside: last commit 13:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no other session; no `tools/*.pause`.

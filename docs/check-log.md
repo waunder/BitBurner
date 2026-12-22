@@ -1,3 +1,5 @@
+**2026-12-21 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 5h40m); the watchdog's relaunch limit was reached at 12:15, so the relaunch is Ken's. Re-alerted 17:12. Installed 33; no install, finish or launch by the agent. Full entry in STATE.md.**
+
 **2026-12-21 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32; the watchdog's relaunch limit was reached at 12:15, so the relaunch is Ken's. Re-alerted 15:12. Installed 33; no install, finish or launch by the agent. Full entry in STATE.md.**
 
 **2026-12-21 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 DOWN: the game closed at 11:32; the watchdog relaunched it at 11:34 and 12:04 (each closed again) and left the rest to Ken at 12:15 (3 relaunches today, limit reached). Ken alerted 13:12. Installed 33; no install or finish possible while closed; no launch by the agent. Full entry in STATE.md.**

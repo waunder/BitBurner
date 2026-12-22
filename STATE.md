@@ -1,3 +1,15 @@
+**2026-12-22 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 55 (unchanged since the 13:33 auto install); no graft running; advisor WAIT for the gang minimum (next verdict about 17:33, computed); no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 13:35 (1h35m before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 15:12 `connected: true` (`connection_count` 3; last disconnect 11:33 on 12-21, code 1001). `ctl-pull` ok (31 files, `failed` and `missing` empty). `runtime/game_closes.log` last entry 00:02:57 (back after the watchdog's 00:00 relaunch); no close since. DevTools `127.0.0.1:9222` was not queried (sandbox asked for approval on `curl`; not worked around).
+- Install: `runtime/augmentation_readiness.json` installedCount 55, queued 0, no plan; `runtime/graft_status.json` grafting null, decision null ("no pick"). Install gate unchanged: WAIT.
+- Pace (`tools/pace.py --record`): count 55/30 (+9 since the 13:13 pre-install record); hacking 908 of 2500 at multiplier 10.6 (hacking_exp 12.5); net worth $4.03b of $100b; no endgame block (no target in `profiles/bn13/pace.json`, ETA unknown). Gate: multiplier 10.6, +1.23 per install (x1.27) over 7 installs at 10.3h each (computed by pace.py). No `ALERT:` lines.
+- Route: "Next finish: none yet" (`docs/route.md`; BN13 run 1 is the only row). Nothing to finish; World Daemon not ready on the pace figures.
+- Run report: `runtime/run_report.json` pushed with `ctl-push run_report.json runtime/run_report.json` (ok, 15:12).
+- Alarms: `runtime/notify.log` last line 13:35 (install notice); no open alarm recorded. Run page `127.0.0.1:8790` not queried (same sandbox approval block).
+- Not done: no install (advisor wait); no finish; no launch, reload or quit of the game; no code change; no number review; no tactics review (the cycle's review was written at 13:40).
+- Model: Haiku 5.5.
+
 **2026-12-22 13:40 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 13:32:45 (verdict install from 13:11; held for the graft to end 13:31; backup ok): installed 46 -> 55, 8 augmentations bought, `installed` true; advisor WAIT 4.0h for the gang minimum (about 17:33, computed); no finish (none in the route); Ken notified.**
 
 - Did not stand aside: last commit 11:13 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no `tools/*.pause`.
@@ -982,4 +994,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-22 13:40 MST).
+See the top entry (2026-12-22 15:12 MST).

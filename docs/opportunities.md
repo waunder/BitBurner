@@ -5,6 +5,14 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-22 07:13 check-in: tactics review after the BN13 install (by hand, fifth time)
+
+- Is the tactic working by the numbers? The hand install is the only path that has worked since 12-20: the auto command was refused on home RAM at 01:00 and 05:42 (five refusals since 12-20 19:28). The 05:41 verdict waited about 90 minutes for the auto hold to lapse and a person to act (verdict 05:41:59, hand install 07:12:52; computed). The 01:00 verdict waited 13 minutes (01:00:37 to 01:12). The install cadence is set by the RAM blocker and the hold, not by the gate.
+- Cycle: 01:12 to 07:12 (6.0h, computed; the advisor's `cycleHours` 5.97). Gate by pace: hacking 468 of 2500 at 07:12; no multiplier read (no autosave of this cycle), so the per-install gain is not measured for this cycle. Seven augmentations were bought (the last install bought four); their effect is not in any number yet.
+- What else could be tried? (1) The fix in `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh` (free the RAM in the install path, or stop the charger inside the install window). Still unreviewed; not refiled. (2) Let the auto path retry after a RAM refusal instead of holding 2h: a RAM refusal is not a stuck install. This needs a change to `tools/auto_install_mac.py`, so it is for a build session. (3) Keep the hand procedure: backup, approval, one reset per install; it has held each time.
+- What will be measured to decide? The count after this install (38 to 45 expected; confirm from the readiness file or the save, not the status file alone); minutes from each `install` verdict to the reset; RAM refusals per cycle. If a RAM refusal recurs in the next cycle, the build request becomes the priority for Ken's review.
+- Caveat: the install is read from `aug_install_status.json`. The readiness file had not refreshed at 07:13:22, so this review is provisional until the next check-in confirms the count.
+
 ## 2026-12-22 01:14 check-in: tactics review after the BN13 install (by hand, fourth time)
 
 - Is the tactic working by the numbers? The install itself worked by hand: `aug_install_status` says installed true, four bought, no failures, after the charger was stopped (home free 163.9GB against 54.65GB needed). The automatic path did not: its 01:00 command was refused on RAM, the fourth such failure since 12-20 (19:28, 12-21 01:37, 07:43, 12-22 01:00). Each failure holds the auto path 2h and then a person (the agent) does the stop-and-install by hand. Pace before the install: hacking 400 at 4.54 (+0.41 since 11:12, through the outage), +0.645 per install at 11.0h each (computed). So the install cadence is set by the RAM blocker, not by the gate.

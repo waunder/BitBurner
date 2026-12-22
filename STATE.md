@@ -1,3 +1,13 @@
+**2026-12-21 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 9h40m); the watchdog's relaunch limit was reached at 12:15 and the relaunch is Ken's; alerted 21:12; installed 33; no install, finish or launch by the agent.**
+
+- Did not stand aside: last commit 19:12 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: closed. `ctl-status` 21:12 `connected: false`, `game_disconnected`, last disconnect 11:33 (code 1001, computed from epoch); last full pull ok 11:32 (computed). `runtime/game_closes.log` last entry 12:14:37 ("LEFT TO KEN: relaunch limit reached"). `runtime/watchdog_mac.log`: relaunches 11:34 and 12:04, then "3 relaunches today already, leaving it to Ken" 12:14:38, HOLD 12:15:08. No later relaunch line.
+- DevTools `127.0.0.1:9222`: the sandbox asked for approval on the `curl` and it was not worked around. Run page not queried (game closed).
+- Install: no change; readiness file stale since before 11:32; no `tools/*.pause`.
+- Pace: not recorded (data stale since 11:31; the game is closed). Route: "Next finish" still none. No finish. Run report not pushed (game disconnected).
+- Alert: sent 21:12 (`tools/notify.py`): the relaunch is Ken's.
+- Model: Haiku 5.5.
+
 **2026-12-21 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 7h40m); the watchdog's relaunch limit was reached at 12:15 and the relaunch is Ken's; re-alerted 19:12; installed 33; no install, finish or launch by the agent.**
 
 - Did not stand aside: last commit 17:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.

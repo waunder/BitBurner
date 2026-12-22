@@ -1,3 +1,19 @@
+**2026-12-22 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 38 (the 01:12 hand install is confirmed: 34 to 38); advisor WAIT (next plan Combat Rib III and Augmented Targeting III, $323M against $431M cash); no finish (none in the route; hacking 342 of 2500); no alert needed.**
+
+- Did not stand aside: last commit 01:14 on 12-22 (2h before); the two uncommitted files date from 12-16 and are not this run's; no `tools/*.pause`.
+- Game: connected. `ctl-status` 03:12:18 `connected: true`, `health: connected`, `connection_count` 3, last connect 00:00:11 (computed from the epoch field; the watchdog relaunch at 00:00). `ctl-pull` 03:12:17 ok (1 file in the pass, none failed or missing). No close or relaunch since 00:02:57 (`runtime/game_closes.log`, `runtime/watchdog_mac.log`). Residents not listed this run.
+- Run report: `ctl-push /run_report.json runtime/run_report.json` ok at 03:12 (title "BN13 run 1: 38 installed, healthy at 03:12").
+- Install: `runtime/augmentation_readiness.json` ts 03:11:30: `installedCount` 38 (34 before the 01:12 hand install; 38 confirmed, no longer expected), `resetAt` 1797927196155 (01:13 computed), `queuedCount` 0, money $431.2M. Verdict `wait` (`tools/pace.py`); plan Combat Rib III and Augmented Targeting III, $323.2M, Slum Snakes. Auto log last line 01:11:43 HOLD (until 03:10, now expired, no new line). `tools/*.pause` absent. No install.
+- Pace (`tools/pace.py --record`): no endgame block for BN13; count 38/30 (+4 over the 34 before the 01:12 install); hacking 342 of 2500 at multiplier 4.69 (hacking_exp 6.65; the install reset it, 400 at 4.54 before); net worth $456m of $100b, ETA unknown (no target in `profiles/bn13/pace.json`). Gate: hacking multiplier 4.69, +0.546 per install (x1.19) over 5 installs at 12.0h each (computed by pace.py). No `ALERT:` lines.
+- Route: "Next finish: none yet" (`docs/route.md` line 18; BN13 run 1 is the only row). No finish.
+- Run page (`127.0.0.1:8790`) and DevTools (`127.0.0.1:9222`): the sandbox asked for approval on the `curl` calls, not worked around; alarms and karma unverified this run.
+- Standing RAM blocker: the build request `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh` has no `.review.md` or `.go` yet, so not filed again. Fourth automated install failure was 12-22 01:00 (earlier: 12-20 19:28, 12-21 01:37, 12-21 07:43). The next `install` verdict will likely need the hand procedure again until the blocker is fixed.
+- Tactics review: not due (the cycle closed at the 01:12 install; the review written at 01:14 stands).
+- Number review: not done this run.
+- Alert: none this run (the 01:14 alert covered the hand install and the open RAM blocker).
+- Not done: no launch, reload or quit; no install (verdict wait); no finish; no code change; no number review.
+- Model: Haiku 5.5.
+
 **2026-12-22 01:14 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE again (relaunched by the watchdog at 00:00 after midnight); AUTO INSTALL FAILED ON HOME RAM again at 01:00, so INSTALLED BY HAND at about 01:12 (4 bought, installed 34 before, 38 expected); the stuck RAM blocker is still open for Ken's review; no finish.**
 
 - Did not stand aside: last commit 23:12 on 12-21 (2h before); the two uncommitted files date from 12-16 and are not this run's; no `tools/*.pause`.

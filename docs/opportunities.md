@@ -5,6 +5,13 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-22 01:14 check-in: tactics review after the BN13 install (by hand, fourth time)
+
+- Is the tactic working by the numbers? The install itself worked by hand: `aug_install_status` says installed true, four bought, no failures, after the charger was stopped (home free 163.9GB against 54.65GB needed). The automatic path did not: its 01:00 command was refused on RAM, the fourth such failure since 12-20 (19:28, 12-21 01:37, 07:43, 12-22 01:00). Each failure holds the auto path 2h and then a person (the agent) does the stop-and-install by hand. Pace before the install: hacking 400 at 4.54 (+0.41 since 11:12, through the outage), +0.645 per install at 11.0h each (computed). So the install cadence is set by the RAM blocker, not by the gate.
+- What else could be tried? (1) The fix in the build request `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh`: stop `stanek_charge` inside the install window and let the manager relaunch it. It is waiting for Ken's go/no-go; nothing else is changed. (2) Lower the charger's home share (`chargeShare` 0.25 in `profiles/bn13/config/stanek_config.json`) so the install always has room: a live-profile change, so a build item, not a check-in change. (3) Keep the charger off while the verdict is `install`: the same as (1) with a longer window.
+- What will be measured to decide? Whether the next automatic install after a charger stop succeeds (one `autoinstall:` line with no RAM refusal); the installed count re-read after this install (expected 38; still unverified); and the per-install hacking gain from pace.py (x1.23 estimated, not measured yet for BN13).
+- Not changed in this check-in: the charger, the auto path, and the profile.
+
 ## 2026-12-21 09:12 check-in: tactics review after the BN13 install (by hand, third time)
 
 Finding: the cycle ran 03:13 to 09:12, about 6.0h (computed). It bought three augmentations for $286.7M (the plan; cash about $508M before the call), so 30 -> 33. The auto path failed on home RAM for the fifth time since 12-20 10:01 (07:43 command, 07:53 FAILED, hold to 09:53). The install waited from the first `install` verdict (07:38 WAIT, 07:43 install) to the hand install at 09:12, about 1.5h (computed). The three augmentations are small value (the verdict said NEMEAN +0.0%/h as the "best next"), so the wait cost little here, but the pattern is the same.

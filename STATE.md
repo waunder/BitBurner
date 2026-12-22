@@ -1,3 +1,15 @@
+**2026-12-21 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 11h40m); the watchdog's relaunch limit (3 a day) was reached at 12:15, so the relaunch is Ken's; alerted 23:12; installed 33; no install, finish or launch by the agent.**
+
+- Did not stand aside: last commit 21:12 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: closed. `ctl-status` 23:12 `connected: false`, `game_disconnected`, last disconnect 11:33 (code 1001, computed from epoch); last full pull ok 11:12 (computed). `runtime/game_closes.log` last entry 12:14:37 ("LEFT TO KEN: relaunch limit reached"). `runtime/watchdog_mac.log`: relaunches 11:34 and 12:04 (each closed again), "3 relaunches today already, leaving it to Ken" 12:14:38, HOLD 12:15:08. No later relaunch line.
+- Relaunch timing (`tools/game_relaunch.py`): the three-per-day count starts again on a new day, so the watchdog may relaunch after midnight (Dec 22). Not verified yet.
+- DevTools `127.0.0.1:9222` and run page `127.0.0.1:8790`: not queried (the sandbox asked for approval on the `curl` calls and it was not worked around; with the game closed they show nothing new).
+- Install: no change; `runtime/autoinstall_mac.log` last line 08:36 HOLD (expired); no `tools/*.pause`.
+- Pace: not recorded (data stale since 11:31; the game is closed). Route: "Next finish" still none (BN13 is the only run row). No finish. Run report not pushed (game disconnected).
+- Alert: sent 23:12 (`tools/notify.py`): the relaunch is Ken's, and the count resets after midnight.
+- Not done: no launch, reload or quit of the game; no install; no finish; no code change; no number review.
+- Model: Haiku 5.5.
+
 **2026-12-21 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 9h40m); the watchdog's relaunch limit was reached at 12:15 and the relaunch is Ken's; alerted 21:12; installed 33; no install, finish or launch by the agent.**
 
 - Did not stand aside: last commit 19:12 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.

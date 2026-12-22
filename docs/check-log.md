@@ -1,3 +1,19 @@
+**2026-12-22 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 38 (no install since the 01:12 hand install); advisor WAIT (gang cycle minimum 2m more, waiting to join Daedalus; plan $3.50B against $4.67B cash); no finish (none in the route; hacking 418 of 2500); no alert needed.**
+
+- Did not stand aside: last commit 03:13 (2h before); the two uncommitted files date from 12-16 and are not this run's; no `tools/*.pause`.
+- Game: connected. `ctl-status` 05:12:13 `connected: true`, `connection_count` 3, last connect 00:00 on 12-22 (the watchdog relaunch). `ctl-pull` ok (`failed` and `missing` empty). `runtime/game_closes.log` last entry 00:02:57 (back, no resident restarted); no close since. `game_terminal.py "ps"` (05:12): 23 residents on home, including `graft_controller.js`, `stanek_manager.js`, `stanek_charge.js` (PID 31), `gang-controller.js` (PID 30) and `stack_batch.js`.
+- Install: `runtime/augmentation_readiness.json` ts 05:10:57 (computed from the epoch field): `installedCount` 38, `queuedCount` 0, `resetAt` 1797927196155 (01:13 computed), money $4.67B. Verdict `wait`: "gang cycle minimum: 2m more before an install (min 4h); waiting to join Daedalus". Auto log last line 01:11:43 HOLD until 03:10 (expired, no new line). No install.
+- Pace (`tools/pace.py --record`): no endgame block for BN13; count 38/30 (+0); hacking 418 of 2500 at multiplier 4.74 (hacking_exp 6.72; 342 at 4.69 at 03:12); net worth $4.17b of $100b, ETA unknown (no target in `profiles/bn13/pace.json`). Gate: hacking multiplier 4.74, +0.556 per install (x1.19) over 5 installs at 12.0h each (computed by pace.py). No `ALERT:` lines.
+- Standing RAM blocker: the build request `IT/runner/requests/2026-12-21-bitburner-install-ram-blocker.sh` has no `.review.md` or `.go` yet; not filed again. The next `install` verdict will likely need the hand procedure again (four automated failures so far: 12-20 19:28, 12-21 01:37, 12-21 07:43, 12-22 01:00).
+- Route: "Next finish: none yet" (`docs/route.md` line 18; BN13 run 1 is the only row). No finish.
+- Run page (`127.0.0.1:8790`) and DevTools (`127.0.0.1:9222`): the sandbox asked for approval on the `curl` calls, not worked around; alarms and karma unverified this run.
+- Run report: `ctl-push /run_report.json` ok at 05:12 (title "BN13 run 1: 38 installed, healthy at 05:12").
+- Tactics review: not due (the cycle closed at the 01:12 install; the review written at 01:14 stands).
+- Number review: not done this run.
+- Alert: none this run (the 01:14 alert covered the hand install and the open RAM blocker).
+- Not done: no launch, reload or quit; no install (verdict wait); no finish; no code change; no number review.
+- Model: Haiku 5.5.
+
 **2026-12-22 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 38 (the 01:12 hand install is confirmed: 34 to 38); advisor WAIT (next plan Combat Rib III and Augmented Targeting III, $323M against $431M cash); no finish (none in the route; hacking 342 of 2500); no alert needed.**
 
 - Did not stand aside: last commit 01:14 on 12-22 (2h before); the two uncommitted files date from 12-16 and are not this run's; no `tools/*.pause`.

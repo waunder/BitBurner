@@ -1,3 +1,16 @@
+**2026-12-21 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 7h40m); the watchdog's relaunch limit was reached at 12:15 and the relaunch is Ken's; re-alerted 19:12; installed 33; no install, finish or launch by the agent.**
+
+- Did not stand aside: last commit 17:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16 and are not this run's; no other session; no `tools/*.pause`.
+- Game: NOT RUNNING. `pgrep` shows only the watchdog, run page, Remote API daemon, auto-install and the Remote API daemon's own process. `ctl-status` 19:12 `connected: false`, `connection_count` 2, last disconnect 11:33:00 MST (code 1001, converted from the epoch field, computed); last pull read 11:32:59. `runtime/game_closes.log` last entry 12:14:37 (closed 11:32, relaunched 11:34, "LEFT TO KEN: relaunch limit reached"). `runtime/watchdog_mac.log`: relaunches at 11:34 and 12:04 (each closed again), "3 relaunches today already, leaving it to Ken" 12:14:38, HOLD 12:15:08. No later relaunch line. Cause of the closes not found from the logs (not investigated further this run).
+- DevTools `127.0.0.1:9222/json/version`: the sandbox asked for approval on the `curl` call and it was not worked around. Run page `127.0.0.1:8790`: not queried (with the game closed it would show nothing new).
+- Install: no change; the readiness file is stale (last refresh before the 11:32 close); `runtime/autoinstall_mac.log` last line 08:36 HOLD (expired); no `tools/*.pause`. No install.
+- Pace: not recorded this run (data stale since 11:31; the game is closed).
+- Route: "Next finish" still none (`docs/route.md` line 18; BN13 is the only run row). No finish.
+- Run report: not pushed (`ctl-push` needs the game connected).
+- Alert: sent to Ken 19:12 (`tools/notify.py`): the relaunch is his (the watchdog left it at 12:15); the agent did not launch the game.
+- Not done: no launch, reload or quit of the game; no install; no finish; no code change; no number review (time); DevTools and run page not read.
+- Model: Haiku 5.5.
+
 **2026-12-21 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 5h40m); the relaunch limit (3 a day) was reached at 12:15 and it is Ken's; re-alerted 17:12; installed 33; no install, finish or launch by the agent.**
 
 - Did not stand aside: last commit 15:12 on 12-21 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no other session; no `tools/*.pause`.
@@ -926,5 +939,5 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-**2026-12-21 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, healthy; installed 30 (hand install 03:13:15 holds); advisor WAIT (gang cycle minimum 2.0h more, to about 07:13, computed); no finish (none in the route); run page not read (sandbox); build request filed for the install RAM blocker.**
+**2026-12-21 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DOWN: the game has been closed since 11:32 (about 7h40m); the relaunch is Ken's (watchdog limit reached at 12:15); re-alerted 19:12. Installed 33; no install, finish or launch by the agent. Full entry at the top of STATE.md.**
 

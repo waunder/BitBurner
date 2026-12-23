@@ -1,3 +1,17 @@
+**2026-12-22 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 65 (64 at the 18:03 auto install; one more since, source not in the install log); QLink GRAFT RUNNING (started about 20:59); advisor WAIT for the gang minimum (next verdict about 22:05, computed); no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 19:14 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 21:12 `connected: true` (`connection_count` 3; last disconnect 12-21 11:33, code 1001). `ctl-pull` ok (`failed` and `missing` empty). `game_terminal.py "ps"` (21:12): full resident set running (`mcp_supervisor.js`, `mcp.js`, `graft_controller.js`, `stanek_manager.js`, `money.js`, `run_report.js` and the rest) plus batch jobs. No close since 00:02:57 (`runtime/game_closes.log`; no relaunch line in `runtime/watchdog_mac.log` since).
+- Install: `runtime/autoinstall_mac.log` last line 18:04:31 (INSTALLED 55 -> 64, confirmed). `runtime/augmentation_readiness.json` (ts 21:12) installedCount 65, queued 1 (The B00ts of Perseus, bought), advice next BitRunners Neurolink (rep gap 523k). Advisor gate: WAIT (gang minimum). The +1 since 18:04 is not in `autoinstall_mac.log`; `graft_status.json` shows a graft finished at 20:49:30, the likeliest source (not verified). Names bought not read.
+- Graft: `runtime/graft_status.json` (ts 21:11) grafting QLink, started 1797998370736 (about 20:59), price $75T; `hours` 1.76 is the status's own field, not a finish time. Decision null; blocked "already grafting". Not finished at this check.
+- Pace (`tools/pace.py --record`, 21:12): count 65/30 (+1); hacking 2762 of 2500, multiplier 21.1 (hacking_exp 25.7) (19:12: 1579, 16.6); net worth $694t of $100b (19:12: $41.7b). No endgame block (no BN13 target in `profiles/bn13/pace.json`, ETA unknown). Gate: multiplier 21.1, +2.39 per install (x1.35) over 8 installs at 9.6h each (computed by pace.py). No `ALERT:` lines.
+- Cash, still unexplained: advisor money $491B (19:11), $781T (21:12); the QLink graft started at cashBefore $658T. Either real growth or a unit/read error; not checked this run. A look at the pace.py history would settle it.
+- World Daemon: NOT ready. The Red Pill is not owned (the readiness `owned` list has no Red Pill), so the finish gates are unmet. Route "Next finish: none yet" (`docs/route.md`; BN13 run 1 is the only row). No finish.
+- Alarms: not read. The run page `127.0.0.1:8790/api/state` and DevTools `127.0.0.1:9222` both need a `curl` approval in this session, which was not granted, so they were not queried and not worked around.
+- Run report: `runtime/run_report.json` written (ts 1797999159410) and pushed with `ctl-push run_report.json runtime/run_report.json` (ok).
+- Not done: no finish; no launch, reload or quit of the game; no code change; no number review (time); no install by hand (none due); no new tactics review (this cycle's was written at 19:12).
+- Model: Haiku 5.5.
+
 **2026-12-22 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 18:03 (verdict install from 17:57; backup ok): installed 55 -> 64; advisor WAIT for the gang minimum (2.9h more at 19:11, next verdict about 22:05, computed); no finish (none in the route); Ken notified.**
 
 - Did not stand aside: last commit 17:13 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
@@ -1019,4 +1033,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-22 19:12 MST).
+See the top entry (2026-12-22 21:12 MST).

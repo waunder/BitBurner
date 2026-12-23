@@ -1,3 +1,14 @@
+**2026-12-22 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 55 (unchanged since the 13:33 auto install); no graft running; advisor WAIT for the gang minimum (21 min more at 17:11, so the next verdict is about 17:33, computed); no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 15:12 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 17:12 `connected: true` (`connection_count` 3). `ctl-pull` ok (31 files, `failed` and `missing` empty). `game_terminal.py "ps"` (17:12): `mcp_supervisor.js`, `mcp.js`, `graft_controller.js`, `stanek_manager.js`, `stanek_charge.js`, `money.js`, `run_report.js` and the rest of the resident set running. No close since 00:02:57 (`runtime/game_closes.log`).
+- Install: `runtime/augmentation_readiness.json` (ts 17:11) installedCount 55, queued 0, plan of 7 ($208.8B, factions Slum Snakes and Speakers for the Dead), cash $2.35T. Advisor `wait`: "gang cycle minimum: 21m more before an install (min 4h); waiting to join Daedalus". `runtime/graft_status.json`: grafting null, decision null ("no pick"). Gate: WAIT.
+- Pace (`tools/pace.py --record`, 17:12): count 55/30 (+0); hacking 1177 of 2500, multiplier 10.9 (hacking_exp 12.8); net worth $2.2t of $100b (15:12 read $4.03b; the rise is as measured, cause not checked). No endgame block (no BN13 target in `profiles/bn13/pace.json`, ETA unknown). Gate: multiplier 10.9, +1.27 per install (x1.28) over 7 installs at 10.3h each (computed by pace.py). No `ALERT:` lines.
+- Route: "Next finish: none yet" (`docs/route.md`; BN13 run 1 is the only row). No finish.
+- Alarms: `runtime/autoinstall_mac.log` last line 13:33:45 (INSTALLED confirmed); none open recorded. Run page `127.0.0.1:8790` and DevTools `127.0.0.1:9222` not queried (sandbox asked for approval on `curl`; not worked around).
+- Not done: no install (advisor wait); no finish; no launch, reload or quit of the game; no code change; no number review; no tactics review (the cycle's review was written at 13:40).
+- Model: Haiku 5.5.
+
 **2026-12-22 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 55 (unchanged since the 13:33 auto install); no graft running; advisor WAIT for the gang minimum (next verdict about 17:33, computed); no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 13:35 (1h35m before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.

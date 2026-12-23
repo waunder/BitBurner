@@ -1,3 +1,14 @@
+**2026-12-22 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 55 (unchanged since the 13:33 auto install); no graft running; advisor WAIT for the gang minimum (next verdict about 17:33, computed); no finish (none in the route); no alert needed.**
+
+- Did not stand aside: last commit 15:12 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 17:12 `connected: true`; `ctl-pull` ok (31 files). `game_terminal.py "ps"` 17:12: resident set running (`mcp_supervisor.js`, `mcp.js`, `graft_controller.js`, `money.js`, `run_report.js`, and others). No close since 00:02:57.
+- Install: installedCount 55, queued 0; advisor `wait`, "gang cycle minimum: 21m more before an install (min 4h); waiting to join Daedalus" (readiness ts 17:11). Plan 7 augs, $208.8B; cash $2.35T. `graft_status.json`: grafting null, decision "no pick". Gate WAIT.
+- Pace (`tools/pace.py --record`, 17:12): count 55/30; hacking 1177 of 2500, multiplier 10.9; net worth $2.2t of $100b. No endgame block (ETA unknown). Gate: multiplier 10.9, +1.27 per install over 7 installs at 10.3h each (computed). No `ALERT:` lines.
+- Route: "Next finish: none yet". No finish.
+- Run page and DevTools not queried (sandbox approval block on `curl`; not worked around).
+- Not done: no install, finish, launch, reload or quit; no code change; no number review; no tactics review (written 13:40).
+- Model: Haiku 5.5.
+
 **2026-12-22 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 55 (unchanged since the 13:33 auto install); no graft running; advisor WAIT for the gang minimum (next verdict about 17:33, computed); no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 13:35 (1h35m before); the two uncommitted files date from 12-16; no `tools/*.pause`.

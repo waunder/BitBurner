@@ -1,3 +1,16 @@
+**2026-12-23 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 8.5h. Steam game process alive (pid 69217, not closed, so the watchdog does not relaunch). The game page is hung: DevTools 9222 answers `/json/version`, but `Runtime.evaluate` (game_terminal `ps`) times out. Remote API `connected: false`; run page 8790 still reads the 04:44 save. No install (none advised), no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and the monitor sent Remote API / saving / money alerts at 10:48-10:52.**
+
+- Did not stand aside: last commit 11:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 13:12 `connected: false`, `last_disconnected_at_ms` 1798026313090 (04:45:13), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json`. `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` has no `relaunch:` line since then. The game is not closed, so there is nothing for the watchdog to do.
+- Run page 8790 (13:12): `savedAt` 1798026250470 (04:44:10), node 13, money $54.0T. No newer save since the disconnect.
+- Install: no `autoinstall:` line since 04:14:53 (INSTALLED, 73 -> 76). No `tools/autoinstall.pause`. Nothing pending.
+- Finish: route "Next finish: none yet". No finish.
+- Pace: not recorded (`tools/pace.py --record` would store the 04:44 files again). Last recorded at 05:12.
+- Alerts: monitor alerts 10:48-10:52; my alert 09:13. None new this check.
+- Run report: not pushed (`ctl-push` cannot reach the game).
+- Not done: no game action (the page is hung, not closed; a reload or relaunch is Ken's or needs his go), no code change, no number review (game not answering), no DevTools `Input.*`.
+- Model: Haiku 5.5.
+
 **2026-12-23 11:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 6.5h. Steam game process alive (pid 69217, not closed, so the watchdog does not relaunch); the game page is hung: DevTools 9222 answers `/json/version` but `Runtime.evaluate` (game_terminal `ps`) times out; Remote API `connected: false`; run page 8790 reads a save from 04:44 only. No save or money read since 04:45. No install (none advised), no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert from this check: Ken was told at 09:13 and the monitor sent Remote API / saving / money alerts at 10:48-10:52.**
 
 - Did not stand aside: last commit 09:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.

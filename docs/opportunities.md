@@ -5,6 +5,15 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-23 05:12 check-in: tactics review after the BN13 install (auto, 04:13; the fifth auto install since 12-20)
+
+- Is the tactic working by the numbers? The install path works: verdict 04:13:45, backup ok, confirmed 04:14:53, count 73 -> 76 (readiness 04:43). The wait was shorter than the 03:12 review expected (computed about 06:20; the verdict came at 04:13), so the gang-minimum estimate is not reliable and the next estimate should be read from the advisor each time, not extrapolated.
+- Per-install gain: not measured. The multiplier went from 99.7 (03:12) to 131 (04:44). That is a rise across one install, but the game was not answering after 04:45, so there is no post-install reading past 04:44 to compare. The +11.7 per install from pace.py is computed, not measured.
+- Net worth $217t (03:12) vs $36.9t (04:44) is the largest unexplained number this cycle. Not a tactic result until it is explained.
+- What else could be tried: none to decide until the game answers. Candidates, unchanged: a shorter gang-minimum wait only if the advisor's own verdict logic allows it (not changed here); a per-install cash reading taken at a fixed time after each reset, so the gain per install is measured the same way each cycle.
+- What will be measured to decide: after the game is back, (1) the multiplier and cash at the first read after the next install, against the 04:44 values; (2) the time from each `resetAt` to the next verdict, to check the wait estimate.
+- Blocked: the disconnect (code 1001 at 04:45) means no live reading since 04:44. Ken has been alerted (05:13).
+
 ## 2026-12-23 03:12 check-in: tactics review after the BN13 install (auto, 02:21; the fourth auto install since 12-20)
 
 - Is the tactic working by the numbers? Yes for the path: the verdict came at 02:20:55 after a confirm that had been waiting since 01:42, the backup `saves/pre-install-auto-20261223-0220.json.gz` was ok, the command exited 0 at 02:21:04 and INSTALLED was confirmed at 02:22:04 (resetAt 1798004757400 -> 1798017656378). The graft that held the cycle (BitRunners Neurolink, 01:07) ended at 02:20:06, 49 s before the verdict, so it did not delay the install this time (contrast 12-22 13:11). The cycle ran 22:47 to 02:21 (3.6h, computed), against 4.7h before.

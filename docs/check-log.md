@@ -1,3 +1,17 @@
+**2026-12-22 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 18:03 (verdict install from 17:57; backup ok): installed 55 -> 64; advisor WAIT for the gang minimum (2.9h more at 19:11, next verdict about 22:05, computed); no finish (none in the route); Ken notified.**
+
+- Did not stand aside: last commit 17:13 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 19:11 `connected: true` (`connection_count` 3). `ctl-pull` ok (31 files, `failed` and `missing` empty). `game_terminal.py "ps"` (19:12): resident set running plus batch jobs. No close since 00:02:57 (`runtime/game_closes.log`).
+- Install: `runtime/autoinstall_mac.log` 17:57:34 WAIT (verdict install, confirming); 18:03:21 verdict install (BitRunners Neurolink named, +2.6%/h under the cycle's +20.8%/h); backup `saves/pre-install-auto-20261222-1802.json.gz` ok; 18:03:31 command exit 0; 18:04:31 INSTALLED confirmed (`resetAt` 1797971557115 -> 1797987803088). Readiness installedCount 64, queued 0. Names bought not read. Row 22 added to STATE.md's install table.
+- Graft: none running (`runtime/graft_status.json` 19:11); last graft ended 13:31.
+- Advisor: wait, "gang cycle minimum: 2.9h more before an install (min 4h); waiting to join Daedalus"; batchValue 0; next candidate BitRunners Neurolink (6.5h at its rate, computed by the advisor). Next verdict about 22:05 (computed). The 17:12 estimate (17:33) was 24 minutes early (verdict 17:57).
+- Pace (`tools/pace.py --record`, 19:12): count 64/30 (+9); hacking 1579 of 2500, multiplier 16.6 (hacking_exp 20.2), 17:12 was 1177 and 10.9; net worth $41.7b of $100b. No endgame block (no BN13 target in `profiles/bn13/pace.json`, ETA unknown). Gate: multiplier 16.6, +1.82 per install (x1.31) over 8 installs at 9.6h each (computed). The multiplier rise spans the install; no reading between 17:12 and 18:03. No `ALERT:` lines.
+- Cash, unexplained: pace history $59.2B (13:13), $4.0B (15:12), $2.2T (17:12), $41.7B (19:11); advisor money $2.35T (17:11) to $491B (19:11). Cause not checked; see the tactics review.
+- Route: "Next finish: none yet"; no node after 13 in the table. No finish; World Daemon not ready (hacking 1579 of 2500).
+- Tactics review written at the top of `docs/opportunities.md`.
+- Not done: no finish; no launch, reload or quit of the game; no code change; no number review; no install by hand.
+- Model: Haiku 5.5.
+
 **2026-12-22 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 55 (unchanged since the 13:33 auto install); no graft running; advisor WAIT for the gang minimum (next verdict about 17:33, computed); no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 15:12 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.

@@ -1,3 +1,15 @@
+**2026-12-22 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 22:47 (verdict 22:45:56, backup ok): readiness installedCount 69 at 23:11; advisor WAIT for Daedalus favor (55 of 150, 5.8h left, computed); OmniTek InfoLoad GRAFT RUNNING (started 22:54:58); no finish (Red Pill not owned; route "Next finish: none yet"); no alert needed.**
+
+- Did not stand aside: last commit 21:13 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 23:12 `connected: true`; `ctl-pull` ok (31 files, none failed or missing). No close since 12-21 11:33; no relaunch since 00:02. Run page and DevTools not queried (sandbox approval for `curl` not granted; not worked around). Alarms: not read.
+- Install: auto 22:45:56 verdict (BitRunners Neurolink named); backup `saves/pre-install-auto-20261222-2245.json.gz` ok; exit 0 at 22:46:05; INSTALLED confirmed 22:47:05. Readiness installedCount 69 at 23:11 (65 at 21:12); the log shows only the 22:47 install since 18:04, so the +4 is flagged, not explained. Install table row 23 added.
+- Graft: OmniTek InfoLoad started 22:54:58 ($8.6B; about 0.3h in at 23:11); decision null.
+- Pace (23:12): count 69/30; hacking 7364 of 2500 (World Daemon requirement met); multiplier 54.3 (21:12: 21.1); net worth $45.3t of $100b. No endgame block; gate: +5.82 per install (x1.45) over 9 installs at 9.1h each (computed). No `ALERT:` lines.
+- Cash, still unexplained (advisor money $781T at 21:12; OmniTek `cashBefore` $13.3T at 23:11). Tactics review at top of `docs/opportunities.md`.
+- World Daemon: NOT ready (no The Red Pill owned; route "Next finish: none yet"). No finish.
+- Not done: no finish; no launch, reload or quit; no code change; no number review (time); no install by hand; no notification (auto install, not a decision for Ken).
+- Model: Haiku 5.5.
+
 **2026-12-22 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; installed 65 (64 at the 18:03 auto install; one more since, source not in the install log); QLink GRAFT RUNNING (started about 20:59); advisor WAIT for the gang minimum (next verdict about 22:05, computed); no finish (none in the route); no alert needed.**
 
 - Did not stand aside: last commit 19:14 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.

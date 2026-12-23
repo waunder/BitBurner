@@ -5,6 +5,15 @@ for flaws and opportunities"). Newest first. Each entry: finding, evidence, expe
 The 2-hourly check reviews this once per cycle (first run after an install).
 
 
+## 2026-12-22 23:12 check-in: tactics review after the BN13 install (auto, 22:47; the third auto install since 12-20)
+
+- Is the tactic working by the numbers? Yes for the path: the verdict came at 22:45:56 (the 22:08 WAIT had been the confirm), the backup `saves/pre-install-auto-20261222-2245.json.gz` was ok, the command exited 0 at 22:46:05 and INSTALLED was confirmed at 22:47:05 (resetAt 1797987803088 -> 1798004757400). The cycle ran 18:04 to 22:47 (4.7h, computed), against 4.5h for the cycle before. The verdict came 40 minutes after the 22:05 estimate from 19:12 (computed; the advisor's 4h floor was the reason it was late, not measured further).
+- The gang minimum still sets the wait. At 23:11 the advisor reads "waiting for Daedalus favor 55 of 150, 5.8h left", with the next candidate SPTN-97 Gene Modification (rep gap 1.24M, 14.7h, computed).
+- Gain per install: the readiness file reads installedCount 69 at 23:11, but `autoinstall_mac.log` records only one install since 18:04 (22:47). The count rose 65 (21:12) to 69 (23:11), so either three installs happened outside the log or the count source differs. Not resolved; flagged, not assumed.
+- Cash: the advisor's money was $781T at 21:12 and the QLink graft started with `cashBefore` $658T; the OmniTek InfoLoad graft (started 22:54:58, $8.6B, cashBefore $13.3T at 23:11) reads cash $37.4T at 23:11. Net worth $45.3T (pace). The 19:12 swing is still unexplained and this range again moves by 10x between reads, so cash is still not a usable gate.
+- What else could be tried? (1) Resolve the installedCount gap: compare `augmentation_readiness.json` `installedCount` with `aug_install_status.json` after each install. (2) Keep the wait decision measurable: log the advisor's reason at each WAIT line. (3) The graft (QLink at 20:59, OmniTek at 22:55) is now holding the cycle's installs on several occasions; a measure of how many minutes graft holds cost each cycle would say whether to reorder.
+- What will be measured to decide: the multiplier read just before the next install (about 05:00, computed from the advisor's 5.8h at 23:11) and just after; the installedCount vs the log at each install; the graft start and finish times against the verdicts.
+
 ## 2026-12-22 19:12 check-in: tactics review after the BN13 install (auto, 18:03; the second auto install since 12-20)
 
 - Is the tactic working by the numbers? Yes for the path: the auto install went through with no home-RAM refusal (the last refusal was 01:00 on 12-22). Verdict install 17:57:34, confirmed 18:03:21 after the 300 s hold, backup ok, command exit 0 at 18:03:31, INSTALLED 18:04:31; count 55 -> 64. No graft held it this time (the last graft ended 13:31). The cycle ran 13:33 to 18:03 (4.5h, computed), against 6.33h for the cycle before.

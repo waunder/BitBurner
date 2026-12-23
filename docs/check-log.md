@@ -1,3 +1,16 @@
+**2026-12-23 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 4.5h. Steam game process alive (pid 69217, not closed, so no relaunch); Remote API `connected: false`; DevTools 9222 and the run page 8790 not answered from this session; in-game `ps` timed out. No save or money read since 04:45. Alert sent to Ken 09:13. No install (none advised; readiness last read 04:44), no finish (route "Next finish: none yet"), no launch, reload or quit.**
+
+- Did not stand aside: last commit 05:14; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 09:12 `connected: false`, `last_disconnected_at_ms` 1798026313090 (04:45:13), code 1001, no reason; `ctl-pull` last failed on `mcp_status.json`. `game_terminal.py "ps"` timed out (websocket). The watchdog does not act on a live but unresponsive page, which is why there was no relaunch. `runtime/game_closes.log` has no entry since 12-22 00:02; `runtime/watchdog_mac.log` has no relaunch since then.
+- Install: no `autoinstall:` line since 04:14:53 (INSTALLED, 73 -> 76). Nothing pending.
+- Graft: `runtime/graft_status.json` (04:44:47): nextSENS Gene Modification grafting since 04:17:46 ($5.8B). Not re-read since the disconnect.
+- Pace: not recorded (`tools/pace.py --record` would store the 04:44 files as a new reading). Last recorded in the 05:12 entry below.
+- World Daemon: not ready to finish. `docs/route.md` "Next finish: none yet"; a graft is running. No finish.
+- Alerts: four already sent this outage (04:48, 04:51, 04:52, 05:13); one more at 09:13 with the duration.
+- Run report: not pushed (`ctl-push` cannot reach the game).
+- Not done: no finish, no game action, no code change, no number review, no DevTools or run-page query (the sandbox asked for approval on the `curl` calls; not worked around).
+- Model: Haiku 5.5.
+
 **2026-12-23 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE BUT DISCONNECTED since 04:45 (code 1001). Game process alive, not closed; Remote API and in-game terminal not answering; no save or money since 04:45 (monitor alerts 04:48, 04:51, 04:52); alert sent to Ken 05:13. AUTO INSTALL 04:13 (verdict 04:13:45, backup ok): installed 73 -> 76 (readiness 04:43). nextSENS Gene Modification grafting since 04:17:46 ($5.8B), status last read 04:44. No finish (route "Next finish: none yet").**
 
 - Did not stand aside: last commit 03:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`. The 04:12 check-in left no entry or commit.

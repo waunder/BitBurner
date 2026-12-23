@@ -1,3 +1,18 @@
+**2026-12-23 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 02:21 (verdict 02:20:55, backup ok): readiness installedCount 71 (01:11) -> 73 (03:11); SPTN-97 GENE MODIFICATION GRAFT RUNNING (started 02:30:57; $14.6B); advisor WAIT 3.2h for the gang minimum (next verdict about 06:20, computed); no finish (Red Pill not owned; route "Next finish: none yet"); no alert needed.**
+
+- Did not stand aside: last commit 01:13 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 03:12 `connected: true` (connection_count 3). `ctl-pull` ok (`failed` and `missing` empty). No close since 12-22 00:02:57 (`runtime/game_closes.log`). `game_terminal.py "ps"` not re-read this run.
+- Install: auto path (not by hand): verdict install 02:20:55 (SPTN-97 Gene Modification named); backup `saves/pre-install-auto-20261223-0220.json.gz` ok; command exit 0 at 02:21:04; INSTALLED confirmed 02:22:04. Readiness installedCount 73 (03:11), queued none. `aug_install_status.json` does not exist, so the bought names were not read. Row 24 added to the install table.
+- Graft: `runtime/graft_status.json` (03:11): Neurolink finished 02:20:06; SPTN-97 Gene Modification grafting since 02:30:57 ($14.6B). Decision null, blocked "already grafting". Not finished.
+- Pace (`tools/pace.py --record`, 03:12): count 73/30 (+2); hacking 15169 of 2500, multiplier 99.7 (01:12 was 71.3). Regrowth since the 02:21 reset is faster than the last cycle; flagged, not explained. No endgame block (no BN13 target in `profiles/bn13/pace.json`, ETA unknown). Gate: multiplier 99.7, +9.78 per install (x1.48) over 10 installs at 8.5h each (computed by pace.py). No `ALERT:` lines.
+- Cash, unexplained: advisor money $366T, graft `cash` $393T (03:11); net worth $217t (pace). Not checked; see the tactics review.
+- World Daemon: NOT ready (no The Red Pill in the 73 owned); route "Next finish: none yet". No finish.
+- Alarms: not read. The sandbox refused the `curl` checks of DevTools `127.0.0.1:9222` and the run page `127.0.0.1:8790` this run; not worked around.
+- Tactics review: written at the top of `docs/opportunities.md` (first check-in after the 02:21 install).
+- Run report: `runtime/run_report.json` pushed with `ctl-push` (ok, 03:12).
+- Not done: no finish; no launch, reload or quit of the game; no code change; no number review (time); no install by hand; no notification (auto install, nothing for Ken to act on now).
+- Model: Haiku 5.5.
+
 **2026-12-23 01:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected, residents running; no install since 22:47 (readiness installedCount 71 at 01:11, was 69 at 23:11); OmniTek graft finished 00:51; BITRUNNERS NEUROLINK GRAFT RUNNING (started 01:07; $13.1B); advisor WAIT for the gang minimum (1.6h more at 01:11, computed; settles 10m); no finish (Red Pill not owned; route "Next finish: none yet"); no alert needed.**
 
 - Did not stand aside: last commit 23:13 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
@@ -1061,7 +1076,8 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 | 21 | 2026-12-22 13:33 | AUTO (LaunchAgent, not by hand): verdict install 13:11 held for the graft (Cranial Signal Processors - Gen V, 12:20 to 13:31) and the confirm; 13:32:35 verdict install (Unstable Circadian Modulator named, +1.2%/h under +12.7%/h); backup `saves/pre-install-auto-20261222-1332.json.gz` ok; command exit 0 at 13:32:45; INSTALLED confirmed 13:33:45, `resetAt` 1797948772434 -> 1797971557115 (13:32:37). `aug_install_status.json` installed true, 8 bought (Netburner DMA Upgrade, Bionic Spine Upgrade, Netburner Core V2 Upgrade, PC Direct-Neural Interface, Neuralstimulator, HyperSight Corneal Implant, Synfibril Muscle, FocusWire), failed []; charger respawned as PID 31 | 46 -> 55 (BN13 count) |
 | 22 | 2026-12-22 18:03 | AUTO (LaunchAgent, not by hand): verdict install from 17:57:34 (300 s confirm); 18:03:21 verdict install (BitRunners Neurolink named, +2.6%/h under +20.8%/h); backup `saves/pre-install-auto-20261222-1802.json.gz` ok; command exit 0 at 18:03:31; INSTALLED confirmed 18:04:31, `resetAt` 1797971557115 -> 1797987803088. Names bought not read. | 55 -> 64 (BN13 count) |
 | 23 | 2026-12-22 22:47 | AUTO (LaunchAgent, not by hand): verdict install 22:45:56 (BitRunners Neurolink named, +2.3%/h under +46.8%/h); backup `saves/pre-install-auto-20261222-2245.json.gz` ok; command exit 0 at 22:46:05; INSTALLED confirmed 22:47:05, `resetAt` 1797987803088 -> 1798004757400. Names bought not read. | 65 -> 69 (readiness count; log shows one install since 18:04, unexplained +4) |
+| 24 | 2026-12-23 02:21 | AUTO (LaunchAgent, not by hand): verdict install 02:20:55 (SPTN-97 Gene Modification named, +4.1%/h under +8.6%/h); backup `saves/pre-install-auto-20261223-0220.json.gz` ok; command exit 0 at 02:21:04; INSTALLED confirmed 02:22:04, `resetAt` 1798004757400 -> 1798017656378. Names bought not read (no `aug_install_status.json`). | 71 -> 73 (readiness count; the one logged install may account for it, not verified) |
 
 ## Latest check
 
-See the top entry (2026-12-23 01:12 MST).
+See the top entry (2026-12-23 03:12 MST).

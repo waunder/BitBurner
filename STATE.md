@@ -1,3 +1,19 @@
+**2026-12-23 01:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected, residents running; no install since 22:47 (readiness installedCount 71 at 01:11, was 69 at 23:11); OmniTek graft finished 00:51; BITRUNNERS NEUROLINK GRAFT RUNNING (started 01:07; $13.1B); advisor WAIT for the gang minimum (1.6h more at 01:11, computed; settles 10m); no finish (Red Pill not owned; route "Next finish: none yet"); no alert needed.**
+
+- Did not stand aside: last commit 23:13 (2h before); the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 01:12 `connected: true` (connection_count 3, last disconnect 12-21 11:33, code 1001). `ctl-pull` ok (`failed` and `missing` empty). `game_terminal.py "ps"` (01:12): resident set running (`mcp_supervisor.js`, `mcp.js`, `graft_controller.js`, `stanek_manager.js`, `money.js`, `run_report.js`, `player_activity_controller.js` and the rest) plus stack batches. No close since 12-22 00:02 (`runtime/game_closes.log`); no relaunch since (`runtime/watchdog_mac.log`).
+- Install: no `autoinstall:` line since 22:47:05 (`runtime/autoinstall_mac.log`); no verdict install pending; no `tools/autoinstall.pause`. Backup not needed (no install). Install table: no row added.
+- Graft: `runtime/graft_status.json` (ts 01:12): grafting BitRunners Neurolink, started 01:07 (`startedAt` 1798013223481), price $13.1B, cashBefore $4.35e15. Last finished 00:51 (OmniTek InfoLoad, `lastFinishedAt` 1798012262745). Decision null, blocked "already grafting". Not finished at this check.
+- Install count: readiness `installedCount` 71 (ts 01:11). The +2 since 23:11 is partly explained: OmniTek's graft finished at 00:51 (+1). The other +1 has no source in the install log or graft status: flagged, not verified.
+- Pace (`tools/pace.py --record`, 01:12): count 71/30 (+2 since 23:12 reading of 69); hacking 11368 of 2500, multiplier 71.3 (hacking_exp 72.4; 23:12 was 54.3); net worth $4.34e+03t of $100b (23:12 was $45.3t). No endgame block (no BN13 target in `profiles/bn13/pace.json`, ETA unknown). Gate: multiplier 71.3, +7.71 per install (x1.49) over 9 installs at 9.1h each (computed by pace.py). No `ALERT:` lines.
+- Cash, reading changed by two orders of magnitude since 23:12 ($45.3T to $4.34 quadrillion in pace; advisor money $4.54e15 at 01:11). Both are in the game's own unit, and the graft `cashBefore` agrees with them, so this is a measured rise, not a unit error (cause not checked; the next tactics review should look at it).
+- World Daemon: NOT ready. `augmentation_readiness.json` owned list has no The Red Pill; route "Next finish: none yet" (`docs/route.md`; BN13 run 1 is the only row). No finish.
+- Alarms: not read. `curl` to the run page `127.0.0.1:8790/api/state` and DevTools `127.0.0.1:9222` needs approval in this session and was not granted, so they were not queried and not worked around.
+- Tactics review: not written this run (no install since the review at 23:12; due after the next install).
+- Run report: `runtime/run_report.json` written and pushed with `ctl-push` (see below).
+- Not done: no finish; no launch, reload or quit of the game; no code change; no number review (time); no install; no notification (nothing for Ken to act on now).
+- Model: Haiku 5.5.
+
 **2026-12-22 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 LIVE, connected; AUTO INSTALL at 22:47 (verdict 22:45:56, backup ok): readiness installedCount 69 at 23:11; advisor WAIT for Daedalus favor (55 of 150, 5.8h left, computed); OmniTek InfoLoad GRAFT RUNNING (started 22:54:58); no finish (Red Pill not owned; route "Next finish: none yet"); no alert needed.**
 
 - Did not stand aside: last commit 21:13 (2h before); the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; `tools/*.pause` none.
@@ -1048,4 +1064,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-22 23:12 MST).
+See the top entry (2026-12-23 01:12 MST).

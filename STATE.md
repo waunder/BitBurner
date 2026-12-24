@@ -1,3 +1,14 @@
+**2026-12-24 01:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 20.5h. Game process alive (pid 69217, not closed, so the watchdog has nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 on 12-23 and nothing has changed since 23:12 except the duration.**
+
+- Did not stand aside: last commit 23:13; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 01:12 `connected: false`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). Process 69217 alive (started 12-22 00:00:06). DevTools `curl` to 9222 and run page 8790 were held for approval this run; not worked around, so the game was not re-read. `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` last `relaunch:` line 12-22 00:02:57.
+- Install: last `autoinstall:` line 12-23 04:14:53 (INSTALLED, 73 -> 76). No `tools/autoinstall.pause`. Nothing pending.
+- Finish: none; route "Next finish: none yet"; last save (04:44) showed The Red Pill installed and a graft running, which is unverified now.
+- Pace: not recorded (`tools/pace.py --record` would store the 04:44 files again). Last recorded 05:12 on 12-23.
+- Run report: not pushed (game unreachable).
+- Not done: no game action (the page is hung, not closed; reconnect is Ken's or needs his go), no code change, no number review.
+- Model: Haiku 5.5.
+
 **2026-12-23 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 18.5h. Game process alive (pid 69217, not closed, so the watchdog has nothing to relaunch); the in-game terminal still times out. No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and nothing has changed since 21:12 except the duration.**
 
 - Did not stand aside: last commit 21:13; the two uncommitted files date from 12-16; no `tools/*.pause`.

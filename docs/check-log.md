@@ -1,3 +1,11 @@
+**2026-12-23 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 12.5h; Steam game alive (pid 69217, not closed); in-game terminal still times out; no install, no finish, no action on the game; no new alert.**
+
+- Game: `ctl-status` 17:12 `connected: false`; DevTools 9222 answers; run page 8790 `savedAt` 04:44:10 (node 13, money $54.0T, installed 76, Red Pill installed, hacking 19360, nextSENS graft in progress at 04:44). Nothing newer is readable.
+- Finish: not ready to verify (graft status at the last save was "running"; game cannot be read). Route "Next finish: none yet". No finish.
+- Install: none since 04:14:53; none pending.
+- Not done: no launch, reload or quit; no code change; no run report push; no pace record.
+- Model: Haiku 5.5.
+
 **2026-12-23 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 10.5h. Steam game process alive (pid 69217, not closed, so the watchdog does not relaunch). The game page is still hung: `tools/game_terminal.py "ps"` times out in Runtime.evaluate; Remote API `connected: false`. No save or money read since 04:44. No install (none advised), no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and the monitor sent Remote API / saving / money alerts at 10:48-10:52.**
 
 - Did not stand aside: last commit 13:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.

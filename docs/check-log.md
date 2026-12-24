@@ -1,3 +1,14 @@
+**2026-12-24 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 32.5h. Game process alive (pid 69217, started 12-22 00:00:06, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (13:12): the reconnect is his, in Steam Options → Remote API; the last alerts before this were 12-23 07:12 and 09:13.**
+
+- Did not stand aside: last commit 11:13; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 13:12 (checked_at 1798143136804) `connected: false`, health `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). `ps` shows pid 69217 alive. DevTools `curl` (9222) and the run-page query were not run: this session's approval refused the combined command, and they were not worked around. `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` last `relaunch:` line 12-22 00:02:57.
+- Install: last `autoinstall:` line 12-23 04:14:53 (INSTALLED, 73 -> 76). No `tools/autoinstall.pause`. Nothing pending.
+- Finish: none; route "Next finish: none yet". The last save (04:44) showed The Red Pill installed and a nextSENS graft running; unverified since, so no ready-to-finish claim.
+- Pace: not recorded (`tools/pace.py --record` would store the 04:44 files again; ctl-pull failed). Last recorded 05:12 on 12-23.
+- Run report: not pushed (game unreachable).
+- Not done: no game action, no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-24 11:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 30.5h. Game process alive (pid 69217, started 12-22 00:00:06, not closed, so nothing to relaunch). The page does not answer Runtime.evaluate (the in-game terminal timed out at 09:12 and at this check). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was re-alerted at 07:12 and 09:13 on 12-23; nothing has changed since except the duration.**
 
 - Did not stand aside: last commit 09:13; the two uncommitted files date from 12-16; no `tools/*.pause`.

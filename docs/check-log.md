@@ -1,3 +1,13 @@
+**2026-12-24 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 28.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was re-alerted at 07:12 and nothing has changed since except the duration.**
+
+- Did not stand aside: last commit 07:13; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 09:12 (checked_at 1798128737161) `connected: false`, health `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). `curl` to DevTools 9222 and run page 8790 were refused by this session's approval again; not worked around. `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` last `relaunch:` line 12-22 00:02:57.
+- Install: last `autoinstall:` line 12-23 04:14:53 (INSTALLED, 73 -> 76). No `tools/autoinstall.pause`. Nothing pending.
+- Finish: none; route "Next finish: none yet". The last save (04:44) showed The Red Pill installed and a graft running; unverified since.
+- Pace: not recorded (ctl-pull failed; the 04:44 save is the last one). Run report: not pushed (game unreachable).
+- Not done: no game action (reconnect is Ken's, through Steam Options → Remote API), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-24 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 26.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish, no launch, reload or quit. Ken re-alerted at 07:12 (the reconnect is his, Steam Options → Remote API).**
 
 - `ctl-status` 07:12 `connected: false`, health `game_disconnected`, code 1001, `last_disconnected_at_ms` 1798026313090. DevTools 9222 and run page 8790 refused by approval; not queried. Install: nothing pending (last 12-23 04:14:53). Finish: none. Pace and run report: not recorded (game unreachable). Model: Haiku 5.5.

@@ -1,4 +1,4 @@
-**2026-12-24 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 26.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Ken was re-alerted at 07:12 (first re-alert since 09:13 on 12-23): the reconnect is his, in Steam Options → Remote API.**
+**2026-12-24 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 28.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish, no launch, reload or quit. No new alert: Ken was re-alerted at 07:12; the reconnect is his, in Steam Options → Remote API.**
 
 - Did not stand aside: last commit 05:13; the two uncommitted files date from 12-16; no `tools/*.pause`.
 - Game: `ctl-status` 07:12 (checked_at 1798121534916) `connected: false`, health `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001; `last_pull_pass` failed on `mcp_status.json`. `curl` to DevTools 9222 and run page 8790 were refused by this session's approval again; not worked around. Process 69217 alive (started 12-22 00:00:06, `--remote-debugging-port=9222`). Watchdog logs: nothing since 12-22 00:02:57.
@@ -1236,4 +1236,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-23 19:12 MST).
+See the top entry (2026-12-24 09:12 MST).

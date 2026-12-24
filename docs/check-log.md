@@ -1,3 +1,14 @@
+**2026-12-23 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 18.5h. Game process alive (pid 69217, not closed, so the watchdog has nothing to relaunch); the in-game terminal still times out (`game_terminal.py "ps"`, websocket timeout at 23:12). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and nothing has changed since 21:12 except the duration.**
+
+- Did not stand aside: last commit 21:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 23:12 `connected: false`, `last_disconnected_at_ms` 1798026313090 (04:45:13), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` last `relaunch:` line 12-22 00:02:57. Nothing pending for the watchdog. The DevTools `curl` to 9222 and the run page `curl` to 8790 were refused by this session's approval again, so they were not queried and not worked around. The last run-page read is still the 04:44 save.
+- Install: no `autoinstall:` line since 04:14:53 (INSTALLED, 73 -> 76). No `tools/autoinstall.pause`. Nothing pending.
+- Finish: the 04:44 save showed The Red Pill installed and hacking 19360 of 2500, with a graft running; that graft's state cannot be read, so "no graft running" is unverified. Route "Next finish: none yet". No finish.
+- Pace: not recorded (`tools/pace.py --record` would store the 04:44 files again). Last recorded at 05:12.
+- Run report: not pushed (`ctl-push` cannot reach the game).
+- Not done: no game action (the page is hung, not closed; a reconnect or reload is Ken's, or needs his go), no code change, no number review, no DevTools `Input.*`, no commit of the two 12-16 files (not this check's work).
+- Model: Haiku 5.5.
+
 **2026-12-23 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 16.5h. The game page is still hung: `tools/game_terminal.py "ps"` times out in Runtime.evaluate at 21:12. No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and the monitor sent alerts at 10:48-10:52; nothing has changed since 19:12 except the duration.**
 
 - Did not stand aside: last commit 19:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.

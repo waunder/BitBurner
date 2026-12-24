@@ -1,3 +1,14 @@
+**2026-12-23 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 18.5h. Game process alive (pid 69217, not closed, so the watchdog has nothing to relaunch); the in-game terminal still times out. No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and nothing has changed since 21:12 except the duration.**
+
+- Did not stand aside: last commit 21:13; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 23:12 `connected: false`, code 1001, `last_disconnected_at_ms` 1798026313090 (04:45:13); `ctl-pull` failed on `mcp_status.json`. `runtime/game_closes.log` and `runtime/watchdog_mac.log` show nothing since 12-22 00:02:57. DevTools 9222 and run page 8790 `curl` refused by this session's approval; not worked around. Last run-page read is the 04:44 save.
+- Install: no `autoinstall:` line since 04:14:53 (73 -> 76). Nothing pending.
+- Finish: "Next finish: none yet"; a 04:44 graft was running and its state is unverified. No finish.
+- Pace: not recorded (would store the 04:44 files again). Last recorded 05:12.
+- Run report: not pushed (game unreachable).
+- Not done: no game action, no code change, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-23 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 16.5h. The game page is still hung: `tools/game_terminal.py "ps"` times out in Runtime.evaluate at 21:12. No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and the monitor sent alerts at 10:48-10:52; nothing has changed since 19:12 except the duration.**
 
 - Did not stand aside: last commit 19:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.

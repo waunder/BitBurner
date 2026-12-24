@@ -1,3 +1,12 @@
+**2026-12-24 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 26.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Ken was re-alerted at 07:12 (first re-alert since 09:13 on 12-23): the reconnect is his, in Steam Options → Remote API.**
+
+- Did not stand aside: last commit 05:13; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 07:12 (checked_at 1798121534916) `connected: false`, health `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001; `last_pull_pass` failed on `mcp_status.json`. `curl` to DevTools 9222 and run page 8790 were refused by this session's approval again; not worked around. Process 69217 alive (started 12-22 00:00:06, `--remote-debugging-port=9222`). Watchdog logs: nothing since 12-22 00:02:57.
+- Install: last `autoinstall:` line 12-23 04:14:53 (INSTALLED, 73 -> 76). Nothing pending. Finish: none.
+- Pace: not recorded (ctl-pull failed; the 04:44 save is the last one). Run report: not pushed (game unreachable).
+- Not done: no game action, no code change, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-24 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 24.5h. Game process alive (pid 69217, started 12-22 00:00:06, not closed, so the watchdog has nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 on 12-23 and nothing has changed since 03:12 except the duration.**
 
 - Did not stand aside: last commit 03:13; the two uncommitted files date from 12-16; no `tools/*.pause`. The only other `claude -p` process is this run.

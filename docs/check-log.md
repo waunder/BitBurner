@@ -1,3 +1,7 @@
+**2026-12-24 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 26.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish, no launch, reload or quit. Ken re-alerted at 07:12 (the reconnect is his, Steam Options → Remote API).**
+
+- `ctl-status` 07:12 `connected: false`, health `game_disconnected`, code 1001, `last_disconnected_at_ms` 1798026313090. DevTools 9222 and run page 8790 refused by approval; not queried. Install: nothing pending (last 12-23 04:14:53). Finish: none. Pace and run report: not recorded (game unreachable). Model: Haiku 5.5.
+
 **2026-12-24 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 24.5h. Game process alive (pid 69217, started 12-22 00:00:06, not closed, so the watchdog has nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 on 12-23 and nothing has changed since 03:12 except the duration.**
 
 - Did not stand aside: last commit 03:13; the two uncommitted files date from 12-16; no `tools/*.pause`. The only other `claude -p` process is this run.

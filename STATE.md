@@ -1,3 +1,14 @@
+**2026-12-23 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 14.5h. Steam game process alive (pid 69217, not closed, so the watchdog has nothing to relaunch). The in-game terminal still times out (`game_terminal.py ps`, Runtime.evaluate). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13 and the monitor sent alerts at 10:48-10:52; nothing has changed since 17:12 except the duration.**
+
+- Did not stand aside: last commit 17:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 19:12 `connected: false`, `last_disconnected_at_ms` 1798026313090 (04:45:13), code 1001, no reason. `ctl-pull` last pass failed on `mcp_status.json` (nothing pulled). DevTools `curl` to 9222 needed approval this run, so it was not re-run. `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` last `relaunch:` line 12-22 00:00-00:02.
+- Install: no `autoinstall:` line since 04:14:53 (INSTALLED, 73 -> 76). No `tools/autoinstall.pause`. Nothing pending.
+- Finish: the 04:44 save showed The Red Pill installed and hacking 19360 of 2500, with a graft running; the game cannot be read now, so "no graft running" is unverified. Route "Next finish: none yet". No finish.
+- Pace: not recorded (`tools/pace.py --record` would store the 04:44 files again). Last recorded at 05:12.
+- Run report: not pushed (`ctl-push` cannot reach the game).
+- Not done: no reload or reconnect (the page is hung, not closed; reconnect through Options → Remote API is Ken's, or needs his go), no code change, no number review, no DevTools `Input.*`.
+- Model: Haiku 5.5.
+
 **2026-12-23 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 (code 1001), about 12.5h. Steam game process alive (pid 69217, not closed, so the watchdog does not relaunch). The game page is still hung: `tools/game_terminal.py "ps"` times out in Runtime.evaluate at 17:13. Remote API `connected: false`. No save or money read since 04:44. No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was told at 09:13, and nothing has changed since except the duration.**
 
 - Did not stand aside: last commit 15:13; the two uncommitted files (`rehearse.py`, `acceleration-survey-2026-12-16.md`) date from 12-16; no `tools/*.pause`.
@@ -1160,4 +1171,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-23 15:12 MST).
+See the top entry (2026-12-23 19:12 MST).

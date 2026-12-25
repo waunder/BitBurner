@@ -1,3 +1,8 @@
+**2026-12-25 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 48.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 01:12; nothing changed but the duration.**
+
+- Ctl-status 05:12 (checked_at 1798200733649): `connected: false`, `game_disconnected`, code 1001, no reason; `last_pull_pass` failed on `mcp_status.json`. DevTools 9222 `curl` held for approval; run page 8790 not re-read. Watchdog logs: nothing since 12-22 00:02:57. Install: last 12-23 04:14:53 (73 -> 76), nothing pending. Finish: none. Pace and run report: not recorded or pushed (game unreachable).
+- Model: Haiku 5.5.
+
 **2026-12-25 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 46h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 01:12; nothing changed but the duration.**
 
 - Ctl-status 03:12 (checked_at 1798193532641): `connected: false`, `game_disconnected`, code 1001, no reason; `last_pull_pass` failed on `mcp_status.json`. DevTools 9222 `curl` held for approval; run page 8790 not re-read. Watchdog logs: nothing since 12-22 00:02:57. Install: last 12-23 04:14:53 (73 -> 76), nothing pending. Finish: none. Pace and run report: not recorded or pushed (game unreachable).

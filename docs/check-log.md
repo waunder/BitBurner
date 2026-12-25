@@ -1,3 +1,13 @@
+**2026-12-25 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 50.5h. Game process alive (pid 69217, elapsed 3-07:12, `--remote-debugging-port=9222`, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (07:12, about 6h after 01:12): the reconnect is his, in Steam Options → Remote API.**
+
+- Did not stand aside: last commit 05:12; the two uncommitted files date from 12-16; no `tools/*.pause`; the `runtime/.checkin.lock` and `tools/checkin_launch.sh` process are this run's own launcher.
+- Game: `ctl-status` 07:12 (checked_at 1798207932591) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). Daemon up (uptime about 95h). DevTools `curl` to 9222 was held for approval again (no workaround); run page 8790 not queried. Last run-page state: the 04:44 save.
+- Watchdog: `runtime/game_closes.log` and `runtime/watchdog_mac.log` last `relaunch:` entry 12-22 00:02:57; nothing new. Install: last `autoinstall:` 12-23 04:14:53 (73 -> 76); nothing pending; advisor verdict unreadable while disconnected.
+- Finish: none; the 04:44 save showed The Red Pill installed and a graft running, unverified since, so no ready-to-finish claim.
+- Pace and run report: not recorded or pushed (game unreachable).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-25 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 48.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 01:12; nothing changed but the duration.**
 
 - Ctl-status 05:12 (checked_at 1798200733649): `connected: false`, `game_disconnected`, code 1001, no reason; `last_pull_pass` failed on `mcp_status.json`. DevTools 9222 `curl` held for approval; run page 8790 not re-read. Watchdog logs: nothing since 12-22 00:02:57. Install: last 12-23 04:14:53 (73 -> 76), nothing pending. Finish: none. Pace and run report: not recorded or pushed (game unreachable).

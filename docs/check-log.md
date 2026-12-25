@@ -1,3 +1,7 @@
+**2026-12-24 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 38.5h. Game process alive (pid 69217, elapsed 2-19:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: last alert was 17:12; nothing has changed since except the duration.
+
+- Ctl-status 19:12 (checked_at 1798164735247): `connected: false`, `game_disconnected`, code 1001, no reason; `last_pull_pass` failed on `mcp_status.json`. DevTools 9222 and run page 8790 were held for approval, so not queried. Watchdog logs: nothing since 12-22 00:02:57. Install: last 12-23 04:14:53 (73 -> 76), nothing pending. Finish: none. Pace and run report: not recorded or pushed (game unreachable).
+
 **2026-12-24 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 36.5h. Game process alive (pid 69217, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (17:12): the reconnect is his, in Steam Options → Remote API; last alert before this was 13:12.**
 
 - Did not stand aside: last commit 15:12; the two uncommitted files date from 12-16; no `tools/*.pause`.

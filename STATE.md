@@ -1,10 +1,10 @@
-**2026-12-25 01:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 45h. Game process alive (pid 69217, elapsed 3-01:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (01:12, 4h after 21:12): the reconnect is his, in Steam Options → Remote API.**
+**2026-12-25 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 46h. Game process alive (pid 69217, elapsed 3-03:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 01:12 (2h ago); nothing has changed but the duration. The reconnect is his, in Steam Options → Remote API.**
 
-- Did not stand aside: last commit 23:12; the two uncommitted files date from 12-16; no `tools/*.pause`.
-- Game: `ctl-status` 01:12 (checked_at 1798186334070) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). Daemon up (uptime about 89h). DevTools `curl` to 9222 was held for approval again; not worked around, so the run page 8790 was not re-read. Last run-page state: the 04:44 save.
-- Watchdog: `runtime/game_closes.log` and `runtime/watchdog_mac.log` last entries 12-22 00:02:57; nothing new. Install: last `autoinstall:` 12-23 04:14:53 (73 -> 76); nothing pending.
+- Did not stand aside: last commit 01:12; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 03:12 (checked_at 1798193532641) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). Daemon up (uptime about 91h). DevTools `curl` to 9222 was held for approval again; not worked around, so the run page 8790 was not re-read. Last run-page state: the 04:44 save.
+- Watchdog: `runtime/game_closes.log` and `runtime/watchdog_mac.log` last entries 12-22 00:02:57; nothing new. Install: last `autoinstall:` 12-23 04:14:53 (73 -> 76); nothing pending; the advisor verdict cannot be read while disconnected.
 - Finish: none; the 04:44 save showed The Red Pill installed and a graft running, unverified since, so no ready-to-finish claim.
-- Pace and run report: not recorded or pushed (game unreachable; the 04:44 save is the last one).
+- Pace and run report: not recorded or pushed (game unreachable; `tools/pace.py --record` would store the 04:44 files again).
 - Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
 - Model: Haiku 5.5.
 

@@ -1,3 +1,10 @@
+**2026-12-24 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 36.5h. Game process alive (pid 69217, elapsed 2-17:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (17:12): the reconnect is his, in Steam Options → Remote API; last alert before this was 13:12.**
+
+- Did not stand aside: last commit 15:12; the two uncommitted files date from 12-16; no `tools/*.pause`.
+- Game: `ctl-status` 17:12 `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). DevTools 9222 and the run page were not queried this check (approval prompt on the combined command). `runtime/game_closes.log` last entry 12-22 00:02:57.
+- Install: last `autoinstall:` line 12-23 04:14:53 (INSTALLED, 73 -> 76). Nothing pending. Finish: none. Pace and run report: not recorded or pushed (game unreachable).
+- Model: Haiku 5.5.
+
 **2026-12-24 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 34.5h. Game process alive (pid 69217, started 12-22 00:00:06, `--remote-debugging-port=9222`, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 13:12 and nothing has changed since except the duration.**
 
 - Did not stand aside: last commit 13:12; the two uncommitted files date from 12-16; no `tools/*.pause`.
@@ -1262,4 +1269,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-24 15:12 MST).
+See the top entry (2026-12-24 17:12 MST).

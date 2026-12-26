@@ -1,3 +1,13 @@
+**2026-12-26 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 76h. Game process alive (pid 69217, elapsed 4-09:12, `--remote-debugging-port=9222`, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (09:12; last before was 01:12, 8h): the reconnect is his, in Steam Options → Remote API.**
+
+- Did not stand aside: last commit 07:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `ctl-status` 09:12 (checked_at 1798301532800) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). Daemon up (uptime about 121h). DevTools `curl` to 9222 needed approval and was not worked around; run page 8790 not queried. Last run-page state: the 04:44 save.
+- Watchdog and install: no new `relaunch:` line since 12-22 00:02:57; last `autoinstall:` 12-23 04:14:53 (73 -> 76); nothing pending.
+- Finish: none; the 04:44 save showed The Red Pill installed and a graft running, unverified since, so no ready-to-finish claim.
+- Pace and run report: not recorded or pushed (game unreachable; `runtime/run_report.json` dated 12-23 05:14).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-26 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 74h. Game process alive (pid 69217, elapsed 4-07:12, `--remote-debugging-port=9222`, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 01:12 (6h ago) and nothing has changed but the duration; the reconnect is his, in Steam Options → Remote API.**
 
 - Did not stand aside: last commit 05:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

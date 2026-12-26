@@ -1,3 +1,13 @@
+**2026-12-26 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 82h. Game process alive (pid 69217, elapsed 4-15:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 09:12 (6h ago) and nothing has changed but the duration; the reconnect is his, in Steam Options → Remote API.**
+
+- Did not stand aside: last commit 13:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `ctl-status` 15:12 (checked_at 1798323134237) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). DevTools `curl` to 9222 was held for approval again (single command, not worked around); run page 8790 not queried. Last run-page state: the 04:44 save.
+- Watchdog: `runtime/game_closes.log` last entry 12-22 00:02:57; `runtime/watchdog_mac.log` 49 `relaunch:` lines, last 12-22 00:02:57; nothing new. Install: last `autoinstall:` 12-23 04:14:53 (73 -> 76); nothing pending; advisor verdict unreadable while disconnected.
+- Finish: none; the 04:44 save showed The Red Pill installed and a graft running, unverified since, so no ready-to-finish claim.
+- Pace and run report: not recorded or pushed (game unreachable; `ctl-push` cannot reach the game).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-26 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 80h. Game process alive (pid 69217, elapsed 4-13:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 09:12 (4h ago) and nothing has changed but the duration; the reconnect is his, in Steam Options → Remote API.**
 
 - Did not stand aside: last commit 11:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

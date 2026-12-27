@@ -1,3 +1,10 @@
+**2026-12-26 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME CLOSED about 22:52 (a minute after the watchdog relaunched it at 22:51). Nothing has relaunched it since; the watchdog's next relaunch is allowed at 23:21 (30-minute limit; two relaunches today, 22:21 and 22:51). No install, no finish (route "Next finish: none yet"), no launch, reload or quit by me. Alerted Ken once at 23:12.**
+
+- Game reconnected 22:51:43 after the watchdog relaunch, then disconnected 22:52:45 (code 1001). `runtime/` holds state from 22:52 (full pull ok 22:52:01). Cash 1.23e17, no graft running, entropy 0; the 22:52 state does not show The Red Pill installed, so no finish claim.
+- No Bitburner process in `ps` at 23:12 (Steam running). Watchdog: relaunches 22:21:45 and 22:51:38, both "back" within 30 seconds; game_closes.log has no entry for today.
+- Monitor alerts already sent 22:52, 22:55, 22:56; my single alert at 23:12. Install: nothing pending (last 12-23 04:14:53, 73 -> 76). Pace and run report not recorded or pushed (game closed). Run page and DevTools refused by the approval prompt again (not worked around).
+- Model: Haiku 5.5.
+
 **2026-12-26 21:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 88h. Game process alive (pid 69217, elapsed 4-21:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 17:12 (4h ago) and nothing has changed but the duration; the reconnect is his, in Steam Options → Remote API.**
 
 - Did not stand aside: last commit 19:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

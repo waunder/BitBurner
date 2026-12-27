@@ -1,4 +1,14 @@
-**2026-12-27 03:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API DISCONNECTED AGAIN. The watchdog relaunched the game at 01:16 (after "WAIT game closed" at 01:15). The Remote API connected at 01:16:12 and dropped at 01:17:13 (code 1001, no reason). The game process (pid 87867) has run since about 01:16. Still disconnected at 03:12, about 1h55m. Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet"). Alerted Ken once at 03:12 with the new facts: the relaunch, the second drop, and the reconnect step, which is his.**
+**2026-12-27 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 4h, since 01:17). Game process pid 87867 has run since about 01:16 (etime 03:56 at 05:12), so the watchdog has nothing to relaunch. Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet"). No new alert: Ken was alerted at 03:12 with the reconnect step, which is his, and nothing has changed since.**
+
+- Did not stand aside: last commit 03:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 05:12 (checked_at 1798373531451) `connected: false`, `game_disconnected`, `last_connected_at_ms` 1798359372237 (01:16:12), `last_disconnected_at_ms` 1798359433816 (01:17:13), code 1001, no reason; `connection_count` 6; `last_pull_pass` failed on `mcp_status.json`. Daemon uptime about 141h. The keepalive doc says a daemon restart does not fix `game_disconnected`, so I did not restart it.
+- Watchdog: `runtime/watchdog_mac.log` last line 01:16:37 "the game is back (relaunched)"; no relaunch since. `runtime/game_closes.log` has nothing for 12-26 or 12-27 (last line 12-22).
+- Live files: nothing newer than 01:17 is readable while disconnected (`runtime/mcp_status.json` harvest, plan multi, target fulcrumtech; `runtime/graft_status.json` cash 1.26e17, no graft running, entropy 0).
+- Install: last `autoinstall:` 12-23 04:14:53 (73 to 76); nothing pending that I can read; the advisor verdict is unreadable while disconnected.
+- Pace and run report: not recorded or pushed. The game is unreachable, so `tools/pace.py --record` would store stale files and `ctl-push` cannot reach the game; `runtime/run_report.json` is dated 12-23.
+- DevTools `curl` to 9222 and run page `curl` to 8790 were held by the command approval prompt again (not worked around), so neither was queried.
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
 
 - Did not stand aside: last commit 01:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
 - Game: `bb_remote.py ctl-status` 03:12 (checked_at 1798366331206) `connected: false`, `game_disconnected`, `last_connected_at_ms` 1798359372237 (01:16:12), `last_disconnected_at_ms` 1798359433816 (01:17:13), code 1001, no reason; `connection_count` 6. `last_pull_pass` failed on `mcp_status.json`. Daemon uptime about 139h.
@@ -1548,4 +1558,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-26 03:12 MST).
+See the top entry (2026-12-27 05:12 MST).

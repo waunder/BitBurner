@@ -1,3 +1,13 @@
+**2026-12-27 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 6h, since 01:17). Game process pid 87867 has run since about 01:16 (etime 05:56 at 07:12), so the watchdog has nothing to relaunch; `runtime/game_closes.log` has no entry after 12-22 and the watchdog's last line is 01:16:37 "back". Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet"). No new alert: Ken was alerted at 01:12 and 03:12 with the reconnect step (his, in Steam Options → Remote API); nothing has changed since, so I did not repeat it.**
+
+- Did not stand aside: last commit 05:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 07:12 (checked_at 1798380734597) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798359433816 (01:17:13), code 1001, no reason; `last_connected_at_ms` 1798359372237 (01:16:12); `connection_count` 6; `last_pull_pass` failed on `mcp_status.json`, nothing pulled since. Daemon uptime about 143h. A daemon restart does not fix `game_disconnected` (keepalive doc), so I did not restart it.
+- DevTools `curl` to 9222 and the run page `curl` to 8790 were held by the command approval prompt, so neither was queried; `ps` shows the game with `--remote-debugging-port=9222` and the run page process (pid 1078) alive.
+- Live files: nothing newer than 01:17 is readable (`runtime/mcp_status.json` harvest, plan multi, target fulcrumtech; `runtime/graft_status.json` cash 1.26e17, no graft running, entropy 0). Install: last `autoinstall:` 12-23 04:14:53 (73 to 76); nothing pending that I can read; the advisor verdict is unreadable while disconnected.
+- Pace and run report: not recorded or pushed. The game is unreachable, so `tools/pace.py --record` would store the 01:17 files and `ctl-push` cannot reach the game.
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-27 05:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 4h, since 01:17). Game process pid 87867 has run since about 01:16 (etime 03:56 at 05:12), so the watchdog has nothing to relaunch. Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet"). No new alert: Ken was alerted at 03:12 with the reconnect step, which is his, and nothing has changed since.**
 
 - Did not stand aside: last commit 03:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
@@ -1558,4 +1568,4 @@ Run 2's 13 installs are in `docs/check-log.md`. Backups are `saves/bitburnerSave
 
 ## Latest check
 
-See the top entry (2026-12-27 05:12 MST).
+See the top entry (2026-12-27 07:12 MST).

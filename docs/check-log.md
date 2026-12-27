@@ -1,3 +1,14 @@
+**2026-12-27 11:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 10h, since 01:17). Game process pid 87867 alive, so the watchdog has nothing to relaunch; the last watchdog line is 01:16:37 "back" and `runtime/game_closes.log` has nothing after 12-22. Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet"). No new alert from me: Ken was alerted at 09:12 with the reconnect step (his, in Steam Options, Remote API, Connect); the monitor's 10:22 World Daemon, 10:55 stopped-saving and 10:56 no-money alerts are this same outage.**
+
+- Did not stand aside: last commit 09:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 11:12 (checked_at 1798395133623) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798359433816 (01:17:13), code 1001, no reason; `last_connected_at_ms` 1798359372237 (01:16:12); `connection_count` 6; `last_pull_pass` failed on `mcp_status.json`, nothing pulled. Daemon uptime about 147h. A restart does not fix `game_disconnected` (keepalive doc), so the daemon was not restarted.
+- DevTools probe `curl` to 9222 was held by the command approval prompt (not worked around); run page 8790 not queried. Live reads stop at 01:17 (`runtime/mcp_status.json` harvest, plan multi, target fulcrumtech; `runtime/graft_status.json` cash 1.26e17, no graft running, entropy 0).
+- Install: last `autoinstall:` 12-23 04:14:53 (73 to 76); nothing pending that I can read; advisor verdict unreadable while disconnected.
+- Finish: none. World Daemon ready since 04:22 per the monitor, but `route.md` "Next finish" names no node, so per the procedure I will not finish until Ken names the next node.
+- Pace and run report: not recorded or pushed (game unreachable; stale files would be recorded as current).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-27 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 8h, since 01:17). Game process pid 87867 alive (etime 07:56 at 09:12), so the watchdog has nothing to relaunch; the last watchdog line is 01:16:37 "back" and `runtime/game_closes.log` has nothing after 12-22. Nothing launched, reloaded, quit or clicked by me. No install, no finish. Alerted Ken once at 09:12: the reconnect is his (Steam Options, Remote API, Connect); the World Daemon has been ready since 04:22 (monitor alert), but route.md "Next finish" says "none yet", so I will not finish until he names the next node.**
 
 - Did not stand aside: last commit 07:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

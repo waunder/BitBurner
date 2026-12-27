@@ -1,3 +1,13 @@
+**2026-12-26 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 86h. Game process alive (pid 69217, elapsed 4-19:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. No new alert: Ken was alerted at 17:12 (2h ago) and nothing has changed but the duration; the reconnect is his, in Steam Options → Remote API.**
+
+- Did not stand aside: last commit 17:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 19:12 (checked_at 1798337533446) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798026313090 (04:45:13 on 12-23), code 1001, no reason; `last_pull_pass` failed on `mcp_status.json` (nothing pulled). Daemon up (uptime about 131h). DevTools `curl` to 9222 and run page `curl` to 8790 were both refused by the command approval prompt (single plain calls, not worked around), so no Runtime.evaluate reading and no run-page alarm check. Last run-page state: the 04:44 save.
+- Watchdog: `runtime/game_closes.log` last entry 12-22 00:02:57; nothing new. Install: last `autoinstall:` 12-23 04:14:53 (73 -> 76); nothing pending; advisor verdict unreadable while disconnected. Correction: the 17:12 entry's "about 82h" was 84h; the durations in this series ran 2h low from 17:12.
+- Finish: none; the 04:44 save showed The Red Pill installed and a graft running, unverified since, so no ready-to-finish claim.
+- Pace and run report: not recorded or pushed (game unreachable; `tools/pace.py --record` would store the 04:44 files again; `runtime/run_report.json` dated 12-23 05:14).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-26 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 STILL DISCONNECTED since 04:45 on 12-23 (code 1001), about 82h. Game process alive (pid 69217, elapsed 4-17:12, not closed, so nothing to relaunch). No install, no finish (route "Next finish: none yet"), no launch, reload or quit. Alerted Ken once this check (17:12; last before was 09:12, 8h): the reconnect is his, in Steam Options → Remote API.**
 
 - Did not stand aside: last commit 15:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

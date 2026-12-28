@@ -1,3 +1,15 @@
+**2026-12-28 01:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 24h, since 2026-12-27 01:17). Game process pid 87867 alive (etime 23:56); no relaunch needed; no install; no finish (route "Next finish: none yet", no node after 13). No new alert from me: Ken was alerted at 19:12 with the reconnect step (his: Steam Options, Remote API, Connect), and nothing has changed since.**
+
+- Did not stand aside: last commit 23:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 01:12 (checked_at 1798445531231) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798359433816 (01:17:13 on 12-27), code 1001, no reason; `connection_count` 6; `last_pull_pass` failed on `mcp_status.json`, nothing pulled. Daemon uptime about 161h. Restart does not fix `game_disconnected` (keepalive doc), so the daemon was not restarted and nothing was clicked.
+- DevTools `curl` to 9222 and run page `curl` to 8790 were held by the command approval prompt this run (not worked around); live reads stop at 01:17 on 12-27.
+- Watchdog: `runtime/watchdog_mac.log` last line 12-27 01:16:37 "back" (relaunch at 01:16:07); no relaunch since. `runtime/game_closes.log` last entry 12-22 00:02:57.
+- Install: none (last `autoinstall:` 12-23 04:14:53, INSTALLED); advisor verdict unreadable while disconnected.
+- Finish: none. The route has no node after 13, so step a stops here; Ken chooses the node.
+- Pace and run report: not recorded or pushed (game unreachable; stale files would be recorded as current).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-27 23:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 22h, since 01:17). Game process pid 87867 alive (etime 21:56), so the watchdog has nothing to relaunch; last watchdog line still 01:16:37 "back". Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet", and no node after 13). No alert from me this check: Ken was alerted at 19:12 with the reconnect step (his: Steam Options, Remote API, Connect). The monitor's own notify.log shows two alerts at 22:56-22:57 ("game has stopped saving", "no money is arriving"); they read data from before 01:17 and I have not confirmed them as live.**
 
 - Did not stand aside: last commit 21:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

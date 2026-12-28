@@ -1,3 +1,5 @@
+**2026-12-28 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 36h, since 12-27 01:17); game process pid 87867 alive; no relaunch needed; no install; no finish (route has no node after 13); no new alert from me (Ken alerted 19:12). Full entry in STATE.md's latest check.**
+
 **2026-12-28 09:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 32h, since 12-27 01:17); game process pid 87867 alive; no relaunch needed; no install; no finish (route has no node after 13); no new alert from me (Ken alerted 19:12). Full entry in STATE.md's latest check.**
 
 **2026-12-28 07:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 30h, since 12-27 01:17); game process pid 87867 alive; no relaunch needed; no install; no finish (route has no node after 13); no new alert from me (Ken alerted 19:12). Full entry in STATE.md's latest check.**

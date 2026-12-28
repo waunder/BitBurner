@@ -1,3 +1,15 @@
+**2026-12-27 19:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 18h, since 01:17). Game process pid 87867 alive (etime 17:56), so the watchdog has nothing to relaunch; last watchdog line still 01:16:37 "back". Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet", and no node after 13). Alerted Ken once at 19:12 (notify.py): the reconnect is his (Steam Options, Remote API, Connect), and the route needs his next node.**
+
+- Did not stand aside: last commit 17:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 19:12 (checked_at 1798423934787) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798359433816 (01:17:13), code 1001, no reason; `connection_count` 6; `last_pull_pass` failed on `mcp_status.json`, nothing pulled. Daemon uptime about 155h. Restart does not fix `game_disconnected` (keepalive doc), so the daemon was not restarted.
+- DevTools `curl` to 9222 was refused by the command approval prompt again (single plain call, not worked around); run page 8790 not queried. Live reads stop at 01:17.
+- Watchdog: `runtime/watchdog_mac.log` last line 01:16:37 "back"; no relaunch since. `runtime/game_closes.log` last entry 12-22 00:02:57.
+- Install: last `autoinstall:` 12-23 04:14:53 (73 to 76); advisor verdict unreadable while disconnected.
+- Finish: none. The monitor's notify.log reported the World Daemon ready (16:22), but `route.md` "Next finish" names no node after 13, so step a stops here; the choice is Ken's.
+- Pace and run report: not recorded or pushed (game unreachable; stale files would be recorded as current).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-27 17:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 16h, since 01:17). Game process pid 87867 alive (etime 15:56), so the watchdog has nothing to relaunch; last watchdog line still 01:16:37 "back". Nothing launched, reloaded, quit or clicked by me. No install, no finish (route "Next finish: none yet"). No new alert this check: Ken was alerted at 15:12 with the reconnect step, which is his (Steam Options, Remote API, Connect).**
 
 - Did not stand aside: last commit 15:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.

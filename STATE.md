@@ -1,3 +1,15 @@
+**2026-12-28 15:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 38h, since 2026-12-27 01:17). Game process pid 87867 alive (etime 1-13:56); watchdog has nothing to relaunch; no install; no finish (route "Next finish: none yet", no node after 13). No new alert from me: Ken was alerted at 19:12 yesterday with the reconnect step, and nothing has changed since.**
+
+- Did not stand aside: last commit 13:12 (2h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
+- Game: `bb_remote.py ctl-status` 15:12 (checked_at 1798495931708) `connected: false`, `game_disconnected`, `last_disconnected_at_ms` 1798359433816 (01:17:13 on 12-27), code 1001, no reason; `connection_count` 6; `last_pull_pass` failed on `mcp_status.json`, nothing pulled. Daemon uptime about 175h. Restart does not fix `game_disconnected` (keepalive doc), so the daemon was not restarted.
+- DevTools `curl` to 9222 was held by the command approval prompt again (not worked around). `ps -p 87867` shows the game alive with `--remote-debugging-port=9222`. Run page 8790 not queried. Live reads stop at 01:17 on 12-27.
+- Watchdog and closes: `runtime/watchdog_mac.log` last line 12-27 01:16:37 "back" (relaunch at 01:16:07); no relaunch since. `runtime/game_closes.log` last entry 12-22 00:02:57.
+- Install: none (last `autoinstall:` 12-23 04:14:53); advisor verdict unreadable while disconnected.
+- Finish: none. The route has no node after 13, so step a stops here; Ken chooses the node.
+- Pace and run report: not recorded or pushed (game unreachable; stale files would be recorded as current).
+- Not done: no game action (reconnect is Ken's), no code change, no number review, no commit of the 12-16 files.
+- Model: Haiku 5.5.
+
 **2026-12-28 13:12 MST (scheduled check-in, Haiku): BN13 RUN 1 GAME OPEN, REMOTE API STILL DISCONNECTED (about 36h, since 2026-12-27 01:17). Game process pid 87867 alive (etime 1-11:56, started with the 01:16 relaunch); watchdog has nothing to relaunch; no install; no finish (route "Next finish: none yet", no node after 13). No new alert from me: Ken was alerted at 19:12 with the reconnect step, and nothing has changed since.**
 
 - Did not stand aside: last commit 09:12 (4h ago); the two uncommitted files date from 12-16; no `tools/*.pause`; no other session working.
